@@ -2455,5 +2455,6 @@
   "billing-country": "Vãsilie (dauã grãmati)",
   "billing-website": "Site web",
   "billing-payment-terms": "Termenlu di plãtiri tu dzãli",
-  "billing-penalty-interest": "Dobândã di ntãrdzãiri"
+  "billing-penalty-interest": "Dobândã di ntãrdzãiri",
+  "billing-reverse-charge": "Taxari anapuda: TVA u plãteashti acumpãrãtorlu"
 }

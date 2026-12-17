@@ -2455,5 +2455,6 @@
   "billing-country": "دۆلەت (ئىككى ھەرپ)",
   "billing-website": "تور بېكەت",
   "billing-payment-terms": "پۇل تۆلەش مۆھلىتى (كۈن)",
-  "billing-penalty-interest": "جەرىمانە ئۆسۈمى"
+  "billing-penalty-interest": "جەرىمانە ئۆسۈمى",
+  "billing-reverse-charge": "تەتۈر باج: قوشۇلما قىممەت بېجىنى سېتىۋالغۇچى تۆلەيدۇ"
 }

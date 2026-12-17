@@ -2455,5 +2455,6 @@
   "billing-country": "Ýurt (iki harp)",
   "billing-website": "Web sahypa",
   "billing-payment-terms": "Töleg şertleri günlerde",
-  "billing-penalty-interest": "Jerime göterimi"
+  "billing-penalty-interest": "Jerime göterimi",
+  "billing-reverse-charge": "Ters salgyt: GBS-ni alyjy tölär"
 }

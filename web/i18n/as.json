@@ -2455,5 +2455,6 @@
   "billing-country": "দেশ (দুটা আখৰ)",
   "billing-website": "ৱেবছাইট",
   "billing-payment-terms": "দিনত পৰিশোধৰ চৰ্ত",
-  "billing-penalty-interest": "বিলম্ব জৰিমনা সুত"
+  "billing-penalty-interest": "বিলম্ব জৰিমনা সুত",
+  "billing-reverse-charge": "বিপৰীত মাচুল: মূল্য সংযোজিত কৰ ক্ৰেতাই পৰিশোধ কৰে"
 }

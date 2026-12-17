@@ -2455,5 +2455,6 @@
   "billing-country": "Země (dvě písmena)",
   "billing-website": "Webové stránky",
   "billing-payment-terms": "Splatnost ve dnech",
-  "billing-penalty-interest": "Úrok z prodlení"
+  "billing-penalty-interest": "Úrok z prodlení",
+  "billing-reverse-charge": "Přenesená daňová povinnost: DPH odvádí kupující"
 }

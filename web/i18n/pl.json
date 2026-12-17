@@ -2455,5 +2455,6 @@
   "billing-country": "Kraj (dwie litery)",
   "billing-website": "Strona internetowa",
   "billing-payment-terms": "Termin płatności w dniach",
-  "billing-penalty-interest": "Odsetki za zwłokę"
+  "billing-penalty-interest": "Odsetki za zwłokę",
+  "billing-reverse-charge": "Odwrotne obciążenie: VAT płaci nabywca"
 }

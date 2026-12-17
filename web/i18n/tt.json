@@ -2455,5 +2455,6 @@
   "billing-country": "Ил (ике хәреф)",
   "billing-website": "Веб-сайт",
   "billing-payment-terms": "Түләү шартлары көннәрдә",
-  "billing-penalty-interest": "Штраф процентлары"
+  "billing-penalty-interest": "Штраф процентлары",
+  "billing-reverse-charge": "Кире салым: ӨБС сатып алучы түли"
 }

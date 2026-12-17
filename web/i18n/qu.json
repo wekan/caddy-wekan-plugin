@@ -2455,5 +2455,6 @@
   "billing-country": "Suyu (iskay qillqa)",
   "billing-website": "Web k'iti",
   "billing-payment-terms": "Pagana p'unchawkuna",
-  "billing-penalty-interest": "Qhipasqa mirachiy"
+  "billing-penalty-interest": "Qhipasqa mirachiy",
+  "billing-reverse-charge": "Kutichisqa cobro: IVA-ta rantiqmi pagan"
 }

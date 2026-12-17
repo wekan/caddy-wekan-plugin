@@ -20,6 +20,8 @@
       p {{t $.L "billing-vat-id"}} {{.IssuerVATID}}
     if .IssuerAddress
       pre {{.IssuerAddress}}
+    if .ReverseCharge
+      p {{t $.L "billing-reverse-charge"}}
     if .TaxNet
       p {{t $.L "billing-net"}} {{.TaxNet}}
       p {{t $.L "billing-vat"}} {{.TaxVAT}}

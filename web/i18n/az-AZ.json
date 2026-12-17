@@ -2455,5 +2455,6 @@
   "billing-country": "Ölkə (iki hərf)",
   "billing-website": "Veb sayt",
   "billing-payment-terms": "Ödəniş müddəti (gün)",
-  "billing-penalty-interest": "Cərimə faizi"
+  "billing-penalty-interest": "Cərimə faizi",
+  "billing-reverse-charge": "Əks vergiqoyma: ƏDV-ni alıcı ödəyir"
 }

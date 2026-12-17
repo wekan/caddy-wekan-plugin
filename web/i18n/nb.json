@@ -2455,5 +2455,6 @@
   "billing-country": "Land (to bokstaver)",
   "billing-website": "Nettsted",
   "billing-payment-terms": "Betalingsfrist i dager",
-  "billing-penalty-interest": "Forsinkelsesrente"
+  "billing-penalty-interest": "Forsinkelsesrente",
+  "billing-reverse-charge": "Omvendt avgiftsplikt: mva. betales av kjøper"
 }

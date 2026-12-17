@@ -2455,5 +2455,6 @@
   "billing-country": "ሃገር (ክልተ ፊደላት)",
   "billing-website": "መርበብ ሓበሬታ",
   "billing-payment-terms": "ኩነታት ክፍሊት ብመዓልቲ",
-  "billing-penalty-interest": "ወለድ መቕጻዕቲ"
+  "billing-penalty-interest": "ወለድ መቕጻዕቲ",
+  "billing-reverse-charge": "ግልባጥ ክፍሊት፡ ግብሪ ተወሳኺ ዋጋ ብዓዳጊ ይኽፈል"
 }

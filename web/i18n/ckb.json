@@ -2455,5 +2455,6 @@
   "billing-country": "وڵات (دوو پیت)",
   "billing-website": "ماڵپەڕ",
   "billing-payment-terms": "ماوەی پارەدان بە ڕۆژ",
-  "billing-penalty-interest": "سوودی دواکەوتن"
+  "billing-penalty-interest": "سوودی دواکەوتن",
+  "billing-reverse-charge": "پێچەوانەی باج: باجی بەهای زیادکراو لەسەر کڕیارە"
 }

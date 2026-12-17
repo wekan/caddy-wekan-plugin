@@ -2455,5 +2455,6 @@
   "billing-country": "مُلک (زٕ حرف)",
   "billing-website": "ویب سائٹ",
   "billing-payment-terms": "ادایگی شرائط دۄہن منٛز",
-  "billing-penalty-interest": "جُرمانہٕ سوٗد"
+  "billing-penalty-interest": "جُرمانہٕ سوٗد",
+  "billing-reverse-charge": "ریورس چارج: VAT چھُ خریدار ادا کران"
 }

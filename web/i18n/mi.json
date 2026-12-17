@@ -2455,5 +2455,6 @@
   "billing-country": "Whenua (kia rua ngā pū)",
   "billing-website": "Paetukutuku",
   "billing-payment-terms": "Ngā rā hei utu",
-  "billing-penalty-interest": "Huamoni whiu"
+  "billing-penalty-interest": "Huamoni whiu",
+  "billing-reverse-charge": "Utu whakamuri: mā te kaihoko te tāke hokohoko e utu"
 }

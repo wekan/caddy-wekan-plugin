@@ -2455,5 +2455,6 @@
   "billing-country": "Ил (ике хәреф)",
   "billing-website": "Веб-сайт",
   "billing-payment-terms": "Түләү срогы (көндәрҙә)",
-  "billing-penalty-interest": "Штраф проценты"
+  "billing-penalty-interest": "Штраф проценты",
+  "billing-reverse-charge": "Кире һалым: НДС-ты һатып алыусы түләй"
 }

@@ -2455,5 +2455,6 @@
   "billing-country": "Страна (две буквы)",
   "billing-website": "Веб-сайт",
   "billing-payment-terms": "Срок оплаты в днях",
-  "billing-penalty-interest": "Пеня за просрочку"
+  "billing-penalty-interest": "Пеня за просрочку",
+  "billing-reverse-charge": "Обратное начисление: НДС уплачивает покупатель"
 }

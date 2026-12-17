@@ -2455,5 +2455,6 @@
   "billing-country": "کشور (دو حرف)",
   "billing-website": "وب‌سایت",
   "billing-payment-terms": "مهلت پرداخت به روز",
-  "billing-penalty-interest": "جریمه تأخیر"
+  "billing-penalty-interest": "جریمه تأخیر",
+  "billing-reverse-charge": "معکوس‌سازی مالیات: مالیات بر ارزش افزوده را خریدار می‌پردازد"
 }

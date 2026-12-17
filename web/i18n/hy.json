@@ -2455,5 +2455,6 @@
   "billing-country": "Երկիր (երկու տառ)",
   "billing-website": "Կայք",
   "billing-payment-terms": "Վճարման պայմաններ (օրերով)",
-  "billing-penalty-interest": "Տույժի տոկոս"
+  "billing-penalty-interest": "Տույժի տոկոս",
+  "billing-reverse-charge": "Հակադարձ հարկում՝ ԱԱՀ-ն վճարում է գնորդը"
 }

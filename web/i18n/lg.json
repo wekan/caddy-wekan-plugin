@@ -2455,5 +2455,6 @@
   "billing-country": "Eggwanga (ennukuta bbiri)",
   "billing-website": "Omukutu",
   "billing-payment-terms": "Ennaku z'okusasula",
-  "billing-penalty-interest": "Amagoba ag'ekibonerezo"
+  "billing-penalty-interest": "Amagoba ag'ekibonerezo",
+  "billing-reverse-charge": "Okukyusa omusolo: omusolo gwa VAT gusasulwa omuguzi"
 }

@@ -2455,5 +2455,6 @@
   "billing-country": "ዐድ (ክልኤ ፊደላት)",
   "billing-website": "መውቅዕ",
   "billing-payment-terms": "ሸርጣት ክፍሊት ብዮም",
-  "billing-penalty-interest": "ወለድ ቅጽዐት"
+  "billing-penalty-interest": "ወለድ ቅጽዐት",
+  "billing-reverse-charge": "ክፍሊት ግልባጥ፡ ግብር ዋጋ ለለሸቅ ልከፍሎ"
 }

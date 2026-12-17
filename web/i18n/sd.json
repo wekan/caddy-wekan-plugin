@@ -2455,5 +2455,6 @@
   "billing-country": "ملڪ (ٻه اکر)",
   "billing-website": "ويب سائيٽ",
   "billing-payment-terms": "ادائگي جي مدت ڏينهن ۾",
-  "billing-penalty-interest": "دير جو ڏنڊ سود"
+  "billing-penalty-interest": "دير جو ڏنڊ سود",
+  "billing-reverse-charge": "ريورس چارج: VAT خريدار ادا ڪري ٿو"
 }

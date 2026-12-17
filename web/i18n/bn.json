@@ -2455,5 +2455,6 @@
   "billing-country": "দেশ (দুই অক্ষর)",
   "billing-website": "ওয়েবসাইট",
   "billing-payment-terms": "দিনে পরিশোধের শর্ত",
-  "billing-penalty-interest": "বিলম্বজনিত জরিমানা সুদ"
+  "billing-penalty-interest": "বিলম্বজনিত জরিমানা সুদ",
+  "billing-reverse-charge": "রিভার্স চার্জ: ভ্যাট ক্রেতা পরিশোধ করেন"
 }

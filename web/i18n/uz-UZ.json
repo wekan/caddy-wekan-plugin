@@ -2455,5 +2455,6 @@
   "billing-country": "Mamlakat (ikki harf)",
   "billing-website": "Veb-sayt",
   "billing-payment-terms": "Toʻlov muddati kunlarda",
-  "billing-penalty-interest": "Penya"
+  "billing-penalty-interest": "Penya",
+  "billing-reverse-charge": "Teskari soliq: QQSni xaridor toʻlaydi"
 }

@@ -2455,5 +2455,6 @@
   "billing-country": "País (dos letras)",
   "billing-website": "Sitio web",
   "billing-payment-terms": "Plazo de pago en días",
-  "billing-penalty-interest": "Interés de mora"
+  "billing-penalty-interest": "Interés de mora",
+  "billing-reverse-charge": "Inversión del sujeto pasivo: el IVA lo paga el comprador"
 }

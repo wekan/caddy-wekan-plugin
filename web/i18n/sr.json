@@ -2455,5 +2455,6 @@
   "billing-country": "Држава (два слова)",
   "billing-website": "Веб-сајт",
   "billing-payment-terms": "Рок плаћања у данима",
-  "billing-penalty-interest": "Затезна камата"
+  "billing-penalty-interest": "Затезна камата",
+  "billing-reverse-charge": "Обрнуто обрачунавање: ПДВ плаћа купац"
 }

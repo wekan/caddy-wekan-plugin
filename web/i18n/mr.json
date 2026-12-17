@@ -2455,5 +2455,6 @@
   "billing-country": "देश (दोन अक्षरे)",
   "billing-website": "संकेतस्थळ",
   "billing-payment-terms": "देयक अटी दिवसांत",
-  "billing-penalty-interest": "दंड व्याज"
+  "billing-penalty-interest": "दंड व्याज",
+  "billing-reverse-charge": "रिव्हर्स चार्ज: व्हॅट खरेदीदार भरतो"
 }

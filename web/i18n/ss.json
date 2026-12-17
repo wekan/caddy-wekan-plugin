@@ -2455,5 +2455,6 @@
   "billing-country": "Live (tinhlavu letimbili)",
   "billing-website": "Iwebhusayithi",
   "billing-payment-terms": "Emalanga ekukhokha",
-  "billing-penalty-interest": "Inzalo yekujeziswa"
+  "billing-penalty-interest": "Inzalo yekujeziswa",
+  "billing-reverse-charge": "Kukhokhiswa lokubuyiselwe emuva: i-VAT ikhokhwa ngumtsengi"
 }

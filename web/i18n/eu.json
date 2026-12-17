@@ -2455,5 +2455,6 @@
   "billing-country": "Herrialdea (bi letra)",
   "billing-website": "Webgunea",
   "billing-payment-terms": "Ordainketa-epea egunetan",
-  "billing-penalty-interest": "Berandutze-interesa"
+  "billing-penalty-interest": "Berandutze-interesa",
+  "billing-reverse-charge": "Subjektu pasiboaren inbertsioa: BEZa erosleak ordaintzen du"
 }

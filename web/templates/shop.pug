@@ -45,6 +45,8 @@
             ul
               each line in .CartLines
                 li {{.Title}} · {{.Quantity}} × {{.Unit}} · {{.Total}}
+            if .ReverseCharge
+              p {{t $.L "billing-reverse-charge"}}
             if .TaxVAT
               p {{t $.L "billing-amount"}} {{.TaxNet}}
               p {{t $.L "billing-vat"}} {{.TaxVAT}}
@@ -115,6 +117,8 @@
                     input(type="hidden", name="product", value="{{.ID}}")
                     input(type="hidden", name="quantity", value="0")
                     button(type="submit") {{t $.L "delete"}}
+            if .ReverseCharge
+              p {{t $.L "billing-reverse-charge"}}
             if .TaxVAT
               p {{t $.L "billing-amount"}} {{.TaxNet}}
               p {{t $.L "billing-vat"}} {{.TaxVAT}}

@@ -2455,5 +2455,6 @@
   "billing-country": "Tlatocayotl (ome tlahcuilolli)",
   "billing-website": "Página web",
   "billing-payment-terms": "Quezqui tonalli ic tlaxtlahuiz",
-  "billing-penalty-interest": "Tlatzacuiltiliztli tomin"
+  "billing-penalty-interest": "Tlatzacuiltiliztli tomin",
+  "billing-reverse-charge": "Tlacuepaliztli: tlacohuani quitlaxtlahua IVA"
 }

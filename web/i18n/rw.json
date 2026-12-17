@@ -2455,5 +2455,6 @@
   "billing-country": "Igihugu (indome zibiri)",
   "billing-website": "Urubuga",
   "billing-payment-terms": "Igihe cyo kwishyura mu minsi",
-  "billing-penalty-interest": "Inyungu y'ubukererwe"
+  "billing-penalty-interest": "Inyungu y'ubukererwe",
+  "billing-reverse-charge": "Kwishyurwa n'umuguzi: TVA yishyurwa n'umuguzi"
 }

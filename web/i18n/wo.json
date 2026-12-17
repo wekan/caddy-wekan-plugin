@@ -2455,5 +2455,6 @@
   "billing-country": "Réew (ñaari araf)",
   "billing-website": "Situ web",
   "billing-payment-terms": "Diiru fey ci fan",
-  "billing-penalty-interest": "Teral bu yéex"
+  "billing-penalty-interest": "Teral bu yéex",
+  "billing-reverse-charge": "Juuti bu dellu: jëndkat bi moo fey TVA bi"
 }

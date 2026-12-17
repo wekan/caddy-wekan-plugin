@@ -2455,5 +2455,6 @@
   "billing-country": "Paese (doje lettere)",
   "billing-website": "Sito web",
   "billing-payment-terms": "Termine 'e pagamento 'n juorne",
-  "billing-penalty-interest": "Interesse 'e mora"
+  "billing-penalty-interest": "Interesse 'e mora",
+  "billing-reverse-charge": "Inversione contabile: l'IVA 'a paga chi accatta"
 }

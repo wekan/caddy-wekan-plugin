@@ -2455,5 +2455,6 @@
   "billing-country": "ქვეყანა (ორი ასო)",
   "billing-website": "ვებსაიტი",
   "billing-payment-terms": "გადახდის ვადა დღეებში",
-  "billing-penalty-interest": "საურავი"
+  "billing-penalty-interest": "საურავი",
+  "billing-reverse-charge": "საპირისპირო დაბეგვრა: დღგ-ს იხდის მყიდველი"
 }

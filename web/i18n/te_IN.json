@@ -2354,5 +2354,6 @@
   "billing-country": "దేశం (రెండు అక్షరాలు)",
   "billing-website": "వెబ్‌సైట్",
   "billing-payment-terms": "చెల్లింపు నిబంధనలు (రోజుల్లో)",
-  "billing-penalty-interest": "జరిమానా వడ్డీ"
+  "billing-penalty-interest": "జరిమానా వడ్డీ",
+  "billing-reverse-charge": "రివర్స్ ఛార్జ్: VAT ను కొనుగోలుదారు చెల్లిస్తారు"
 }

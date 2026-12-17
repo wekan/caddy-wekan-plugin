@@ -2460,5 +2460,6 @@
   "billing-country": "Ország (két betű)",
   "billing-website": "Weboldal",
   "billing-payment-terms": "Fizetési határidő napokban",
-  "billing-penalty-interest": "Késedelmi kamat"
+  "billing-penalty-interest": "Késedelmi kamat",
+  "billing-reverse-charge": "Fordított adózás: az áfát a vevő fizeti"
 }

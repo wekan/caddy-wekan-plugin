@@ -2455,5 +2455,6 @@
   "billing-country": "País (doas letras)",
   "billing-website": "Site web",
   "billing-payment-terms": "Tèrmes de pagament en jorns",
-  "billing-penalty-interest": "Interès de retard"
+  "billing-penalty-interest": "Interès de retard",
+  "billing-reverse-charge": "Autoliquidacion: la TVA es pagada pel crompaire"
 }

@@ -2455,5 +2455,6 @@
   "billing-country": "Fonua (mataʻitohi ʻe ua)",
   "billing-website": "Uepisaiti",
   "billing-payment-terms": "Ngaahi tuʻutuʻuni totongi ʻi he ʻaho",
-  "billing-penalty-interest": "Tupu tautea"
+  "billing-penalty-interest": "Tupu tautea",
+  "billing-reverse-charge": "Totongi fakafoki: ʻoku totongi ʻe he tokotaha fakatau ʻa e VAT"
 }

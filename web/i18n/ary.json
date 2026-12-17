@@ -2455,5 +2455,6 @@
   "billing-country": "البلاد (جوج حروف)",
   "billing-website": "الموقع",
   "billing-payment-terms": "مدة الخلاص بالأيام",
-  "billing-penalty-interest": "فايدة التأخير"
+  "billing-penalty-interest": "فايدة التأخير",
+  "billing-reverse-charge": "الاحتساب العكسي: TVA كيخلصها المشتري"
 }

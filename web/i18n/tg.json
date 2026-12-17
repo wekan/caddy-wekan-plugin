@@ -2455,5 +2455,6 @@
   "billing-country": "Кишвар (ду ҳарф)",
   "billing-website": "Вебсайт",
   "billing-payment-terms": "Шартҳои пардохт бо рӯз",
-  "billing-penalty-interest": "Фоизи ҷарима"
+  "billing-penalty-interest": "Фоизи ҷарима",
+  "billing-reverse-charge": "Андозбандии баръакс: ААИ-ро харидор месупорад"
 }

@@ -2455,5 +2455,6 @@
   "billing-country": "Өлкө (эки тамга)",
   "billing-website": "Вебсайт",
   "billing-payment-terms": "Төлөө мөөнөтү (күн менен)",
-  "billing-penalty-interest": "Айып пайыз"
+  "billing-penalty-interest": "Айып пайыз",
+  "billing-reverse-charge": "Тескери салык салуу: КНС сатып алуучу төлөйт"
 }

@@ -2455,5 +2455,6 @@
   "billing-country": "Krajina (dve písmená)",
   "billing-website": "Webová stránka",
   "billing-payment-terms": "Splatnosť v dňoch",
-  "billing-penalty-interest": "Úrok z omeškania"
+  "billing-penalty-interest": "Úrok z omeškania",
+  "billing-reverse-charge": "Prenesenie daňovej povinnosti: DPH platí kupujúci"
 }

@@ -2455,5 +2455,6 @@
   "billing-country": "Land (tveir bókstavir)",
   "billing-website": "Heimasíða",
   "billing-payment-terms": "Gjaldfreist í døgum",
-  "billing-penalty-interest": "Dráttarrenta"
+  "billing-penalty-interest": "Dráttarrenta",
+  "billing-reverse-charge": "Umvend avgjaldsskylda: MVG verður goldið av keyparanum"
 }

@@ -2456,5 +2456,6 @@
   "billing-country": "Pays (deux lettres)",
   "billing-website": "Site web",
   "billing-payment-terms": "Délai de paiement en jours",
-  "billing-penalty-interest": "Pénalités de retard"
+  "billing-penalty-interest": "Pénalités de retard",
+  "billing-reverse-charge": "Autoliquidation : la TVA est due par l'acheteur"
 }

@@ -2455,5 +2455,6 @@
   "billing-country": "Orílẹ̀-èdè (lẹ́tà méjì)",
   "billing-website": "Ojú òpó wẹ́ẹ̀bù",
   "billing-payment-terms": "Àkókò ìsanwó ní ọjọ́",
-  "billing-penalty-interest": "Èlé ìjìyà"
+  "billing-penalty-interest": "Èlé ìjìyà",
+  "billing-reverse-charge": "Ìsanwó-padà: olùrà ni yóò san VAT"
 }

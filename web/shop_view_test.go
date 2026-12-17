@@ -328,7 +328,7 @@ func TestShopBoardView(t *testing.T) {
 	update("boards", b.ID, bson.M{"shopSettings.decrementStock": false})
 	update("boards", b.ID, bson.M{
 		"shopSettings.paymentTermsDays": "21", "shopSettings.penaltyInterestPercent": "7.25",
-		"shopSettings.vatPercent": 25, "shopSettings.billingIssuerName": "Shop <issuer>", "shopSettings.billingIssuerCountry": "FI",
+		"shopSettings.pricesIncludeVat": true, "shopSettings.vatPercent": 25, "shopSettings.billingIssuerName": "Shop <issuer>", "shopSettings.billingIssuerCountry": "FI",
 		"shopSettings.billingIssuerEmail":      "store@example.org",
 		"shopSettings.billingIssuerPhone":      "+358 555 222",
 		"shopSettings.billingIssuerWebsite":    "https://store.example.org",
@@ -404,6 +404,21 @@ func TestShopBoardView(t *testing.T) {
 	form["address"] = []string{"1 Delivery Lane\r\nSecond floor"}
 	form["note"] = []string{"![literal](https://example.test/image.png)"}
 	orderURL := url + "/shop/order"
+	update("boards", b.ID, bson.M{"shopSettings.reverseCharge": true})
+	if res, page = post(t, guest, orderURL, form); res.StatusCode != http.StatusConflict ||
+		!strings.Contains(page, tr("en", msg("shop-price-changed"))) {
+		t.Fatal("an old quote survived the reverse charge change")
+	}
+	for _, included := range []bool{false, true} {
+		update("boards", b.ID, bson.M{"shopSettings.pricesIncludeVat": included})
+		res, page = get(t, guest, checkoutURL)
+		if res.StatusCode != http.StatusOK || !strings.Contains(page, tr("en", msg("billing-reverse-charge"))) ||
+			!strings.Contains(page, "VAT 0.00 EUR") || !strings.Contains(page, "25.00 EUR") {
+			t.Fatal("reverse charge review did not keep catalog prices and show zero VAT")
+		}
+	}
+	update("boards", b.ID, bson.M{"shopSettings.reverseCharge": false})
+
 	update("boards", b.ID, bson.M{"shopSettings.decrementStock": true})
 	if res, page = post(t, guest, orderURL, form); res.StatusCode != http.StatusConflict ||
 		!strings.Contains(page, "Order unavailable") {
@@ -591,6 +606,28 @@ func TestShopBoardView(t *testing.T) {
 	assertStock(alternateStockID)
 	guest.Jar.SetCookies(res.Request.URL, []*http.Cookie{cookie})
 
+	update("boards", b.ID, bson.M{"shopSettings.reverseCharge": true})
+	res, page = get(t, guest, checkoutURL)
+	reverseID := regexp.MustCompile(`name="id" value="([A-Za-z0-9_-]+)"`).FindStringSubmatch(page)
+	reverseQuote := regexp.MustCompile(`name="quote" value="([0-9a-f]+)"`).FindStringSubmatch(page)
+	if len(reverseID) != 2 || len(reverseQuote) != 2 {
+		t.Fatal("missing reverse charge checkout form")
+	}
+	form["id"], form["quote"] = []string{reverseID[1]}, []string{reverseQuote[1]}
+	res, page = post(t, guest, orderURL, form)
+	notice := tr("en", msg("billing-reverse-charge"))
+	if res.StatusCode != http.StatusCreated || !strings.Contains(page, notice) || !strings.Contains(page, "VAT 0.00 EUR") {
+		t.Fatalf("reverse charge receipt missing or incorrect: %d", res.StatusCode)
+	}
+	if err := w.db.Collection("cards").FindOne(ctx, bson.M{"boardId": orders.ID, "_id": shopOrderID(b.ID, reverseID[1])}).Decode(&saved); err != nil {
+		t.Fatal(err)
+	}
+	if !saved.Order.Billing.ReverseCharge || saved.Order.NetMinor != 2500 || saved.Order.TotalMinor != 2500 ||
+		saved.Order.VATMinor != 0 || !strings.Contains(saved.Description, notice) {
+		t.Fatalf("incorrect reverse charge order: %+v", saved.Order)
+	}
+	guest.Jar.SetCookies(res.Request.URL, []*http.Cookie{cookie})
+	update("boards", b.ID, bson.M{"shopSettings.reverseCharge": false})
 	update("boards", orders.ID, bson.M{"permission": "public"})
 	res, page = get(t, guest, checkoutURL)
 	if res.StatusCode != http.StatusOK || strings.Contains(page, "shop-checkout-review") {

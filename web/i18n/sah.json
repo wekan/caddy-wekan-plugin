@@ -2455,5 +2455,6 @@
   "billing-country": "Дойду (икки буукуба)",
   "billing-website": "Саайт",
   "billing-payment-terms": "Төлөбүр болдьоҕо күнүнэн",
-  "billing-penalty-interest": "Хойутааһын ыстараафа"
+  "billing-penalty-interest": "Хойутааһын ыстараафа",
+  "billing-reverse-charge": "Төттөрү ааҕыы: НДС-ы атыылаһааччы төлүүр"
 }

@@ -2455,5 +2455,6 @@
   "billing-country": "الدولة (حرفان)",
   "billing-website": "الموقع الإلكتروني",
   "billing-payment-terms": "شروط الدفع بالأيام",
-  "billing-penalty-interest": "فائدة التأخير"
+  "billing-penalty-interest": "فائدة التأخير",
+  "billing-reverse-charge": "الاحتساب العكسي: يدفع المشتري ضريبة القيمة المضافة"
 }

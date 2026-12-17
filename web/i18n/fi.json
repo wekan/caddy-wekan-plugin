@@ -2455,5 +2455,6 @@
   "billing-country": "Maa (kaksi kirjainta)",
   "billing-website": "Verkkosivusto",
   "billing-payment-terms": "Maksuehto päivinä",
-  "billing-penalty-interest": "Viivästyskorko"
+  "billing-penalty-interest": "Viivästyskorko",
+  "billing-reverse-charge": "Käännetty verovelvollisuus: ostaja maksaa arvonlisäveron"
 }

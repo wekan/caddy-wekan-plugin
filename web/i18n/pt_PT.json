@@ -2455,5 +2455,6 @@
   "billing-country": "País (duas letras)",
   "billing-website": "Sítio web",
   "billing-payment-terms": "Prazo de pagamento em dias",
-  "billing-penalty-interest": "Juros de mora"
+  "billing-penalty-interest": "Juros de mora",
+  "billing-reverse-charge": "Autoliquidação: o IVA é pago pelo comprador"
 }

@@ -2455,5 +2455,6 @@
   "billing-country": "Ƙasa (haruffa biyu)",
   "billing-website": "Shafin yanar gizo",
   "billing-payment-terms": "Wa'adin biya a kwanaki",
-  "billing-penalty-interest": "Ribar jinkiri"
+  "billing-penalty-interest": "Ribar jinkiri",
+  "billing-reverse-charge": "Juyar da caji: mai saye ne ke biyan harajin VAT"
 }

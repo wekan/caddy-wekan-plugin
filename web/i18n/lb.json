@@ -2455,5 +2455,6 @@
   "billing-country": "Land (zwee Buschtawen)",
   "billing-website": "Websäit",
   "billing-payment-terms": "Bezuelfrist an Deeg",
-  "billing-penalty-interest": "Verzugszënsen"
+  "billing-penalty-interest": "Verzugszënsen",
+  "billing-reverse-charge": "Reverse Charge: d'TVA gëtt vum Keefer bezuelt"
 }

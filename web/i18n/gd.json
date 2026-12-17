@@ -2455,5 +2455,6 @@
   "billing-country": "Dùthaich (dà litir)",
   "billing-website": "Làrach-lìn",
   "billing-payment-terms": "Cumhaichean pàighidh ann an làithean",
-  "billing-penalty-interest": "Riadh peanais"
+  "billing-penalty-interest": "Riadh peanais",
+  "billing-reverse-charge": "Cosgais air ais: pàighidh an ceannaiche a' CLL"
 }

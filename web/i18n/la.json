@@ -2455,5 +2455,6 @@
   "billing-country": "Terra (duae litterae)",
   "billing-website": "Situs interretialis",
   "billing-payment-terms": "Condiciones solutionis in diebus",
-  "billing-penalty-interest": "Usura poenalis"
+  "billing-penalty-interest": "Usura poenalis",
+  "billing-reverse-charge": "Onus inversum: vectigal pretii additi ab emptore solvitur"
 }

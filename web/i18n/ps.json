@@ -2455,5 +2455,6 @@
   "billing-country": "هېواد (دوه توري)",
   "billing-website": "وېبپاڼه",
   "billing-payment-terms": "د تادیې شرایط په ورځو کې",
-  "billing-penalty-interest": "د جریمې سود"
+  "billing-penalty-interest": "د جریمې سود",
+  "billing-reverse-charge": "معکوس چارج: د ارزښت زیاتې مالیه پېرېدونکی ورکوي"
 }

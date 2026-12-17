@@ -2455,5 +2455,6 @@
   "billing-country": "ᎦᏙᎯ (ᏔᎵ ᏗᎪᏪᎶᏗ)",
   "billing-website": "ᎤᎵᏍᏓᏴᏗ",
   "billing-payment-terms": "ᎠᎫᏴᏗ ᎢᎦ ᏧᏒᎯᏛ",
-  "billing-penalty-interest": "ᎤᎶᏐᏅ ᎠᏕᎳ ᎤᏁᏉᏤᏗ"
+  "billing-penalty-interest": "ᎤᎶᏐᏅ ᎠᏕᎳ ᎤᏁᏉᏤᏗ",
+  "billing-reverse-charge": "ᎤᏁᏟᏴᏍᏔᏅ ᎠᎫᏴᏗ: ᎠᏩᎯᏍᏗᏍᎩ ᎤᎫᏴᎯ ᎠᏩᎯᏍᏗ ᏗᎫᏴᏗ"
 }

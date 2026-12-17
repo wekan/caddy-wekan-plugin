@@ -2455,5 +2455,6 @@
   "billing-country": "Pais (dos lèter)",
   "billing-website": "Wèpsait",
   "billing-payment-terms": "Término di pago na dia",
-  "billing-penalty-interest": "Interes di atraso"
+  "billing-penalty-interest": "Interes di atraso",
+  "billing-reverse-charge": "Kobro invertí: e IVA ta wòrdu pagá dor di e kumpradó"
 }

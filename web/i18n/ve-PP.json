@@ -2455,5 +2455,6 @@
   "billing-country": "Ma (kaks' kirjamut)",
   "billing-website": "Veb-sait",
   "billing-payment-terms": "Maksandan aig päivil",
-  "billing-penalty-interest": "Štrafprocentad"
+  "billing-penalty-interest": "Štrafprocentad",
+  "billing-reverse-charge": "Kääntäd nalog: arvon kazvandan nalogan maksab ostai"
 }

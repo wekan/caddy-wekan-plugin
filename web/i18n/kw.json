@@ -2455,5 +2455,6 @@
   "billing-country": "Pow (diw lytherenn)",
   "billing-website": "Gwiasva",
   "billing-payment-terms": "Termyn tyli yn dydhyow",
-  "billing-penalty-interest": "Oker kessydh"
+  "billing-penalty-interest": "Oker kessydh",
+  "billing-reverse-charge": "Charj treylys: TAV tylys gans an prenyer"
 }

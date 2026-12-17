@@ -2455,5 +2455,6 @@
   "billing-country": "አገር (ሁለት ፊደላት)",
   "billing-website": "ድር ጣቢያ",
   "billing-payment-terms": "የክፍያ ጊዜ በቀናት",
-  "billing-penalty-interest": "የቅጣት ወለድ"
+  "billing-penalty-interest": "የቅጣት ወለድ",
+  "billing-reverse-charge": "የተገላቢጦሽ ክፍያ፦ ተ.እ.ታ በገዢው ይከፈላል"
 }

@@ -39,7 +39,7 @@ func shopOrderQuote(board string, lines []shopCartLine, total int64, currency st
 	encoded, _ := json.Marshal([]any{
 		board, values, total, currency,
 		settings["ordersBoardId"], settings["ordersListId"], settings["termsUrl"],
-		settings["vatPercent"], settings["pricesIncludeVat"], settings["decrementStock"] != false,
+		settings["vatPercent"], settings["pricesIncludeVat"], settings["reverseCharge"] == true, settings["decrementStock"] != false,
 		strOf(settings["stockFieldId"]),
 		settings["paymentTermsDays"], settings["penaltyInterestPercent"],
 		settings["billingIssuerCountry"], settings["billingIssuerEmail"], settings["billingIssuerPhone"], settings["billingIssuerWebsite"],
@@ -311,21 +311,22 @@ type shopPaymentTerms struct {
 }
 
 type shopOrderBilling struct {
-	Terms        *shopPaymentTerms  `bson:",inline"`
-	Country      string             `bson:"issuerCountry,omitempty"`
-	Email        string             `bson:"email,omitempty"`
-	Phone        string             `bson:"phone,omitempty"`
-	Website      string             `bson:"website,omitempty"`
-	IssuerName   string             `bson:"issuerName,omitempty"`
-	BusinessID   string             `bson:"businessId,omitempty"`
-	VATID        string             `bson:"vatId,omitempty"`
-	Address      string             `bson:"address,omitempty"`
-	Footer       string             `bson:"footer,omitempty"`
-	Reference    string             `bson:"reference,omitempty"`
-	PaymentLink  string             `bson:"paymentLink,omitempty"`
-	PayPalLink   string             `bson:"paypalLink,omitempty"`
-	SEPAPayload  string             `bson:"sepaPayload,omitempty"`
-	Instructions []shopInstructions `bson:"instructions,omitempty"`
+	ReverseCharge bool               `bson:"reverseCharge,omitempty"`
+	Terms         *shopPaymentTerms  `bson:",inline"`
+	Country       string             `bson:"issuerCountry,omitempty"`
+	Email         string             `bson:"email,omitempty"`
+	Phone         string             `bson:"phone,omitempty"`
+	Website       string             `bson:"website,omitempty"`
+	IssuerName    string             `bson:"issuerName,omitempty"`
+	BusinessID    string             `bson:"businessId,omitempty"`
+	VATID         string             `bson:"vatId,omitempty"`
+	Address       string             `bson:"address,omitempty"`
+	Footer        string             `bson:"footer,omitempty"`
+	Reference     string             `bson:"reference,omitempty"`
+	PaymentLink   string             `bson:"paymentLink,omitempty"`
+	PayPalLink    string             `bson:"paypalLink,omitempty"`
+	SEPAPayload   string             `bson:"sepaPayload,omitempty"`
+	Instructions  []shopInstructions `bson:"instructions,omitempty"`
 }
 
 type shopOrderRecord struct {
@@ -338,6 +339,7 @@ type shopOrderRecord struct {
 }
 
 type shopReceipt struct {
+	ReverseCharge                                                              bool
 	Terms                                                                      *shopPaymentTerms
 	IssuerContact                                                              map[string]string
 	SEPAImage                                                                  template.URL
@@ -355,6 +357,9 @@ func (receipt shopReceipt) writeTerms(out *strings.Builder, lang string) {
 }
 
 func (receipt shopReceipt) writeTotals(out *strings.Builder, lang string) {
+	if receipt.ReverseCharge {
+		fmt.Fprintln(out, tr(lang, msg("billing-reverse-charge")))
+	}
 	if receipt.Net != "" {
 		fmt.Fprintln(out, tr(lang, msg("billing-net"))+":", receipt.Net)
 		fmt.Fprintln(out, tr(lang, msg("billing-vat"))+":", receipt.VAT)
@@ -385,7 +390,7 @@ func (s *Server) showShopReceipt(w http.ResponseWriter, r *http.Request, shop *B
 	message := strings.ReplaceAll(tr(lang, msg("shop-order-placed")), "__number__", id)
 	if receipt.Terms != nil || len(receipt.IssuerContact) > 0 || receipt.Footer != "" || receipt.IssuerAddress != "" || receipt.IssuerBusinessID != "" || receipt.IssuerVATID != "" || receipt.Issuer != "" || receipt.Net != "" || receipt.Payment != "" || receipt.PayPal != "" || receipt.Reference != "" || len(receipt.Instructions) > 0 {
 		s.render(w, r, "shop_order", http.StatusCreated, map[string]any{
-			"Title": shop.Title, "User": u, "Total": receipt.Total, "Payment": receipt.Payment, "PaymentLabel": receipt.PaymentLabel, "TaxNet": receipt.Net, "TaxVAT": receipt.VAT,
+			"Title": shop.Title, "User": u, "Total": receipt.Total, "Payment": receipt.Payment, "PaymentLabel": receipt.PaymentLabel, "ReverseCharge": receipt.ReverseCharge, "TaxNet": receipt.Net, "TaxVAT": receipt.VAT,
 			"Terms": receipt.Terms, "IssuerContact": receipt.IssuerContact, "Issuer": receipt.Issuer, "IssuerBusinessID": receipt.IssuerBusinessID, "IssuerVATID": receipt.IssuerVATID, "IssuerAddress": receipt.IssuerAddress, "Footer": receipt.Footer, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
 			"SEPAImage": receipt.SEPAImage, "Message": message, "Shop": shopLocation(shop, "", ""),
 		})
@@ -584,8 +589,9 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 	receipt.Payment, receipt.PaymentLabel = payment, strOf(method["label"])
 	receipt.PayPal, receipt.Instructions = paypal, instructions
 	record.Billing = shopOrderBilling{
-		Terms:   receipt.Terms,
-		Country: receipt.IssuerContact["billingIssuerCountry"], Email: receipt.IssuerContact["billingIssuerEmail"],
+		ReverseCharge: receipt.ReverseCharge,
+		Terms:         receipt.Terms,
+		Country:       receipt.IssuerContact["billingIssuerCountry"], Email: receipt.IssuerContact["billingIssuerEmail"],
 		Phone: receipt.IssuerContact["billingIssuerPhone"], Website: receipt.IssuerContact["billingIssuerWebsite"],
 		IssuerName: receipt.Issuer, BusinessID: receipt.IssuerBusinessID, VATID: receipt.IssuerVATID,
 		Address: receipt.IssuerAddress, Footer: receipt.Footer,

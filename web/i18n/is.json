@@ -2455,5 +2455,6 @@
   "billing-country": "Land (tveir stafir)",
   "billing-website": "Vefsíða",
   "billing-payment-terms": "Greiðslufrestur í dögum",
-  "billing-penalty-interest": "Dráttarvextir"
+  "billing-penalty-interest": "Dráttarvextir",
+  "billing-reverse-charge": "Öfug skattskylda: kaupandi greiðir virðisaukaskatt"
 }

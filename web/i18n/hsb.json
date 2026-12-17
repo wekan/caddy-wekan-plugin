@@ -2455,5 +2455,6 @@
   "billing-country": "Kraj (dwaj pismikaj)",
   "billing-website": "Websydło",
   "billing-payment-terms": "Płaćenski termin w dnjach",
-  "billing-penalty-interest": "Procenty za zakomdźenje"
+  "billing-penalty-interest": "Procenty za zakomdźenje",
+  "billing-reverse-charge": "Reverse charge: DPH płaći kupc"
 }

@@ -2455,5 +2455,6 @@
   "billing-country": "Negara (rong aksara)",
   "billing-website": "Situs web",
   "billing-payment-terms": "Wektu mbayar ing dina",
-  "billing-penalty-interest": "Bunga denda"
+  "billing-penalty-interest": "Bunga denda",
+  "billing-reverse-charge": "Beban walik: PPN dibayar dening sing tuku"
 }

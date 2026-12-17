@@ -2455,5 +2455,6 @@
   "billing-country": "Negara (dua huruf)",
   "billing-website": "Laman web",
   "billing-payment-terms": "Terma pembayaran dalam hari",
-  "billing-penalty-interest": "Faedah lewat bayar"
+  "billing-penalty-interest": "Faedah lewat bayar",
+  "billing-reverse-charge": "Caj balikan: cukai nilai tambah dibayar oleh pembeli"
 }

@@ -2455,5 +2455,6 @@
   "billing-country": "Valsts (divi burti)",
   "billing-website": "Tīmekļa vietne",
   "billing-payment-terms": "Apmaksas termiņš dienās",
-  "billing-penalty-interest": "Nokavējuma procenti"
+  "billing-penalty-interest": "Nokavējuma procenti",
+  "billing-reverse-charge": "Apgrieztā maksāšana: PVN maksā pircējs"
 }

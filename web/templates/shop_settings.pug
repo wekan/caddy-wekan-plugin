@@ -27,6 +27,12 @@
           | <input type="checkbox" name="pricesIncludeVat" value="1" {{if .PricesIncludeVAT}}checked{{end}}>
           |  {{t $.L "shop-prices-include-vat"}}
 
+      p
+        input(type="hidden", name="reverseChargePresent", value="1")
+        label
+          | <input type="checkbox" name="reverseCharge" value="1" {{if .ReverseCharge}}checked{{end}}>
+          |  {{t $.L "billing-reverse-charge"}}
+
       each picker in .Pickers
         p
           label

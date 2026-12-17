@@ -2455,5 +2455,6 @@
   "billing-country": "နိုင်ငံ (စာလုံးနှစ်လုံး)",
   "billing-website": "ဝဘ်ဆိုက်",
   "billing-payment-terms": "ငွေပေးချေရမည့် ရက်အရေအတွက်",
-  "billing-penalty-interest": "ဒဏ်ကြေးအတိုး"
+  "billing-penalty-interest": "ဒဏ်ကြေးအတိုး",
+  "billing-reverse-charge": "ပြောင်းပြန်ကောက်ခံမှု: တန်ဖိုးမြင့်အခွန်ကို ဝယ်သူက ပေးဆောင်သည်"
 }

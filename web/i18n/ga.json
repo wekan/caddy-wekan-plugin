@@ -2455,5 +2455,6 @@
   "billing-country": "Tír (dhá litir)",
   "billing-website": "Suíomh gréasáin",
   "billing-payment-terms": "Téarmaí íocaíochta i laethanta",
-  "billing-penalty-interest": "Ús pionóis"
+  "billing-penalty-interest": "Ús pionóis",
+  "billing-reverse-charge": "Muirear droim ar ais: íocann an ceannaitheoir an CBL"
 }

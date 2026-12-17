@@ -2455,5 +2455,6 @@
   "billing-country": "País (dos letras)",
   "billing-website": "Pachina web",
   "billing-payment-terms": "Plazo de pago en días",
-  "billing-penalty-interest": "Interés de demora"
+  "billing-penalty-interest": "Interés de demora",
+  "billing-reverse-charge": "Inversión d'o suchecto pasivo: l'IVA lo paga o comprador"
 }

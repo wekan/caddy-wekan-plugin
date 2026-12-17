@@ -2455,5 +2455,6 @@
   "billing-country": "Land (to bogstaver)",
   "billing-website": "Hjemmeside",
   "billing-payment-terms": "Betalingsbetingelser i dage",
-  "billing-penalty-interest": "Morarente"
+  "billing-penalty-interest": "Morarente",
+  "billing-reverse-charge": "Omvendt betalingspligt: moms betales af køberen"
 }

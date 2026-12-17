@@ -2455,5 +2455,6 @@
   "billing-country": "Land (twee letters)",
   "billing-website": "Websiteadres",
   "billing-payment-terms": "Betalingstermijn in dagen",
-  "billing-penalty-interest": "Vertragingsrente"
+  "billing-penalty-interest": "Vertragingsrente",
+  "billing-reverse-charge": "Btw verlegd: de btw wordt door de koper betaald"
 }

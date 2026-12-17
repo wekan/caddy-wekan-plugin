@@ -2455,5 +2455,6 @@
   "billing-country": "Izwe (izinhlamvu ezimbili)",
   "billing-website": "Iwebhusayithi",
   "billing-payment-terms": "Isikhathi sokukhokha ngezinsuku",
-  "billing-penalty-interest": "Inzalo yenhlawulo"
+  "billing-penalty-interest": "Inzalo yenhlawulo",
+  "billing-reverse-charge": "Ukukhokhiswa okuphindiwe: i-VAT ikhokhwa ngumthengi"
 }

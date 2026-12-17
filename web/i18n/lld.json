@@ -2455,5 +2455,6 @@
   "billing-country": "Paisc (doi letres)",
   "billing-website": "Sit web",
   "billing-payment-terms": "Condizions de paiament en dis",
-  "billing-penalty-interest": "Nteresc de mora"
+  "billing-penalty-interest": "Nteresc de mora",
+  "billing-reverse-charge": "Inversion contabla: la IVA ie paieda dal cumpradëur"
 }

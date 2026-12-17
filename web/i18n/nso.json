@@ -2455,5 +2455,6 @@
   "billing-country": "Naga (ditlhaka tše pedi)",
   "billing-website": "Weposaete",
   "billing-payment-terms": "Matšatši a go lefa",
-  "billing-penalty-interest": "Tswala ya kotlo"
+  "billing-penalty-interest": "Tswala ya kotlo",
+  "billing-reverse-charge": "Go fetoša motšhelo: VAT e lefša ke moreki"
 }

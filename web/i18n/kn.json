@@ -2455,5 +2455,6 @@
   "billing-country": "ದೇಶ (ಎರಡು ಅಕ್ಷರಗಳು)",
   "billing-website": "ಜಾಲತಾಣ",
   "billing-payment-terms": "ಪಾವತಿ ಅವಧಿ (ದಿನಗಳಲ್ಲಿ)",
-  "billing-penalty-interest": "ದಂಡ ಬಡ್ಡಿ"
+  "billing-penalty-interest": "ದಂಡ ಬಡ್ಡಿ",
+  "billing-reverse-charge": "ರಿವರ್ಸ್ ಚಾರ್ಜ್: ವ್ಯಾಟ್ ಅನ್ನು ಖರೀದಿದಾರರು ಪಾವತಿಸುತ್ತಾರೆ"
 }

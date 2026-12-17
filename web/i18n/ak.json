@@ -2455,5 +2455,6 @@
   "billing-country": "Ɔman (nkyerɛwde mmienu)",
   "billing-website": "Wɛbsaet",
   "billing-payment-terms": "Ka tua bere wɔ nna mu",
-  "billing-penalty-interest": "Asotwe mfɛntom"
+  "billing-penalty-interest": "Asotwe mfɛntom",
+  "billing-reverse-charge": "Ka a wɔsan de ma: ɔtɔfo na ɔtua VAT"
 }

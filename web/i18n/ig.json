@@ -2455,5 +2455,6 @@
   "billing-country": "Obodo (mkpụrụedemede abụọ)",
   "billing-website": "Weebụsaịtị",
   "billing-payment-terms": "Oge ịkwụ ụgwọ n'ụbọchị",
-  "billing-penalty-interest": "Ọmụrụnwa ntaramahụhụ"
+  "billing-penalty-interest": "Ọmụrụnwa ntaramahụhụ",
+  "billing-reverse-charge": "Ịgbanwe ụgwọ: onye zụrụ ahịa na-akwụ VAT"
 }

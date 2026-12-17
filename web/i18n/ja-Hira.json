@@ -2371,5 +2371,6 @@
   "billing-country": "くに（2もじ）",
   "billing-website": "ウェブサイト",
   "billing-payment-terms": "しはらい じょうけん（にっすう）",
-  "billing-penalty-interest": "えんたい りそく"
+  "billing-penalty-interest": "えんたい りそく",
+  "billing-reverse-charge": "リバースチャージ：しょうひぜいは こうにゅうしゃが しはらいます"
 }

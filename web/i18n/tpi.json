@@ -2455,5 +2455,6 @@
   "billing-country": "Kantri (tupela leta)",
   "billing-website": "Websait",
   "billing-payment-terms": "Hamas de bilong pei",
-  "billing-penalty-interest": "Intres bilong pei lait"
+  "billing-penalty-interest": "Intres bilong pei lait",
+  "billing-reverse-charge": "Pei i go bek: man i baim i peim VAT"
 }

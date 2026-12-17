@@ -2455,5 +2455,6 @@
   "billing-country": "Quốc gia (hai chữ cái)",
   "billing-website": "Trang web",
   "billing-payment-terms": "Thời hạn thanh toán (ngày)",
-  "billing-penalty-interest": "Lãi chậm trả"
+  "billing-penalty-interest": "Lãi chậm trả",
+  "billing-reverse-charge": "Thuế đảo ngược: người mua nộp thuế GTGT"
 }

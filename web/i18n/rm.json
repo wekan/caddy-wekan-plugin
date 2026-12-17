@@ -2455,5 +2455,6 @@
   "billing-country": "Pajais (duas letras)",
   "billing-website": "Pagina d'internet",
   "billing-payment-terms": "Termin da pajament en dis",
-  "billing-penalty-interest": "Tschains da retard"
+  "billing-penalty-interest": "Tschains da retard",
+  "billing-reverse-charge": "Procedura da reversiun: la TPV paja il cumprader"
 }

@@ -2455,5 +2455,6 @@
   "billing-country": "દેશ (બે અક્ષર)",
   "billing-website": "વેબસાઇટ",
   "billing-payment-terms": "દિવસોમાં ચુકવણીની શરતો",
-  "billing-penalty-interest": "દંડ વ્યાજ"
+  "billing-penalty-interest": "દંડ વ્યાજ",
+  "billing-reverse-charge": "રિવર્સ ચાર્જ: વેટ ખરીદનાર ચૂકવે છે"
 }

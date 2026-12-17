@@ -206,8 +206,14 @@ func (s *Server) boardShop(w http.ResponseWriter, r *http.Request, b *Board, u *
 		data["Cart"], data["CartLines"], data["CartTotal"] = true, nil, ""
 		lines, sum, digits := shopCartQuote(products, readShopCart(r, b.ID), currency)
 		rate := shopVATRate(settings)
+		// Match billing invoices: keep catalog prices, apply a zero VAT rate.
+		reverseCharge := settings["reverseCharge"] == true
+		if reverseCharge {
+			rate = 0
+		}
+		data["ReverseCharge"] = reverseCharge
 		net, vat, total := shopTaxTotals(sum, rate, settings["pricesIncludeVat"] != false)
-		receipt := shopReceipt{Total: shopMoney(total, digits, currency)}
+		receipt := shopReceipt{ReverseCharge: reverseCharge, Total: shopMoney(total, digits, currency)}
 		if settings["paymentTermsDays"] != nil || settings["penaltyInterestPercent"] != nil {
 			if terms, ok := shopTerms(settings["paymentTermsDays"], settings["penaltyInterestPercent"]); ok {
 				receipt.Terms = &terms
@@ -225,7 +231,7 @@ func (s *Server) boardShop(w http.ResponseWriter, r *http.Request, b *Board, u *
 		receipt.IssuerAddress, _ = shopContactField(strOf(settings["billingIssuerAddress"]), 500, true)
 		receipt.Footer, _ = shopContactField(strOf(settings["billingFooter"]), 1000, true)
 		data["CartLines"], data["CartTotal"] = lines, receipt.Total
-		if rate > 0 {
+		if rate > 0 || reverseCharge {
 			receipt.Net, receipt.VAT = shopMoney(net, digits, currency), shopMoney(vat, digits, currency)
 			data["TaxNet"], data["TaxVAT"] = receipt.Net, receipt.VAT
 		}

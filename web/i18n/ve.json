@@ -2455,5 +2455,6 @@
   "billing-country": "Shango (maḽeḓere mavhili)",
   "billing-website": "Webusaithi",
   "billing-payment-terms": "Maḓuvha a mbadelo",
-  "billing-penalty-interest": "Mbuelo ya khaṱhulo"
+  "billing-penalty-interest": "Mbuelo ya khaṱhulo",
+  "billing-reverse-charge": "Mbadelo i humiswaho: muthelo wa VAT u badelwa nga muthengi"
 }

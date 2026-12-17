@@ -2455,5 +2455,6 @@
   "billing-country": "مملکت (ایککی حرف)",
   "billing-website": "وېب-سایت",
   "billing-payment-terms": "تۉلاو مدتی کونلرده",
-  "billing-penalty-interest": "پېنیه"
+  "billing-penalty-interest": "پېنیه",
+  "billing-reverse-charge": "تېسکری سالیق: قۉشیلگن قیمت سالیغینی خریدار تۉلهیدی"
 }

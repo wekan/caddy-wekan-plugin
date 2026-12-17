@@ -2455,5 +2455,6 @@
   "billing-country": "Χώρα (δύο γράμματα)",
   "billing-website": "Ιστότοπος",
   "billing-payment-terms": "Όροι πληρωμής σε ημέρες",
-  "billing-penalty-interest": "Τόκοι υπερημερίας"
+  "billing-penalty-interest": "Τόκοι υπερημερίας",
+  "billing-reverse-charge": "Αντίστροφη χρέωση: τον ΦΠΑ καταβάλλει ο αγοραστής"
 }

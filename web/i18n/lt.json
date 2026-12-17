@@ -2455,5 +2455,6 @@
   "billing-country": "Šalis (dvi raidės)",
   "billing-website": "Svetainė",
   "billing-payment-terms": "Mokėjimo terminas dienomis",
-  "billing-penalty-interest": "Delspinigiai"
+  "billing-penalty-interest": "Delspinigiai",
+  "billing-reverse-charge": "Atvirkštinis apmokestinimas: PVM moka pirkėjas"
 }

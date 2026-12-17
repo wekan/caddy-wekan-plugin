@@ -2455,5 +2455,6 @@
   "billing-country": "ʻĀina (ʻelua hua palapala)",
   "billing-website": "Pūnaewele",
   "billing-payment-terms": "Nā lā e uku ai",
-  "billing-penalty-interest": "Ukupanee hoʻopaʻi"
+  "billing-penalty-interest": "Ukupanee hoʻopaʻi",
+  "billing-reverse-charge": "Hoʻohuli uku: na ka mea kūʻai e uku i ka ʻauhau VAT"
 }

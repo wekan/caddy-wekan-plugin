@@ -2455,5 +2455,6 @@
   "billing-country": "Ел (екі әріп)",
   "billing-website": "Веб-сайт",
   "billing-payment-terms": "Төлем мерзімі (күнмен)",
-  "billing-penalty-interest": "Өсімпұл"
+  "billing-penalty-interest": "Өсімпұл",
+  "billing-reverse-charge": "Кері салық салу: ҚҚС-ты сатып алушы төлейді"
 }

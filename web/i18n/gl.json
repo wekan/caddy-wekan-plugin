@@ -2455,5 +2455,6 @@
   "billing-country": "País (dúas letras)",
   "billing-website": "Sitio web",
   "billing-payment-terms": "Prazo de pagamento en días",
-  "billing-penalty-interest": "Xuros de mora"
+  "billing-penalty-interest": "Xuros de mora",
+  "billing-reverse-charge": "Investimento do suxeito pasivo: o IVE págao o comprador"
 }

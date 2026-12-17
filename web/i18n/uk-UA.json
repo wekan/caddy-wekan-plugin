@@ -2456,5 +2456,6 @@
   "billing-country": "Країна (дві літери)",
   "billing-website": "Вебсайт",
   "billing-payment-terms": "Термін оплати в днях",
-  "billing-penalty-interest": "Пеня"
+  "billing-penalty-interest": "Пеня",
+  "billing-reverse-charge": "Зворотне оподаткування: ПДВ сплачує покупець"
 }

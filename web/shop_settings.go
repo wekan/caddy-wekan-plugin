@@ -301,6 +301,13 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		if r.PostForm.Has("penaltyInterestPercent") {
 			set["shopSettings.penaltyInterestPercent"] = terms.Rate
 		}
+		if r.PostForm.Has("reverseChargePresent") || r.PostForm.Has("reverseCharge") {
+			if r.PostForm.Has("reverseCharge") && r.PostForm.Get("reverseCharge") != "1" {
+				http.Error(w, "Invalid reverse charge setting", http.StatusBadRequest)
+				return
+			}
+			set["shopSettings.reverseCharge"] = r.PostForm.Get("reverseCharge") == "1"
+		}
 		if r.PostForm.Has("vatPercent") {
 			rate, ok := shopNumber(r.PostForm.Get("vatPercent"))
 			if !ok || rate < 0 || rate > 100 {
@@ -512,7 +519,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		"References": references, "PaymentLink": strOf(linkMethod["url"]),
 		"PaymentLinkLabel": strOf(linkMethod["label"]), "PaymentLinkEnabled": linkEnabled,
 		"DecrementStock":   settings["decrementStock"] != false,
-		"Terms": termsForForm, "PricesIncludeVAT": settings["pricesIncludeVat"] != false, "VATPercent": float64(shopVATRate(settings)) / 100,
+		"Terms": termsForForm, "ReverseCharge": settings["reverseCharge"] == true, "PricesIncludeVAT": settings["pricesIncludeVat"] != false, "VATPercent": float64(shopVATRate(settings)) / 100,
 		"PublicDefault": st.defaultView("public") == "board-view-shop", "Shop": shopLocation(b, "", ""),
 	})
 }

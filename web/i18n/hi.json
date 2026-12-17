@@ -2455,5 +2455,6 @@
   "billing-country": "देश (दो अक्षर)",
   "billing-website": "वेबसाइट",
   "billing-payment-terms": "भुगतान शर्तें (दिनों में)",
-  "billing-penalty-interest": "विलंब ब्याज"
+  "billing-penalty-interest": "विलंब ब्याज",
+  "billing-reverse-charge": "रिवर्स चार्ज: जीएसटी/वैट खरीदार द्वारा देय है"
 }

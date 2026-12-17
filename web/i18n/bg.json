@@ -2455,5 +2455,6 @@
   "billing-country": "Държава (две букви)",
   "billing-website": "Уебсайт",
   "billing-payment-terms": "Срок за плащане в дни",
-  "billing-penalty-interest": "Лихва за забава"
+  "billing-penalty-interest": "Лихва за забава",
+  "billing-reverse-charge": "Обратно начисляване: ДДС се плаща от купувача"
 }

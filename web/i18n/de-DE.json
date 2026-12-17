@@ -2400,5 +2400,6 @@
   "billing-country": "Land (zwei Buchstaben)",
   "billing-website": "Webseite",
   "billing-payment-terms": "Zahlungsziel in Tagen",
-  "billing-penalty-interest": "Verzugszinsen"
+  "billing-penalty-interest": "Verzugszinsen",
+  "billing-reverse-charge": "Umkehr der Steuerschuldnerschaft: Die MwSt. schuldet der Käufer"
 }

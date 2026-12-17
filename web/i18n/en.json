@@ -2463,5 +2463,6 @@
   "billing-country": "Country (two letters)",
   "billing-website": "Website",
   "billing-payment-terms": "Payment terms in days",
-  "billing-penalty-interest": "Penalty interest"
+  "billing-penalty-interest": "Penalty interest",
+  "billing-reverse-charge": "Reverse charge: VAT is paid by the buyer"
 }

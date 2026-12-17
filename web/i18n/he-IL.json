@@ -2455,5 +2455,6 @@
   "billing-country": "מדינה (שתי אותיות)",
   "billing-website": "אתר אינטרנט",
   "billing-payment-terms": "תנאי תשלום בימים",
-  "billing-penalty-interest": "ריבית פיגורים"
+  "billing-penalty-interest": "ריבית פיגורים",
+  "billing-reverse-charge": "חיוב הפוך: המע״מ משולם על ידי הקונה"
 }

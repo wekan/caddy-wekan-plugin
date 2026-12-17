@@ -2455,5 +2455,6 @@
   "billing-country": "Država (dve črki)",
   "billing-website": "Spletna stran",
   "billing-payment-terms": "Plačilni rok v dneh",
-  "billing-penalty-interest": "Zamudne obresti"
+  "billing-penalty-interest": "Zamudne obresti",
+  "billing-reverse-charge": "Obrnjena davčna obveznost: DDV plača kupec"
 }

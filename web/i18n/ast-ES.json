@@ -2455,5 +2455,6 @@
   "billing-country": "País (dos lletres)",
   "billing-website": "Sitiu web",
   "billing-payment-terms": "Plazu de pagu en díes",
-  "billing-penalty-interest": "Interés de mora"
+  "billing-penalty-interest": "Interés de mora",
+  "billing-reverse-charge": "Inversión del suxetu pasivu: l'IVE págalu el comprador"
 }

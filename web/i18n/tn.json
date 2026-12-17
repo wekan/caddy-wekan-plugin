@@ -2455,5 +2455,6 @@
   "billing-country": "Naga (ditlhaka di le pedi)",
   "billing-website": "Webosaete",
   "billing-payment-terms": "Mabaka a tuelo ka malatsi",
-  "billing-penalty-interest": "Morokotso wa kotlhao"
+  "billing-penalty-interest": "Morokotso wa kotlhao",
+  "billing-reverse-charge": "Tuelo e e boelang morago: VAT e duelwa ke moreki"
 }

@@ -2455,5 +2455,6 @@
   "billing-country": "Nchi (herufi mbili)",
   "billing-website": "Tovuti",
   "billing-payment-terms": "Masharti ya malipo kwa siku",
-  "billing-penalty-interest": "Riba ya adhabu"
+  "billing-penalty-interest": "Riba ya adhabu",
+  "billing-reverse-charge": "Malipo kinyume: VAT inalipwa na mnunuzi"
 }

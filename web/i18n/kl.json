@@ -2455,5 +2455,6 @@
   "billing-country": "Nuna (naqinnerit marluk)",
   "billing-website": "Nittartagaq",
   "billing-payment-terms": "Akiliinissamut piffissaq ullunik",
-  "billing-penalty-interest": "Kinguaattoornermut erniaq"
+  "billing-penalty-interest": "Kinguaattoornermut erniaq",
+  "billing-reverse-charge": "Akitsuutip pisisumit akilernera: MOMS pisisumit akilerneqarpoq"
 }

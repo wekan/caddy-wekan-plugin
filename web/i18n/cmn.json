@@ -2455,5 +2455,6 @@
   "billing-country": "国家（两个字母）",
   "billing-website": "网站",
   "billing-payment-terms": "付款期限（天）",
-  "billing-penalty-interest": "滞纳利息"
+  "billing-penalty-interest": "滞纳利息",
+  "billing-reverse-charge": "反向征收：增值税由买方缴纳"
 }
