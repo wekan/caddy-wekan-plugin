@@ -138,7 +138,7 @@ func (s *Server) storeAttachment(r *http.Request, b *Board, c *Card, u *User, na
 		"path": path, "_storagePath": dir, "_collectionName": "attachments", "_downloadRoute": "/cdn/storage", "public": false,
 		"versions":   bson.M{"original": bson.M{"path": path, "size": n, "type": typ, "extension": ext, "storage": "fs"}},
 		"meta":       bson.M{"boardId": b.ID, "fileId": id, "source": "weddy"},
-		"uploadedAt": now,
+		"uploadedAt": now, "uploadedAtOstrio": now,
 	}
 	if syncURL != "" {
 		doc["meta"].(bson.M)["source"] = "import"
@@ -280,20 +280,26 @@ func (s *Server) uploadAttachment(w http.ResponseWriter, r *http.Request, u *Use
 		return
 	}
 	r.Body = http.MaxBytesReader(w, r.Body, MaxAttachmentBytes+1<<20)
-	file, header, err := r.FormFile("file")
-	if err != nil {
+	if err := r.ParseMultipartForm(32 << 20); err != nil || len(r.MultipartForm.File["file"]) == 0 {
 		http.Error(w, "a file is needed", http.StatusBadRequest)
 		return
 	}
-	defer file.Close()
-	a, err := s.StoreAttachment(r, b, c, u, header.Filename, header.Header.Get("Content-Type"), file)
-	if err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
-		return
-	}
-	// An image uploaded from the card becomes its cover (attachments.js).
-	if a.PreviewKind() == "image" {
-		_, _ = s.db.Collection("cards").UpdateOne(r.Context(), bson.M{"_id": eq(c.ID), "boardId": eq(b.ID)}, bson.M{"$set": bson.M{"coverId": a.ID}})
+	for _, header := range r.MultipartForm.File["file"] {
+		file, err := header.Open()
+		if err != nil {
+			http.Error(w, "cannot read attachment", http.StatusBadRequest)
+			return
+		}
+		a, err := s.StoreAttachment(r, b, c, u, header.Filename, header.Header.Get("Content-Type"), file)
+		file.Close()
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		// As with successive uploads, the last image becomes the cover.
+		if a.PreviewKind() == "image" {
+			_, _ = s.db.Collection("cards").UpdateOne(r.Context(), bson.M{"_id": eq(c.ID), "boardId": eq(b.ID)}, bson.M{"$set": bson.M{"coverId": a.ID}})
+		}
 	}
 	http.Redirect(w, r, "/b/"+b.ID+"/"+b.Slug+"/"+c.ID, http.StatusSeeOther)
 }

@@ -1498,7 +1498,7 @@
           form.js-attachment-upload(method="post", action="/b/{{.Board.ID}}/cards/{{.Card.ID}}/attachments", enctype="multipart/form-data", up-submit, up-target=".board-wrapper")
             ul.pop-over-list
               li
-                input.js-attach-file.hide(type="file", name="file", aria-label="{{t $.L `add-attachment`}}", required)
+                input.js-attach-file.hide(type="file", multiple, name="file", aria-label="{{t $.L `add-attachment`}}", required)
                 a.js-computer-upload(href="#") {{t $.L "computer"}}
             .attachment-upload-help.quiet
               div {{t $.L "invalid-file"}}
