@@ -294,6 +294,16 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 		return "", nil, false
 	}
 	body := parsed.Sub[0]
+	// Lazy optional blocks skip empty slots first. If every block consumes
+	// a fixed width and the upper bound cannot bind, the same choices are
+	// made by a lazy star. Its captures come from the last consumed block.
+	if match[1] == "?:" && match[6] == "?" && body.Op == syntax.OpQuest && body.Flags&syntax.NonGreedy != 0 &&
+		templateFixedBlock(body.Sub[0]) {
+		width := templateRegexMinimumWidth(body.Sub[0])
+		if width > 0 && (open || subjectLength/width <= maximum) {
+			return "(?:" + body.Sub[0].String() + ")*?", nil, true
+		}
+	}
 	// An optional wrapper may contain another nullable sequence.
 	// Its consuming width comes from the nested terms, not the wrapper.
 	sequence := match[1] == "?:" && match[6] == "?" && (body.Op == syntax.OpConcat ||
@@ -562,6 +572,24 @@ func expandTemplateIterations(group string, minimum, maximum int, lazy string) s
 	return strings.Repeat(group, minimum) +
 		strings.Repeat("(?:"+group, maximum-minimum) +
 		strings.Repeat(")?"+lazy, maximum-minimum)
+}
+
+// Every capture in a fixed block participates on every iteration.
+func templateFixedBlock(re *syntax.Regexp) bool {
+	switch re.Op {
+	case syntax.OpLiteral, syntax.OpCharClass, syntax.OpAnyChar, syntax.OpAnyCharNotNL:
+		return true
+	case syntax.OpCapture, syntax.OpConcat:
+		for _, sub := range re.Sub {
+			if !templateFixedBlock(sub) {
+				return false
+			}
+		}
+		return true
+	case syntax.OpRepeat:
+		return re.Min > 0 && re.Min == re.Max && templateFixedBlock(re.Sub[0])
+	}
+	return false
 }
 
 // A positive minimum bounds the number of consuming iterations.

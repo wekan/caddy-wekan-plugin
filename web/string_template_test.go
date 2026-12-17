@@ -1032,6 +1032,21 @@ func TestTemplateRegexAssertionSequence(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexDenseOptional(t *testing.T) {
+	const pattern = "^(?:(?<pair>(?<first>[a-z])[0-9])??){1200,10000}?!$"
+	for _, tc := range []struct{ input, want string }{
+		{strings.Repeat("a1", 1199) + "Z9!", "[Z9/Z]"},
+		{strings.Repeat("a1", 800) + "?", strings.Repeat("a1", 800) + "?"},
+		{"!", "[/]"},
+		{strings.Repeat("a1", 800) + "Z9!", "[Z9/Z]"},
+	} {
+		got, ok := templateRegexReplace(tc.input, pattern, "i", "[$<pair>/$<first>]")
+		if !ok || got != tc.want {
+			t.Errorf("dense optional length %d: got length %d (%t)", len(tc.input), len(got), ok)
+		}
+	}
+}
+
 func TestTemplateRegexSeparatedRuns(t *testing.T) {
 	const pattern = "(?:(?:(?<left>a{3})?(?<right>b{4})?)??){1200,10000}?!"
 	input := strings.Repeat("aaabbbb!bbbb!aaa!", 60)
