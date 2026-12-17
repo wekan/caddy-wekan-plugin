@@ -1974,3 +1974,14 @@ func TestTemplateRegexLazyAlternative(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexCapturedChoices(t *testing.T) {
+	for _, tc := range []struct{ pattern, input, flags, repl, want string }{
+		{`^(?:(?:ab|x(?<outer>(?:c{2}|(?:d{2}|[e-f]{2}))(?<inner>z{2}))q)??){1100,1200}?!$`, strings.Repeat("ab", 1199) + "xefzzq!", "", "[$<outer>/$<inner>]", "[efzz/zz]"},
+		{`(?:(?:ab|x(?<outer>(?:c{2}|(?:d{2}|[e-f]{2}))(?<inner>z{2}))q)??){1100,}?!`, "xddzzq!xcczzqab!!", "g", "[$1/$2]", "[ddzz/zz][/][/]"},
+	} {
+		if got, ok := templateRegexReplace(tc.input, tc.pattern, tc.flags, tc.repl); !ok || got != tc.want {
+			t.Errorf("%s: got %.40q (%t), want %q", tc.pattern, got, ok, tc.want)
+		}
+	}
+}
