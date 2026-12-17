@@ -18,6 +18,12 @@ input[type=text], input[type=password], textarea { font: inherit; padding: 6px 8
 .board-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .board-list-item { display: block; min-height: 80px; padding: 12px; border-radius: 4px; background: #2980b9; color: #fff; font-weight: 600; text-decoration: none; }
 .js-add-board form { display: grid; gap: 6px; }
+.board-list.boards-table { grid-template-columns: 1fr; gap: 2px; }
+.boards-table .board-list-item { display: flex; align-items: center; gap: 12px; min-height: 0; padding: 8px; }
+.boards-table .board-list-item-name { flex: 1; overflow-wrap: anywhere; }
+.boards-right-grid summary.js-add-board { width: fit-content; cursor: pointer; }
+.boards-right-grid .table-page-controls .pop-over { position: static; margin-top: 6px; }
+.boards-right-grid .js-add-board-form { display: grid; gap: 6px; }
 
 .board-wrapper { display: flex; flex-direction: column; min-height: calc(100vh - 44px); background: #216592; }
 .board-header { padding: 8px 12px; color: #fff; }

@@ -782,13 +782,21 @@ func (s *Server) allBoards(w http.ResponseWriter, r *http.Request, u *User) {
 	templates, _ := s.templateBoardsOf(r.Context(), u.ID)
 	archived, _ := s.archivedBoardsOf(r.Context(), u.ID)
 	section := strings.SplitN(r.PathValue("section"), "/", 2)[0]
-	if !slices.Contains([]string{"starred", "templates", "remaining", "archive"}, section) {
+	if !slices.Contains([]string{"starred", "templates", "remaining", "archive", "home"}, section) {
 		section = "remaining"
 		if len(starred) > 0 {
 			section = "starred" // WeKan opens on the starred boards when there are some
 		}
 	}
 	boards = map[string][]Board{"starred": starred, "templates": templates, "remaining": remaining, "archive": archived}[section]
+	if section == "home" {
+		for _, board := range remaining {
+			if board.ID == u.Profile.DefaultBoardID && !board.Archived {
+				boards = []Board{board}
+				break
+			}
+		}
+	}
 	sections := []boardSection{{"starred", msg("allboards.starred"), "fa-star", len(starred)},
 		{"templates", msg("allboards.templates"), "fa-clone", len(templates)},
 		{"remaining", msg("allboards.remaining"), "fa-th-large", len(remaining)}}

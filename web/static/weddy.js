@@ -2637,6 +2637,43 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       window.alert(err.reason || err.message || String(err));
     }
   });
+  up.compiler('.boards-right-grid .js-boards', function (list) {
+    try {
+      if (localStorage.getItem('wekan-all-boards-view') !== 'table') return;
+    } catch (_) { return; }
+    list.classList.add('boards-table');
+    const tile = list.querySelector('li.js-add-board');
+    if (!tile) return;
+    const controls = document.createElement('div');
+    controls.className = 'table-page-controls';
+    const form = tile.querySelector('.js-add-board-form');
+    if (form) {
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.className = 'js-add-board';
+      summary.textContent = form.querySelector('button').textContent;
+      const panel = document.createElement('div');
+      panel.className = 'pop-over';
+      panel.append(form);
+      details.append(summary, panel);
+      details.addEventListener('toggle', function () {
+        if (details.open) form.querySelector('input').focus();
+      });
+      details.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          details.open = false;
+          summary.focus();
+        }
+      });
+      controls.append(details);
+    } else {
+      controls.classList.add('js-add-board');
+      controls.append(...tile.childNodes);
+    }
+    tile.remove();
+    list.before(controls);
+  });
+
   up.on('click', '.js-add-board .is-template-container', async function (event, link) {
     event.preventDefault();
     if (link.dataset.saving) return;

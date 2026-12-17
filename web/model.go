@@ -134,9 +134,10 @@ type User struct {
 	Emails   []Email `bson:"emails,omitempty" json:"emails,omitempty"`
 	IsAdmin  bool    `bson:"isAdmin,omitempty" json:"isAdmin,omitempty"`
 	Profile  struct {
-		Fullname string `bson:"fullname,omitempty" json:"fullname,omitempty"`
-		Initials string `bson:"initials,omitempty" json:"initials,omitempty"`
-		Language string `bson:"language,omitempty" json:"language,omitempty"`
+		DefaultBoardID string `bson:"defaultBoardId,omitempty" json:"defaultBoardId,omitempty"`
+		Fullname       string `bson:"fullname,omitempty" json:"fullname,omitempty"`
+		Initials       string `bson:"initials,omitempty" json:"initials,omitempty"`
+		Language       string `bson:"language,omitempty" json:"language,omitempty"`
 		// DateFormat is WeKan's profile.dateFormat: YYYY-MM-DD and the rest.
 		DateFormat string `bson:"dateFormat,omitempty" json:"dateFormat,omitempty"`
 		// DateFormatOverride: the member's own format wins (dateFormatPolicy.js).

@@ -1,4 +1,4 @@
-.board-list-wrapper
+.board-list-wrapper.boards-right-grid
   h1.board-list-title {{t $.L "all-boards"}}
   button.board-header-btn.js-all-boards-sidebar-multiselection(type="button", aria-pressed="false", data-archive-selection="{{t $.L `archive-selection`}}", data-archive-board-confirm="{{t $.L `archive-board-confirm`}}", data-duplicate-board="{{t $.L `duplicate-board`}}", data-select-all="{{t $.L `select-all`}}", data-select-none="{{t $.L `select-none`}}", data-cancel="{{t $.L `cancel`}}", data-swimlanes="{{t $.L `swimlanes`}}", data-lists="{{t $.L `lists`}}", data-labels="{{t $.L `labels`}}", data-custom-fields="{{t $.L `custom-fields`}}", data-rules="{{t $.L `rules`}}", data-outgoing-webhooks="{{t $.L `outgoing-webhooks`}}", data-cards="{{t $.L `cards`}}", data-checklists="{{t $.L `checklists`}}", data-comments="{{t $.L `comments`}}", data-attachments="{{t $.L `attachments`}}", data-board-view-group-scrum="{{t $.L `board-view-group-scrum`}}") {{t $.L "multi-selection"}}
   if not .ExportDisabled
@@ -58,7 +58,7 @@
       if eq $.Section "templates"
         li.js-add-board
           a.board-list-item.is-template-container(href="#", title="{{t $.L `add-template-container`}}", data-name="{{t $.L `templates`}}", data-card="{{t $.L `card-templates-swimlane`}}", data-list="{{t $.L `list-templates-swimlane`}}", data-board="{{t $.L `board-templates-swimlane`}}") {{t $.L "add-template-container"}}
-      else
+      else if and (ne $.Section "archive") (ne $.Section "home")
         li.js-add-board
           form.js-add-board-form(method="post", action="/boards", up-submit)
             input.js-new-board-title(type="text", name="title", aria-label="{{t $.L `title`}}", placeholder="{{t $.L `title`}}", required)
