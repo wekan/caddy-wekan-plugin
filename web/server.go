@@ -39,6 +39,8 @@ var staticFiles embed.FS
 
 // Server is the WeKan of one domain.
 type Server struct {
+	shopRollbackVerified atomic.Bool
+
 	templateBoardMu   sync.Mutex
 	listArchiveMu     sync.Mutex
 	githubImportMu    sync.Mutex

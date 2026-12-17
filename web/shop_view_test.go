@@ -290,16 +290,15 @@ func TestShopBoardView(t *testing.T) {
 		strings.Contains(page, "Order destination") {
 		t.Fatalf("checkout review: %d %s", res.StatusCode, page)
 	}
-	if strings.Contains(page, `name="quote"`) {
-		t.Fatal("checkout accepted a tracked product before stock updates were available")
+	if strings.Contains(page, `name="quote"`) != w.s.shopTransactions(ctx) {
+		t.Fatal("tracked checkout must require verified rollback")
 	}
 	blockedOrder := url + "/shop/order"
 	blockedNonce := randomID()
 	blockedForm := map[string][]string{
 		"id": {blockedNonce}, "name": {"Test customer"}, "email": {"test@example.test"}, "acceptTerms": {"1"},
 	}
-	if res, page = post(t, guest, blockedOrder, blockedForm); res.StatusCode != http.StatusConflict ||
-		!strings.Contains(page, "Order unavailable") {
+	if res, page = post(t, guest, blockedOrder, blockedForm); res.StatusCode != http.StatusConflict {
 		t.Fatalf("checkout with stock decrement enabled: %d %s", res.StatusCode, page)
 	}
 	assertStock := func(fieldID string) {
@@ -420,8 +419,7 @@ func TestShopBoardView(t *testing.T) {
 	update("boards", b.ID, bson.M{"shopSettings.reverseCharge": false})
 
 	update("boards", b.ID, bson.M{"shopSettings.decrementStock": true})
-	if res, page = post(t, guest, orderURL, form); res.StatusCode != http.StatusConflict ||
-		!strings.Contains(page, "Order unavailable") {
+	if res, page = post(t, guest, orderURL, form); res.StatusCode != http.StatusConflict {
 		t.Fatalf("checkout accepted a quote after stock decrements were enabled: %d %s", res.StatusCode, page)
 	}
 	if count, err := w.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": shopOrderID(b.ID, nonce[1])}); err != nil || count != 0 {

@@ -13,6 +13,8 @@ import (
 )
 
 type shopCartLine struct {
+	fields                      any
+	listID                      string
 	ID, Title, Unit, Total, SKU string
 	UnitMinor, LineMinor        int64
 	Quantity, Stock             int
@@ -112,7 +114,7 @@ func shopCartQuote(products []shopProduct, quantities map[string]int, currency s
 	for _, id := range ids {
 		qty := quantities[id]
 		product, live := byID[id]
-		line := shopCartLine{ID: id, Quantity: qty, Stock: product.Stock,
+		line := shopCartLine{ID: id, fields: product.fields, listID: product.ListID, Quantity: qty, Stock: product.Stock,
 			Unavailable: !live || qty > product.Stock, StockTracked: product.StockTracked, Title: product.Title, Unit: product.Price, SKU: product.SKU}
 		if live {
 			if qty < 1 || product.Minor > (9007199254740991-sum)/int64(qty) {

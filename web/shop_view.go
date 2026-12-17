@@ -18,6 +18,7 @@ var shopDecimal = regexp.MustCompile(`^[0-9]{1,10}([.,][0-9]{1,8})?$`)
 var shopCurrency = regexp.MustCompile(`^[A-Z]{3}$`)
 
 type shopProduct struct {
+	fields any
 	Card
 	Price, SKU, URL, Image string
 	SoldOut                bool
@@ -190,7 +191,7 @@ func (s *Server) boardShop(w http.ResponseWriter, r *http.Request, b *Board, u *
 				if tracked {
 					available = int(max(0, min(999, math.Floor(stock))))
 				}
-				products = append(products, shopProduct{Card: card, Price: shopMoney(minor, digits, currency), SKU: sku,
+				products = append(products, shopProduct{Card: card, fields: rawCards[card.ID]["customFields"], Price: shopMoney(minor, digits, currency), SKU: sku,
 					Minor: minor, Digits: digits, Stock: available, StockTracked: tracked, SoldOut: available == 0, listSort: list.Sort})
 				for _, id := range card.LabelIDs {
 					usedLabels[id] = true
@@ -243,7 +244,7 @@ func (s *Server) boardShop(w http.ResponseWriter, r *http.Request, b *Board, u *
 				canReview = false
 			}
 		}
-		mayOrder := canReview && (u != nil || settings["guestCheckout"] == true) && (!requiresStockUpdate || settings["decrementStock"] == false)
+		mayOrder := canReview && (u != nil || settings["guestCheckout"] == true) && (!requiresStockUpdate || settings["decrementStock"] == false || (checkout && s.shopTransactions(ctx)))
 		quote := shopOrderQuote(b.ID, lines, total, currency, settings)
 		if r.Method == http.MethodPost {
 			if !mayOrder {

@@ -620,7 +620,11 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		Digest    string          `bson:"shopSubmissionDigest"`
 		Order     shopOrderRecord `bson:"shopOrder"`
 	}{card, reference, receipt, shopSubmissionDigest(r, u), record}
-	_, err = s.db.Collection("cards").InsertOne(ctx, order)
+	err = s.insertShopOrder(ctx, shop.ID, settings, lines, order)
+	if errors.Is(err, errShopChanged) || errors.Is(err, mongo.ErrNoDocuments) {
+		http.Error(w, "Order unavailable", http.StatusConflict)
+		return
+	}
 	created := err == nil
 	if mongo.IsDuplicateKeyError(err) {
 		if s.replayShopReceipt(w, r, shop, u) {
