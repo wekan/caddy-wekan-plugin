@@ -1259,6 +1259,18 @@ func formatTodoTxt(d extBoard, want exportWant) string {
 		if want["description"] && i.Description != "" {
 			tail = append(tail, "wekan-description:"+noteValue(i.Description))
 		}
+		if want["checklists"] {
+			for _, check := range i.Checklists {
+				tail = append(tail, "wekan-checklist:"+noteValue(check.Title))
+				for _, item := range check.Items {
+					key := "wekan-open:"
+					if item.Done {
+						key = "wekan-done:"
+					}
+					tail = append(tail, key+noteValue(item.Title))
+				}
+			}
+		}
 		for _, field := range i.CustomFields {
 			if field.Key == "Priority" && priorityLabel.MatchString("priority:"+strings.ToUpper(jsTrim(cdString(field.Value)))) {
 				continue

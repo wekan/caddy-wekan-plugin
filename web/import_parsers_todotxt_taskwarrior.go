@@ -80,12 +80,23 @@ func parseTodoTxt(text string) (jsObject, error) {
 		tags := []any{}
 		meta := map[string]string{}
 		var releaseNames, assigned, notes []string
+		var checks []any
+		var check jsObject
 		var title []string
 		for _, w := range words {
 			if m := todoProject.FindStringSubmatch(w); m != nil {
 				tags = append(tags, unspace(m[1]))
 			} else if m := todoContext.FindStringSubmatch(w); m != nil {
 				tags = append(tags, "@"+unspace(m[1]))
+			} else if m := todoPair.FindStringSubmatch(w); m != nil && (m[1] == "wekan-checklist" || (check != nil && (m[1] == "wekan-open" || m[1] == "wekan-done"))) {
+				caption := jsTrim(todoSprintUnescape.Replace(todoFieldUnescape.Replace(unspace(m[2]))))
+				if m[1] == "wekan-checklist" {
+					check = jsObject{{"title", caption}, {"items", []any{}}}
+					checks = append(checks, check)
+				} else if caption != "" {
+					items := jsGet(check, "items").([]any)
+					check.set("items", append(items, jsObject{{"title", caption}, {"done", m[1] == "wekan-done"}}))
+				}
 			} else if m := todoPair.FindStringSubmatch(w); m != nil && (m[1] == "wekan-description" || (m[1] == "wekan-field" && strings.Contains(m[2], "%3A"))) {
 				note := todoFieldUnescape.Replace(unspace(m[2]))
 				notes = append(notes, todoSprintUnescape.Replace(note))
@@ -127,6 +138,10 @@ func parseTodoTxt(text string) (jsObject, error) {
 		}
 		t.set("title", name)
 		t.set("description", strings.Join(notes, "\n"))
+		if len(checks) > 0 {
+			t.set("checklists", checks)
+			t.set("keep_empty_checklists", true)
+		}
 		if l, ok := meta["list"]; ok && l != "" {
 			t.set("column_name", unspace(l))
 		} else {
