@@ -4188,7 +4188,18 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   }
   if (!window.Meteor) {
     window.Meteor = {
-      connection: { _lastSessionId: '' },
+      connection: {
+        _lastSessionId: '',
+        _mongo_livedata_collections: {
+          boards: {
+            findOne: function (selector) {
+              var board = document.querySelector('.board-wrapper[data-board]');
+              var id = typeof selector === 'string' ? selector : selector && selector._id;
+              if (board && board.dataset.board === id) return { _id: id };
+            },
+          },
+        },
+      },
       // Weddy's pages come drawn by the server: a subscription is ready at
       // once, and there is nothing to stop.
       subscribe: function () {
