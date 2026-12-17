@@ -721,6 +721,15 @@ func historySummaryWithNames(lang, dateFormat string, row, content map[string]an
 		}
 		return current
 	}
+	if entity == "list" && field == "wipLimit" {
+		return historyFieldComparison(row, content, func(value any) string {
+			limit, _ := value.(map[string]any)
+			return historyWipSummary(lang, limit)
+		})
+	}
+	if entity == "checklist" && field == checklistTextHistoryField {
+		return historyListChange(row, content, func(entries []any) string { return checklistTextHistorySummary(lang, entries) })
+	}
 	v, has := content["value"]
 	switch {
 	case has && v == nil:
@@ -744,30 +753,7 @@ func historySummaryWithNames(lang, dateFormat string, row, content map[string]an
 		return x
 	case bool:
 		return jsonNumberOrBool(x)
-	case map[string]any:
-		if docString(content, "field") == "wipLimit" && docString(row, "entityType") == "list" {
-			summary := historyWipSummary(lang, x)
-			before, _ := row["previousContent"].(map[string]any)
-			oldLimit, _ := before["value"].(map[string]any)
-			if docString(before, "field") == "wipLimit" && oldLimit != nil {
-				if previous := historyWipSummary(lang, oldLimit); previous != "" && previous != summary {
-					return previous + " → " + summary
-				}
-			}
-			return summary
-		}
 	case []any:
-		if docString(content, "field") == "checklistItemsAsText" {
-			current := checklistTextHistorySummary(lang, x)
-			before, _ := row["previousContent"].(map[string]any)
-			if entries, ok := before["value"].([]any); ok && docString(before, "field") == field {
-				previous := checklistTextHistorySummary(lang, entries)
-				if previous != current {
-					return orDefault(previous, "—") + " → " + orDefault(current, "—")
-				}
-			}
-			return current
-		}
 		return historyNamedValues(x, func(id string) string { return id })
 	case float64, int32, int64, int:
 		return jsonNumberOrBool(x)
@@ -917,20 +903,26 @@ func historyCustomFields(row map[string]any, nameOf func(string, string) string)
 // A missing snapshot implies an empty list only for an explicit add or
 // removal. An incomplete edit shows the known side without guessing.
 func historyListChange(row, content map[string]any, display func([]any) string) string {
-	field := docString(content, "field")
-	read := func(snapshot map[string]any) string {
-		value, present := snapshot["value"]
-		if !present || docString(snapshot, "field") != field {
-			return ""
-		}
-		if value == nil {
-			return "—"
-		}
+	return historyFieldComparison(row, content, func(value any) string {
 		entries, ok := value.([]any)
 		if !ok {
 			return ""
 		}
 		return orDefault(display(entries), "—")
+	})
+}
+
+func historyFieldComparison(row, content map[string]any, display func(any) string) string {
+	field := docString(content, "field")
+	read := func(snapshot map[string]any) string {
+		value, present := snapshot["value"]
+		if !present || docString(snapshot, "field") != field || snapshot["isDate"] == true {
+			return ""
+		}
+		if value == nil {
+			return "—"
+		}
+		return display(value)
 	}
 	before, _ := row["previousContent"].(map[string]any)
 	old, current := read(before), read(content)
@@ -943,7 +935,7 @@ func historyListChange(row, content map[string]any, display func([]any) string) 
 	if old != "" && current != "" && old != current {
 		return old + " → " + current
 	}
-	return current
+	return orDefault(current, old)
 }
 
 func historyNamedValues(values []any, nameOf func(string) string) string {
