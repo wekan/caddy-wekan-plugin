@@ -188,6 +188,27 @@ func TestSendInvitation(t *testing.T) {
 		t.Fatalf("negative: not while registration is open: %v", out)
 	}
 	_, _ = w.db.Collection("settings").UpdateOne(ctx, bson.M{}, bson.M{"$set": bson.M{"disableRegistration": true, "mailDomainName": "@example.invalid"}})
+	if _, out := call(bobc, `[["disabled@example.invalid"],["`+mine.ID+`"]]`); out["error"] != "not-allowed" {
+		t.Fatal("domain invitations require opt-in")
+	}
+	_, _ = w.db.Collection("settings").UpdateOne(ctx, bson.M{}, bson.M{"$set": bson.M{"allowDomainInvitations": true, "mailDomainName": " EXAMPLE.INVALID "}})
+	probe := &User{Emails: []Email{{Address: "user@example.invalid"}, {Address: "user@otherexample.invalid", Verified: true}}}
+	if w.s.mayInvite((&http.Request{}).WithContext(ctx), probe) {
+		t.Fatal("unverified and partial domain must not qualify")
+	}
+	roleBoard := &Board{Members: []Member{{UserID: bob.ID, IsActive: true, Rest: map[string]any{"customRoleId": "inviter"}}}}
+	if _, err := w.db.Collection("customBoardRoles").InsertOne(ctx, bson.M{"_id": "inviter", "capabilities": bson.M{"inviteToBoard": false}}); err != nil {
+		t.Fatal(err)
+	}
+	if w.s.invitationGrantAllowed(ctx, bob, roleBoard, inviteRolesDefault) {
+		t.Fatal("custom role cannot inherit normal invitation permission")
+	}
+	if _, err := w.db.Collection("customBoardRoles").UpdateOne(ctx, bson.M{"_id": "inviter"}, bson.M{"$set": bson.M{"capabilities.inviteToBoard": true}}); err != nil {
+		t.Fatal(err)
+	}
+	if !w.s.invitationGrantAllowed(ctx, bob, roleBoard, nil) {
+		t.Fatal("custom role grants invitations")
+	}
 	if code, out := call(bobc, `[["grant@example.invalid"],["`+victim.ID+`"]]`); code != 400 || out["error"] != "not-allowed" {
 		t.Fatalf("negative: a domain-approved inviter cannot grant a foreign private board: %v", out)
 	}

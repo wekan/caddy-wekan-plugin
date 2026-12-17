@@ -36,18 +36,23 @@ func (s *Server) inviteRoles(r *http.Request) []string {
 // mayInvite is WeKan's: a site admin; anybody else only while registration is
 // closed and Admin Panel names the mail domain their address is in.
 func (s *Server) mayInvite(r *http.Request, u *User) bool {
+	if u == nil || u.LoginDisabled {
+		return false
+	}
 	if u.IsAdmin {
 		return true
 	}
 	var set struct {
-		DisableRegistration bool   `bson:"disableRegistration"`
-		MailDomainName      string `bson:"mailDomainName"`
+		DisableRegistration    bool   `bson:"disableRegistration"`
+		AllowDomainInvitations bool   `bson:"allowDomainInvitations"`
+		MailDomainName         string `bson:"mailDomainName"`
 	}
 	_ = s.db.Collection("settings").FindOne(r.Context(), bson.M{}).Decode(&set)
-	if !set.DisableRegistration || set.MailDomainName == "" {
+	domain := strings.TrimPrefix(strings.ToLower(strings.TrimSpace(set.MailDomainName)), "@")
+	if !set.DisableRegistration || !set.AllowDomainInvitations || domain == "" {
 		return false
 	}
-	return slices.ContainsFunc(u.Emails, func(e Email) bool { return strings.HasSuffix(e.Address, set.MailDomainName) })
+	return slices.ContainsFunc(u.Emails, func(e Email) bool { return e.Verified && strings.HasSuffix(strings.ToLower(e.Address), "@"+domain) })
 }
 
 // canInviteToBoard is WeKan's: a site admin, or a member whose role Admin
@@ -58,6 +63,20 @@ func canInviteToBoard(u *User, b *Board, roles []string) bool {
 	}
 	m := b.member(u.ID)
 	return m != nil && m.Role() != "" && slices.Contains(roles, m.Role())
+}
+
+func (s *Server) invitationGrantAllowed(ctx context.Context, u *User, b *Board, roles []string) bool {
+	if m := b.member(u.ID); !u.IsAdmin && m != nil && m.IsActive && !m.IsAdmin {
+		if id, _ := m.Rest["customRoleId"].(string); id != "" {
+			var role struct {
+				Capabilities struct {
+					Invite bool `bson:"inviteToBoard"`
+				} `bson:"capabilities"`
+			}
+			return s.db.Collection("customBoardRoles").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&role) == nil && role.Capabilities.Invite
+		}
+	}
+	return canInviteToBoard(u, b, roles)
 }
 
 // invitationCode is WeKan's generateInvitationCode: 16 random bytes, base64url.
@@ -84,7 +103,7 @@ func (s *Server) methodSendInvitation(r *http.Request, u *User, args []json.RawM
 	roles := s.inviteRoles(r)
 	for _, id := range boards {
 		var b Board
-		if !validID(id) || s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&b) != nil || !canInviteToBoard(u, &b, roles) {
+		if !validID(id) || s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&b) != nil || !s.invitationGrantAllowed(ctx, u, &b, roles) {
 			// As WeKan records it: no user, so the attempt never disables an account.
 			s.recordSecurity(r, securityEvent{Key: "authz.invitation-boards", Action: "blocked", Source: "sendInvitation",
 				Detail: "Invitation refused because the caller cannot invite to a requested board."})
