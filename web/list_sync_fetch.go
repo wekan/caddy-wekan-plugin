@@ -52,7 +52,7 @@ func (s *Server) methodRepositoryIssuePage(r *http.Request, u *User, args []json
 	src := list.Source
 	var issue string
 	if len(args) == 4 {
-		if json.Unmarshal(args[3], &issue) != nil || issue == "" || (src.Type != "googlekeep" && src.Type != "mstodo" && !taskHierarchy(src.Type) && (!src.Comments || !githubIssueNumber.MatchString(issue))) {
+		if json.Unmarshal(args[3], &issue) != nil || issue == "" || (src.Type != "plannerapi" && src.Type != "googlekeep" && src.Type != "mstodo" && !taskHierarchy(src.Type) && (!src.Comments || !githubIssueNumber.MatchString(issue))) {
 			return nil, denied
 		}
 	}
@@ -99,6 +99,65 @@ func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter stri
 	var path string
 	header, auth := "Authorization", "token "+token
 	switch kind {
+	case "plannerapi":
+		if !tickTickTarget.MatchString(project) || filter != "" || len(issue) > 4096 {
+			return nil, invalid
+		}
+		plan, bucket, _ := strings.Cut(project, "/")
+		path = "/v1.0/planner/plans/" + plan
+		read := func(path string) (json.RawMessage, map[string]any, error) {
+			body, err := repositoryGet(ctx, origin+path, "Authorization", "Bearer "+token)
+			var row map[string]any
+			if err != nil || len(body) > 4<<20 || json.Unmarshal(body, &row) != nil || row == nil {
+				return nil, nil, invalid
+			}
+			return body, row, nil
+		}
+		expectedID := plan
+		switch page {
+		case 1, 5:
+			if issue != "" {
+				return nil, invalid
+			}
+			if page == 5 {
+				if !slices.Contains(fields, "labels") {
+					return nil, invalid
+				}
+				path += "/details"
+			}
+		case 2, 3:
+			expectedID = ""
+			if page == 2 {
+				path += "/buckets"
+			} else {
+				path += "/tasks"
+			}
+			if issue != "" {
+				key, value, ok := strings.Cut(issue, ":")
+				if !ok || value == "" || (key != "skiptoken" && key != "skip") {
+					return nil, invalid
+				}
+				path += "?$" + key + "=" + url.QueryEscape(value)
+			}
+		case 4:
+			if !tickTickID.MatchString(issue) || !slices.Contains(fields, "description") {
+				return nil, invalid
+			}
+			path = "/v1.0/planner/tasks/" + issue
+			_, task, err := read(path)
+			if err != nil || task["id"] != issue || task["planId"] != plan || (bucket != "" && task["bucketId"] != bucket) {
+				return nil, invalid
+			}
+			expectedID = issue
+			path += "/details"
+		default:
+			return nil, invalid
+		}
+		body, row, err := read(path)
+		if err != nil || (expectedID != "" && row["id"] != expectedID) {
+			return nil, invalid
+		}
+		return body, nil
 	case "googlekeep":
 		if project != "all" || filter != "" || page != 1 || len(issue) > 4096 {
 			return nil, invalid

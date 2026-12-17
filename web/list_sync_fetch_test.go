@@ -232,6 +232,37 @@ func TestRepositoryGoogleTasks(t *testing.T) {
 	}
 }
 
+func TestRepositoryPlanner(t *testing.T) {
+	old := http.DefaultTransport
+	defer func() { http.DefaultTransport = old }()
+	calls := 0
+	http.DefaultTransport = repositoryTransport(func(r *http.Request) (*http.Response, error) {
+		calls++
+		if r.URL.Host != "graph.microsoft.com" || r.URL.Scheme != "https" || r.Header.Get("Authorization") != "Bearer synthetic" {
+			t.Fatal(r.URL)
+		}
+		var body string
+		switch r.URL.RequestURI() {
+		case "/v1.0/planner/plans/P/tasks?$skiptoken=a%26b":
+			body = `{"value":[]}`
+		case "/v1.0/planner/tasks/T":
+			body = `{"id":"T","planId":"P","bucketId":"B"}`
+		case "/v1.0/planner/tasks/T/details":
+			body = `{"id":"T","description":"Draft"}`
+		default:
+			t.Fatal(r.URL)
+		}
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(body))}, nil
+	})
+	read := func(project string, page int, cursor string, fields ...string) error {
+		_, err := fetchRepositoryPage(context.Background(), "plannerapi", "https://graph.microsoft.com", project, "", page, "synthetic", cursor, fields...)
+		return err
+	}
+	if read("P/B", 3, "skiptoken:a&b") != nil || read("P/B", 4, "T", "description") != nil || read("P/C", 4, "T", "description") == nil || read("P/B", 4, "T") == nil || read("P/B", 5, "") == nil || calls != 4 {
+		t.Fatal("unexpected Planner scope")
+	}
+}
+
 func TestRepositoryGoogleKeep(t *testing.T) {
 	old := http.DefaultTransport
 	defer func() { http.DefaultTransport = old }()

@@ -125,7 +125,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 					if provider == "googlekeep" || (field == "startDate" && provider == "googletasks") || (field == "subtasks" && !taskHierarchy(provider)) {
 						return nil, invalid
 					}
-					if !taskProvider(provider) || ((field == "reminderDate" || field == "labels") && provider != "mstodo") || (field == "dueComplete" && provider != "ticktickapi") {
+					if !taskProvider(provider) || (field == "reminderDate" && provider != "mstodo") || (field == "labels" && provider != "mstodo" && provider != "plannerapi") || (field == "dueComplete" && provider != "ticktickapi" && provider != "plannerapi") {
 						return nil, invalid
 					}
 					if !slices.Contains(taskFields, field.(string)) {
@@ -254,7 +254,7 @@ func publicProvider(name string) (string, string) {
 	switch name {
 	case "googlekeep":
 		return name, "https://keep.googleapis.com"
-	case "mstodo":
+	case "mstodo", "plannerapi":
 		return name, "https://graph.microsoft.com"
 	case "googletasks":
 		return name, "https://tasks.googleapis.com"
@@ -277,7 +277,7 @@ func publicProvider(name string) (string, string) {
 }
 
 func repositoryKey(provider, origin, project string) string {
-	if provider == "ticktickapi" {
+	if provider == "ticktickapi" || provider == "plannerapi" {
 		project, _, _ = strings.Cut(project, "/")
 	}
 	key, _ := json.Marshal([]string{provider, origin, project})
@@ -310,7 +310,7 @@ var asanaTarget = regexp.MustCompile(`^([0-9]{1,32}(?:/[0-9]{1,32})?)$`)
 var asanaID = regexp.MustCompile(`^[0-9]{1,32}$`)
 
 func taskProvider(provider string) bool {
-	return taskHierarchy(provider) || provider == "ticktickapi" || provider == "mstodo" || provider == "googlekeep"
+	return taskHierarchy(provider) || (provider == "ticktickapi" || provider == "plannerapi") || provider == "mstodo" || provider == "googlekeep"
 }
 
 var tickTickTarget = regexp.MustCompile(`^([a-zA-Z0-9_-]{1,128}(?:/[a-zA-Z0-9_-]{1,128})?)$`)
@@ -540,7 +540,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	revision, number := r.PostFormValue("revision"), r.PostFormValue("number")
 	title, body := strings.TrimSpace(r.PostFormValue("title")), r.PostFormValue("body")
 	discussion := provider == "todoistapi" && todoistID.MatchString(r.PostFormValue("project")) && number == "todoist-project:"+r.PostFormValue("project")
-	if !validID(id) || !validID(lane) || revision == "" || (provider == "googlekeep" && !keepNoteID.MatchString(number)) || (provider == "mstodo" && !msTaskID.MatchString(number)) || (provider == "ticktickapi" && !tickTickID.MatchString(number)) || (taskHierarchy(provider) && !discussion && !taskID(provider, number)) || (!taskProvider(provider) && !githubIssueNumber.MatchString(number)) ||
+	if !validID(id) || !validID(lane) || revision == "" || (provider == "googlekeep" && !keepNoteID.MatchString(number)) || (provider == "mstodo" && !msTaskID.MatchString(number)) || ((provider == "ticktickapi" || provider == "plannerapi") && !tickTickID.MatchString(number)) || (taskHierarchy(provider) && !discussion && !taskID(provider, number)) || (!taskProvider(provider) && !githubIssueNumber.MatchString(number)) ||
 		title == "" || len(title) > 4096 || len(body) > 262144 || strings.ContainsRune(title+body, 0) {
 		w.WriteHeader(http.StatusBadRequest)
 		return

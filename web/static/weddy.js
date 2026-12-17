@@ -5897,13 +5897,14 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     summary.hidden = !settings || !settings.type;
     document.querySelector('.js-pop-over .js-list-sync-none').hidden = !summary.hidden;
     var editor = document.querySelector('.js-pop-over .js-github-sync');
-    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo', 'ticktickapi', 'asana', 'todoistapi', 'googletasks', 'mstodo', 'googlekeep'].includes(settings.type) && (settings.public === 'true' || settings.private === 'true')))) {
+    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo', 'ticktickapi', 'asana', 'todoistapi', 'googletasks', 'mstodo', 'googlekeep', 'plannerapi'].includes(settings.type) && (settings.public === 'true' || settings.private === 'true')))) {
       editor.hidden = settings.private === 'true';
       editor.dataset.private = settings.private;
       editor.dataset.list = menuList.dataset.list;
       editor.dataset.revision = settings.revision;
       if (settings.type === 'todoistapi') editor.elements.provider.add(new Option('Todoist', settings.type));
       if (settings.type === 'googlekeep') editor.elements.provider.add(new Option('Google Keep', settings.type));
+      if (settings.type === 'plannerapi') editor.elements.provider.add(new Option('Microsoft Planner', settings.type));
       if (settings.type === 'mstodo') editor.elements.provider.add(new Option('Microsoft To Do', settings.type));
       if (settings.type === 'googletasks') editor.elements.provider.add(new Option('Google Tasks', settings.type));
       if (settings.type === 'asana') editor.elements.provider.add(new Option('Asana', settings.type));
@@ -5968,7 +5969,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.elements.enabled.checked = settings.enabled !== 'false';
     }
     if (summary.hidden) return;
-    summary.querySelector('.js-list-sync-type').textContent = settings.type === 'googlekeep' ? 'Google Keep' : settings.type === 'mstodo' ? 'Microsoft To Do' : settings.type === 'googletasks' ? 'Google Tasks' : settings.type === 'ticktickapi' ? 'TickTick' : settings.type === 'asana' ? 'Asana' : settings.type === 'todoistapi' ? 'Todoist' : settings.type;
+    summary.querySelector('.js-list-sync-type').textContent = settings.type === 'plannerapi' ? 'Microsoft Planner' : settings.type === 'googlekeep' ? 'Google Keep' : settings.type === 'mstodo' ? 'Microsoft To Do' : settings.type === 'googletasks' ? 'Google Tasks' : settings.type === 'ticktickapi' ? 'TickTick' : settings.type === 'asana' ? 'Asana' : settings.type === 'todoistapi' ? 'Todoist' : settings.type;
     summary.querySelector('.js-list-sync-project-key').textContent = settings.project;
     summary.querySelector('.js-list-sync-enabled').checked = settings.enabled !== 'false';
     var stop = summary.querySelector('.js-list-sync-clear');
@@ -6685,7 +6686,98 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     throw new Error('Too many Keep pages');
   }
 
+  async function plannerTasks(project, request, settings) {
+    const [plan, bucket] = project.split('/');
+    const valid = id => typeof id === 'string' && /^[a-zA-Z0-9_-]{1,128}$/.test(id);
+    let pages = 0, details = 0;
+    async function collection(kind, name) {
+      const rows = new Map(), seen = new Set();
+      let cursor = '';
+      while (++pages <= 100) {
+        const data = await request(kind, cursor);
+        if (!Array.isArray(data?.value)) throw new Error('Invalid Planner page');
+        for (const row of data.value) {
+          const title = kind === 2 ? row?.name : row?.title;
+          if (!valid(row?.id) || row.planId !== plan || typeof title !== 'string' || !title.trim() ||
+              rows.has(row.id) || rows.size >= 20000) throw new Error('Invalid Planner record');
+          rows.set(row.id, row);
+        }
+        const next = data['@odata.nextLink'];
+        if (!next) return rows;
+        const url = new URL(next);
+        if (url.origin !== 'https://graph.microsoft.com' || url.username || url.password || url.hash ||
+            url.pathname !== '/v1.0/planner/plans/' + plan + '/' + name) throw new Error('Invalid Planner page URL');
+        const key = url.searchParams.has('$skiptoken') ? 'skiptoken' : 'skip';
+        const value = url.searchParams.get('$' + key);
+        cursor = key + ':' + value;
+        if (!value || cursor.length > 4096 || seen.has(cursor)) throw new Error('Invalid Planner cursor');
+        seen.add(cursor);
+      }
+      throw new Error('Too many Planner pages');
+    }
+    function labels(applied, names) {
+      if (!applied || typeof applied !== 'object' || Array.isArray(applied)) return;
+      const result = new Set();
+      for (const [key, active] of Object.entries(applied)) {
+        if (key === '@odata.type' && typeof active === 'string') continue;
+        const match = /^category([1-9]|1[0-9]|2[0-5])$/.exec(key);
+        if (!match || typeof active !== 'boolean') return;
+        if (!active) continue;
+        const name = names?.[key];
+        if (name === null || name === '') result.add('Planner category ' + match[1]);
+        else if (typeof name === 'string' && name.trim()) result.add(name.trim());
+        else return;
+      }
+      return [...result];
+    }
+    if ((await request(1))?.id !== plan) throw new Error('Wrong Planner plan');
+    const buckets = await collection(2, 'buckets');
+    if (bucket && !buckets.has(bucket)) throw new Error('Missing Planner bucket');
+    const rows = await collection(3, 'tasks');
+    let names;
+    if (settings.labels === 'true') {
+      const info = await request(5);
+      if (info?.id !== plan) throw new Error('Wrong Planner categories');
+      names = info.categoryDescriptions;
+    }
+    const tasks = new Map();
+    for (const task of rows.values()) {
+      if (bucket && !valid(task.bucketId)) throw new Error('Missing Planner task bucket');
+      if (bucket && task.bucketId !== bucket) continue;
+      const fields = {};
+      for (const key of ['startDate', 'dueDate']) {
+        const value = task[key + 'Time'];
+        if (value === null) fields[key] = 'clear';
+        else if (typeof value === 'string' && /^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(value) &&
+            Number.isFinite(Date.parse(value)) && new Date(value.slice(0, 10)).toISOString().startsWith(value.slice(0, 10))) {
+          fields[key] = String(Date.parse(value));
+        }
+      }
+      const progress = task.percentComplete;
+      if (Number.isInteger(progress) && progress >= 0 && progress <= 100) fields.dueComplete = String(progress === 100);
+      let body = '';
+      if (settings.description !== 'false' && task.hasDescription !== false) {
+        if (++details > 900) throw new Error('Too many Planner descriptions');
+        const info = await request(4, task.id);
+        if (info?.id !== task.id || (info.description !== null && typeof info.description !== 'string')) {
+          throw new Error('Invalid Planner description');
+        }
+        body = (info.description || '').replace(/[\\\x60*_[\]~<>]/g, '\\$&');
+      }
+      tasks.set(task.id, { number: task.id, title: task.title.trim(), body, taskFields: fields,
+        labels: labels(task.appliedCategories, names), state: progress === 100 ? 'closed' : 'open' });
+    }
+    return tasks;
+  }
+
   async function publicRepositoryIssues(provider, project, filter, signal, saved) {
+    if (provider === 'plannerapi') {
+      if (!saved) throw new Error('Missing Planner credential');
+      return plannerTasks(project, function (kind, cursor) {
+        page = kind;
+        return read('', cursor);
+      }, saved.settings);
+    }
     if (provider === 'googlekeep') {
       if (!saved || project !== 'all') throw new Error('Invalid Keep source');
       page = 1;
@@ -7106,7 +7198,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
                 milestoneClosed: githubMilestoneDate(issue.milestone && issue.milestone.closed_at),
                 number: issue.number, reviewedCard: issue.reviewedCard || '', state: issue.state, title: issue.title, body: form.dataset.description === 'false' ? '' : issue.body || '' },
             form.dataset.sprint === 'true' ? gitlabSprint(issue.iteration) : {},
-            ['ticktickapi', 'asana', 'todoistapi', 'googletasks', 'mstodo'].includes(form.elements.provider.value) ? issue.taskFields : {}, choices))
+            ['ticktickapi', 'asana', 'todoistapi', 'googletasks', 'mstodo', 'plannerapi'].includes(form.elements.provider.value) ? issue.taskFields : {}, choices))
         });
         if (response.status === 409 && (response.headers.get('content-type') || '').includes('application/json')) {
           conflict = await response.json();
