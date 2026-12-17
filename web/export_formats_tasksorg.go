@@ -44,7 +44,13 @@ func tasksorgMillis(iso string, allDayAware bool) int64 {
 	return ms - ms%60000 + 1000
 }
 
-func formatTasksOrgBackup(d extBoard, now time.Time) any {
+func writeTaskAssignees(task *jsObject, item extItem) {
+	if names := uniqStrings(people(item)); len(names) > 0 {
+		task.set("wekanAssignees", names)
+	}
+}
+
+func formatTasksOrgBackup(d extBoard, now time.Time, includePeople bool) any {
 	planning := exportTextPlanning(d)
 	timestamp := now.UnixMilli()
 	boardSrc := d.Board.ID
@@ -153,6 +159,9 @@ func formatTasksOrgBackup(d extBoard, now time.Time) any {
 		}
 		task := jsObject{}
 		task.set("title", title)
+		if includePeople {
+			writeTaskAssignees(&task, i)
+		}
 		if priority, ok := jsGet(i.CustomFields, "Priority").(string); ok {
 			if index := slices.Index(tasksorgPriority, priority); index >= 0 {
 				task.set("priority", index)

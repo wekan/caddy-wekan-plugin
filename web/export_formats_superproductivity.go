@@ -102,7 +102,7 @@ type spTag struct {
 	taskIDs            []string
 }
 
-func formatSuperProductivity(d extBoard, now int64) string {
+func formatSuperProductivity(d extBoard, now int64, includePeople bool) string {
 	planning := exportTextPlanning(d)
 	boardTitle := jsTrim(d.Board.Title)
 	if boardTitle == "" {
@@ -320,6 +320,9 @@ func formatSuperProductivity(d extBoard, now int64) string {
 			{"timeEstimate", timeEstimate}, {"isDone", isDone}, {"notes", strings.Join(notes, "\n\n")}, {"tagIds", tagIDs},
 			{"created", created}, {"attachments", []any{}}, {"projectId", projectID}} {
 			t.set(kv.k, kv.v)
+		}
+		if includePeople {
+			writeTaskAssignees(&t, i)
 		}
 		if root >= 0 {
 			t.set("parentId", taskIDOf[root])

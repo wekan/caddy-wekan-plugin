@@ -68,8 +68,8 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 	formats["businessmap"] = string(jsJSON(formatBusinessmapSheets(d), ""))
 	formats["vikunja"] = formatVikunja(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC))
 	formats["planner"] = string(jsJSON(formatPlannerRows(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC)), ""))
-	formats["superproductivity"] = formatSuperProductivity(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC).UnixMilli())
-	formats["tasksorg"] = string(jsJSON(formatTasksOrgBackup(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC)), ""))
+	formats["superproductivity"] = formatSuperProductivity(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC).UnixMilli(), false)
+	formats["tasksorg"] = string(jsJSON(formatTasksOrgBackup(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC), false), ""))
 	formats["focalboard"] = formatFocalboard(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC).UnixMilli())
 	for f, format := range apiFormatters {
 		formats[f] = string(jsJSON(format(d), ""))

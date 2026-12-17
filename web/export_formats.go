@@ -1334,9 +1334,9 @@ func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format s
 	case "wrikeworkflow":
 		return jsJSON(formatWrikeWorkflow(d, s.boardRuleParts(ctx, b.ID)), "")
 	case "superproductivity":
-		return []byte(formatSuperProductivity(d, time.Now().UnixMilli()))
+		return []byte(formatSuperProductivity(d, time.Now().UnixMilli(), want["people"]))
 	case "tasksorg":
-		return jsJSON(formatTasksOrgBackup(d, time.Now()), "")
+		return jsJSON(formatTasksOrgBackup(d, time.Now(), want["people"]), "")
 	case "focalboard":
 		return []byte(formatFocalboard(d, time.Now().UnixMilli()))
 	case "taiga":

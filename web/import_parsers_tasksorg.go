@@ -227,6 +227,7 @@ func parseTasksOrgBackup(input any) (jsObject, error) {
 		created, _ := tasksorgDate(jsGet(task, "creationDate"), false)
 		t := jsObject{}
 		t.set("title", title)
+		readBoardAssignees(&t, task)
 		t.set("description", tasksorgText(jsGet(task, "notes")))
 		t.set("column_name", column)
 		t.set("swimlane_name", "Default")

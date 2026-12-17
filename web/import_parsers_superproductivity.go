@@ -311,6 +311,7 @@ func parseSuperProductivity(input string) (jsObject, error) {
 		}
 		t := jsObject{}
 		t.set("title", jsOr(jsTrim(spText(jsGet(task, "title"))), "Untitled"))
+		readBoardAssignees(&t, task)
 		t.set("description", description)
 		t.set("column_name", list)
 		t.set("swimlane_name", nameFor(projectID))
