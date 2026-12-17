@@ -134,7 +134,15 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 					sprint = true
 				case "releases":
 					releases = true
+				case "asanaPeople":
+					if provider != "asana" {
+						return nil, invalid
+					}
+					people = true
 				case "repositoryPeople":
+					if taskProvider(provider) {
+						return nil, invalid
+					}
 					people = true
 				default:
 					return nil, invalid
@@ -295,7 +303,7 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 		pattern = gitlabSyncTarget
 	}
 	if taskProvider(provider) {
-		if !method || filterID != "" || releases || people || sprint || archiveCards || issueDetails || syncComments || syncLabels || username != "" {
+		if !method || filterID != "" || releases || (people && provider != "asana") || sprint || archiveCards || issueDetails || syncComments || syncLabels || username != "" {
 			return http.StatusBadRequest
 		}
 		project = strings.TrimSpace(targetProject)
@@ -417,7 +425,11 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 		source["fields"] = append(source["fields"].(bson.A), "releases")
 	}
 	if people {
-		source["fields"] = append(source["fields"].(bson.A), "repositoryPeople")
+		field := "repositoryPeople"
+		if provider == "asana" {
+			field = "asanaPeople"
+		}
+		source["fields"] = append(source["fields"].(bson.A), field)
 	}
 	if milestone != "" {
 		source["filterId"] = milestone
@@ -704,7 +716,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			match["title"] = eq(duplicate.Title)
 			result, err := cards.UpdateOne(ctx, match, bson.M{"$unset": bson.M{
 				"syncSourceKey": "", "syncExternalId": "", "syncSourceType": "", "syncLastSource": "",
-				"syncLabelIds": "", "syncIssueState": "", "repositorySyncedMemberIds": "", "syncClosedByWeKan": "", "syncArchivedFromSourceAt": ""},
+				"syncLabelIds": "", "syncIssueState": "", "repositorySyncedMemberIds": "", "asanaSyncedMemberIds": "", "syncClosedByWeKan": "", "syncArchivedFromSourceAt": ""},
 				"$set": bson.M{"modifiedAt": time.Now().UTC()}})
 			if err != nil || result.MatchedCount != 1 {
 				w.WriteHeader(http.StatusConflict)
@@ -778,6 +790,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			Description   string    `bson:"description"`
 			Members       []string  `bson:"members"`
 			Owned         []string  `bson:"repositorySyncedMemberIds"`
+			AsanaOwned    []string  `bson:"asanaSyncedMemberIds"`
 			Scrum         bson.M    `bson:"scrum"`
 			Revision      any       `bson:"scrumRevision"`
 			Start         any       `bson:"startAt"`
@@ -951,9 +964,12 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			match["labelIds"] = card.Labels
 			match["syncLabelIds"] = card.OwnedLabels
 		}
+		if provider == "asana" {
+			card.Owned = card.AsanaOwned
+		}
 		if people != nil && people.merge(card.Members, card.Owned, set) {
 			match["members"] = card.Members
-			match["repositorySyncedMemberIds"] = card.Owned
+			match[people.ownership] = card.Owned
 		}
 		commentCard = card.ID
 		if len(set) == 0 && len(comments) == 0 {
@@ -1154,12 +1170,16 @@ func (s *Server) githubRelease(r *http.Request, boardID, milestone string) ([]st
 }
 
 func (summary *listSyncSummary) SyncPeople() bool {
+	if summary.Type == "asana" {
+		return slices.Contains(summary.Fields, "asanaPeople")
+	}
 	return slices.Contains(summary.Fields, "repositoryPeople")
 }
 
 type githubPeople struct {
-	wanted   []string
-	complete bool
+	ownership string
+	wanted    []string
+	complete  bool
 }
 
 func (s *Server) githubPeopleFor(r *http.Request, b *Board) (*githubPeople, error) {
@@ -1167,7 +1187,13 @@ func (s *Server) githubPeopleFor(r *http.Request, b *Board) (*githubPeople, erro
 	if json.Unmarshal([]byte(r.PostFormValue("emails")), &emails) != nil || emails == nil || len(emails) > 100 {
 		return nil, fmt.Errorf("invalid assignees")
 	}
-	people := &githubPeople{complete: true}
+	people := &githubPeople{complete: true, ownership: "repositorySyncedMemberIds"}
+	if r.PostFormValue("provider") == "asana" {
+		if len(emails) > 1 {
+			return nil, fmt.Errorf("multiple Asana assignees")
+		}
+		people.ownership = "asanaSyncedMemberIds"
+	}
 	if len(emails) == 0 {
 		return people, nil
 	}
@@ -1220,7 +1246,7 @@ func (s *Server) githubPeopleFor(r *http.Request, b *Board) (*githubPeople, erro
 
 // Only remove assignments this source added, and only on a complete lookup.
 func (p *githubPeople) merge(current, previous []string, set bson.M) bool {
-	return mergeRepositoryIDs(current, previous, p.wanted, p.complete, set, "members", "repositorySyncedMemberIds")
+	return mergeRepositoryIDs(current, previous, p.wanted, p.complete, set, "members", p.ownership)
 }
 func mergeRepositoryIDs(current, previous, wanted []string, complete bool, set bson.M, field, ownedField string) bool {
 	members, owned := []string{}, []string{}

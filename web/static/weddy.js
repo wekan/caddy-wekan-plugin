@@ -5959,7 +5959,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       if (typeof task.name !== 'string' || !task.name.trim() || typeof task.completed !== 'boolean' ||
           (task.notes != null && typeof task.notes !== 'string')) throw new Error('Invalid Asana task');
       tasks.set(task.gid, { number: task.gid, title: task.name, body: task.notes || '',
-        state: task.completed ? 'closed' : 'open', taskFields: asanaDates(task) });
+        state: task.completed ? 'closed' : 'open', taskFields: asanaDates(task),
+        assignee: task.assignee });
     }
     return tasks;
   }
@@ -6093,6 +6094,12 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     return Number.isFinite(stamp) && stamp >= 0 && stamp < 253402300800000 ? String(stamp) : '';
   }
   async function repositoryAssigneeEmails(issue, profiles, provider, authenticated) {
+    if (provider === 'asana') {
+      if (issue.assignee === null) return '[]';
+      var email = issue.assignee?.email;
+      if (typeof email !== 'string' || !/^[^\s@]+@[^\s@]+$/.test(email.trim())) return '';
+      return JSON.stringify([email.trim().toLowerCase()]);
+    }
     if (authenticated) {
       if (!Array.isArray(issue.syncAssigneeEmails) || !Array.isArray(issue.assignees) ||
           issue.syncAssigneeEmails.length !== issue.assignees.length) return '';
@@ -6336,7 +6343,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
             (issue.state === 'closed' && form.dataset.archive !== 'true'))) {
           comments = await repositoryComments(form, issue.number, collect);
         }
-        var emails = issue.state === 'open' && form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value, form.dataset.private === 'true') : '';
+        var emails = (issue.state === 'open' || form.elements.provider.value === 'asana') && form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value, form.dataset.private === 'true') : '';
         if (!form.isConnected) return;
         var response = await fetch(form.action.replace(/github-sync$/, 'github-issue'), {
           method: 'POST', credentials: 'same-origin',

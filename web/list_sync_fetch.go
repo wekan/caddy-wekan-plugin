@@ -63,7 +63,7 @@ func (s *Server) methodRepositoryIssuePage(r *http.Request, u *User, args []json
 	if s.db.Collection("listSyncCredentials").FindOne(ctx, selector).Decode(&credential) != nil {
 		return nil, denied
 	}
-	data, err := fetchRepositoryPage(ctx, src.Type, src.Origin, src.Project, src.Filter, page, credential.Token, issue)
+	data, err := fetchRepositoryPage(ctx, src.Type, src.Origin, src.Project, src.Filter, page, credential.Token, issue, src.Fields...)
 	if err != nil {
 		return nil, &methodError{"sync-fetch-failed", "Repository request failed"}
 	}
@@ -85,7 +85,7 @@ func (s *Server) methodRepositoryIssuePage(r *http.Request, u *User, args []json
 	return data, nil
 }
 
-func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter string, page int, token, issue string) (json.RawMessage, error) {
+func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter string, page int, token, issue string, fields ...string) (json.RawMessage, error) {
 	invalid := &methodError{"sync-fetch-failed", "Invalid repository response"}
 	_, expected := publicProvider(kind)
 	if origin != expected || token == "" || strings.ContainsAny(token, "\x00\r\n") || (filter != "" && !githubMilestone.MatchString(filter)) {
@@ -119,6 +119,9 @@ func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter stri
 			path += "/sections?limit=100&opt_fields=name"
 		case 3:
 			path += "/tasks?limit=100&opt_fields=name,completed,notes,memberships.project.gid,memberships.section.gid,start_on,start_at,due_on,due_at"
+			if slices.Contains(fields, "asanaPeople") {
+				path += ",assignee.email"
+			}
 		default:
 			return nil, invalid
 		}
