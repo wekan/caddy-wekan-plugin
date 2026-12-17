@@ -892,8 +892,12 @@ func (s *Server) CreateBoard(ctx context.Context, u *User, title string) (*Board
 // insertBoard makes the board itself: its maker its admin, WeKan's six
 // default labels, unnamed. The caller has decided that u may make it.
 func (s *Server) insertBoard(ctx context.Context, u *User, title, typ, permission string) (*Board, error) {
+	return s.insertColoredBoard(ctx, u, title, typ, permission, "")
+}
+
+func (s *Server) insertColoredBoard(ctx context.Context, u *User, title, typ, permission, color string) (*Board, error) {
 	now := time.Now().UTC()
-	b := &Board{ID: randomID(), Title: title, Slug: slugify(title), Permission: permission, Type: typ, CreatedAt: now,
+	b := &Board{ID: randomID(), Title: title, Slug: slugify(title), Permission: permission, Type: typ, Color: color, CreatedAt: now,
 		Members: []Member{{UserID: u.ID, IsAdmin: true, IsActive: true}}}
 	// WeKan's six default labels, unnamed.
 	for _, color := range []string{"green", "yellow", "orange", "red", "purple", "blue"} {

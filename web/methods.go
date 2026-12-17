@@ -116,6 +116,7 @@ func (s *Server) methods() map[string]methodFunc {
 		"toggleSubmitOnEnter":               s.methodToggleSubmitOnEnter,
 		"toggleCustomFieldsGrid":            s.methodToggleCustomFieldsGrid,
 		"api.attachment.delete":             s.methodAttachmentDelete,
+		"createBoardFromCard":               s.methodCreateBoardFromCard,
 		"archiveSelectedCards":              s.methodArchiveSelectedCards,
 		"/cards/update":                     s.methodCardsUpdate,
 		"/boards/update":                    s.methodBoardsUpdate,
