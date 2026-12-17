@@ -1031,6 +1031,112 @@ func preferRunLength(a, b, p, q, lo, hi int, lazy, outerLazy bool) bool {
 // are matched at each candidate boundary. Resolve captures only at the chosen boundary.
 var repeatedRunPrefix = regexp.MustCompile(strings.Replace(strings.TrimSuffix(boundedTemplateGroup.String(), "$"), "(.*)", "(.*?)", 1) + "(.*)$")
 
+type compositeTerm struct {
+	matcher   *regexp.Regexp
+	low, high int
+	lazy      bool
+}
+
+type compositeMatch struct{ last, end, finish int }
+
+// Work backwards over counts. Each term chooses the first feasible
+// endpoint in quantifier order, carrying the final block to the caller.
+func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool, suffix *regexp.Regexp, work int) (map[int]compositeMatch, bool) {
+	offsets := make([]int, 0, len(value)+1)
+	for i := range value {
+		offsets = append(offsets, i)
+	}
+	offsets = append(offsets, len(value))
+	size := len(offsets)
+	width := 0
+	for _, term := range terms {
+		width += term.low
+	}
+	if width == 0 {
+		return nil, false
+	}
+	hi = min(hi, (size-1)/width)
+	results := make(map[int]compositeMatch)
+	if hi < lo {
+		return results, true
+	}
+	if hi > work/size/len(terms) {
+		return nil, false
+	}
+	stops := make([]int, size)
+	for i, offset := range offsets {
+		stops[i] = -1
+		if m := suffix.FindStringIndex(value[offset:]); m != nil {
+			stops[i] = offset + m[1]
+		}
+	}
+	next, current := make([]compositeMatch, size), make([]compositeMatch, size)
+	ends, row, nearest := make([]int, size), make([]int, size), make([]int, size)
+	for n := hi; n >= 0; n-- {
+		for i := range ends {
+			ends[i] = -1
+			if n < hi && next[i].finish >= 0 {
+				ends[i] = i
+			}
+		}
+		if n < hi {
+			for k := len(terms) - 1; k >= 0; k-- {
+				t := terms[k]
+				pos := -1
+				for j := 0; j < size; j++ {
+					i := j
+					if t.lazy {
+						i = size - 1 - j
+					}
+					if ends[i] >= 0 {
+						pos = i
+					}
+					nearest[i] = pos
+				}
+				run := 0
+				for i := size - 1; i >= 0; i-- {
+					if i+1 < size && t.matcher.MatchString(value[offsets[i]:offsets[i+1]]) {
+						run++
+					} else {
+						run = 0
+					}
+					row[i] = -1
+					if run < t.low {
+						continue
+					}
+					low, high := i+t.low, i+min(run, t.high)
+					j := nearest[high]
+					if t.lazy {
+						j = nearest[low]
+					}
+					if j >= low && j <= high {
+						row[i] = ends[j]
+					}
+				}
+				ends, row = row, ends
+			}
+		}
+		for i, j := range ends {
+			current[i] = compositeMatch{-1, offsets[i], -1}
+			if n >= lo && stops[i] >= 0 && (j < 0 || lazy) {
+				current[i].finish = stops[i]
+			} else if j >= 0 {
+				current[i] = next[j]
+				if current[i].last < 0 {
+					current[i].last = offsets[i]
+				}
+			}
+		}
+		current, next = next, current
+	}
+	for i, m := range next {
+		if m.finish >= 0 {
+			results[offsets[i]] = m
+		}
+	}
+	return results, true
+}
+
 // Composite blocks can be walked without backtracking when a mandatory
 // delimiter ends each variable span. RE2 resolves overlap inside the span.
 func templateCompositeRun(value, pattern, prefix, repl string, global bool) (string, bool) {
@@ -1078,6 +1184,7 @@ func templateCompositeRun(value, pattern, prefix, repl string, global bool) (str
 		return "", false
 	}
 	var pending []*regexp.Regexp
+	var layers []compositeTerm
 	work := 1000000
 	for _, term := range terms {
 		unit := term
@@ -1104,6 +1211,21 @@ func templateCompositeRun(value, pattern, prefix, repl string, global bool) (str
 		if err != nil {
 			return "", false
 		}
+		t := compositeTerm{matcher, 1, 1, term.Flags&syntax.NonGreedy != 0}
+		switch term.Op {
+		case syntax.OpPlus:
+			t.high = maxTemplateValue
+		case syntax.OpQuest:
+			t.low = 0
+		case syntax.OpStar:
+			t.low, t.high = 0, maxTemplateValue
+		case syntax.OpRepeat:
+			t.low, t.high = term.Min, term.Max
+			if t.high < 0 {
+				t.high = maxTemplateValue
+			}
+		}
+		layers = append(layers, t)
 		if len(pending) > 0 && !optional {
 			separate := true
 			for _, earlier := range pending {
@@ -1129,16 +1251,25 @@ func templateCompositeRun(value, pattern, prefix, repl string, global bool) (str
 			pending = append(pending, matcher)
 		}
 	}
+	blockPattern := prefix + "^(" + g[1] + g[2] + ")"
 	if len(pending) > 0 {
-		return "", false
+		blockPattern += "$"
 	}
-	block, err := regexp.Compile(prefix + "^(" + g[1] + g[2] + ")")
+	block, err := regexp.Compile(blockPattern)
 	if err != nil {
 		return "", false
 	}
 	suffix, err := regexp.Compile(prefix + "^(?:" + g[7] + ")")
 	if err != nil || suffix.NumSubexp() != 0 {
 		return "", false
+	}
+	var matches map[int]compositeMatch
+	if len(pending) > 0 {
+		var ok bool
+		matches, ok = compositeLayers(value, layers, lo, hi, g[6] == "?", suffix, work)
+		if !ok {
+			return "", false
+		}
 	}
 	names := block.SubexpNames()
 	named := false
@@ -1151,7 +1282,13 @@ func templateCompositeRun(value, pattern, prefix, repl string, global bool) (str
 	cursor := 0
 	for start := 0; start <= len(value); {
 		pos, last, best, finish := start, -1, -1, -1
-		for n := 0; n <= hi; n++ {
+		limit := len(value)
+		if matches != nil {
+			if m, ok := matches[start]; ok {
+				best, limit, finish = m.last, m.end, m.finish
+			}
+		}
+		for n := 0; matches == nil && n <= hi; n++ {
 			work--
 			if work < 0 {
 				return "", false
@@ -1180,7 +1317,11 @@ func templateCompositeRun(value, pattern, prefix, repl string, global bool) (str
 					m = append(m, -1, -1)
 				}
 			} else {
-				for _, idx := range block.FindStringSubmatchIndex(value[best:])[2:] {
+				indices := block.FindStringSubmatchIndex(value[best:limit])
+				if indices == nil {
+					return "", false
+				}
+				for _, idx := range indices[2:] {
 					if idx >= 0 {
 						idx += best
 					}
