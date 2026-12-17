@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Codece QR ungherese p'o bonifico istantaneo",
   "billing-method-ips": "Codece QR IPS (Serbia)",
   "billing-method-dk-fik": "Carta FI +71 (Danimarca)",
-  "billing-field-creditor": "Nummero d'o creditore"
+  "billing-field-creditor": "Nummero d'o creditore",
+  "billing-method-bitcoin": "Bitcoin (muneta digitale)",
+  "billing-method-ethereum": "Ethereum (muneta digitale)",
+  "billing-method-litecoin": "Litecoin (muneta digitale)",
+  "billing-field-crypto-address": "Indirizzo d'o portafoglio"
 }

@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Ongiri teliya wari ci QR kode",
   "billing-method-ips": "IPS QR kode (Sɛrbi)",
   "billing-method-dk-fik": "FI karti +71 (Danemarki)",
-  "billing-field-creditor": "Juru tigi nimɔrɔ"
+  "billing-field-creditor": "Juru tigi nimɔrɔ",
+  "billing-method-bitcoin": "Bitcoin wari",
+  "billing-method-ethereum": "Ethereum wari",
+  "billing-method-litecoin": "Litecoin wari",
+  "billing-field-crypto-address": "Wari bɔrɔ adrɛsi"
 }

@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Macaristan anında havale QR kodu",
   "billing-method-ips": "IPS QR kodu (Sırbistan)",
   "billing-method-dk-fik": "FI kartı +71 (Danimarka)",
-  "billing-field-creditor": "Alacaklı numarası"
+  "billing-field-creditor": "Alacaklı numarası",
+  "billing-method-bitcoin": "Bitcoin ile ödeme",
+  "billing-method-ethereum": "Ethereum ile ödeme",
+  "billing-method-litecoin": "Litecoin ile ödeme",
+  "billing-field-crypto-address": "Cüzdan adresi"
 }

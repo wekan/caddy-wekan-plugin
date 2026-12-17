@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "وېنگریه تېزکار اۉتکزمه QR-کادی",
   "billing-method-ips": "IPS QR-کادی (سېربیه)",
   "billing-method-dk-fik": "FI کارتهسی +71 (دانیه)",
-  "billing-field-creditor": "کریدیتار رقمی"
+  "billing-field-creditor": "کریدیتار رقمی",
+  "billing-method-bitcoin": "Bitcoin بیلن تۉلاو",
+  "billing-method-ethereum": "Ethereum بیلن تۉلاو",
+  "billing-method-litecoin": "Litecoin بیلن تۉلاو",
+  "billing-field-crypto-address": "همیان منزیلی"
 }

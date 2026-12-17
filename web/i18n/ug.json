@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "ۋېنگرىيە دەرھال يۆتكەش QR كودى",
   "billing-method-ips": "IPS QR كودى (سېربىيە)",
   "billing-method-dk-fik": "FI كارتىسى +71 (دانىيە)",
-  "billing-field-creditor": "قەرز بەرگۈچى نومۇرى"
+  "billing-field-creditor": "قەرز بەرگۈچى نومۇرى",
+  "billing-method-bitcoin": "Bitcoin بىلەن تۆلەش",
+  "billing-method-ethereum": "Ethereum بىلەن تۆلەش",
+  "billing-method-litecoin": "Litecoin بىلەن تۆلەش",
+  "billing-field-crypto-address": "ھەميان ئادرېسى"
 }

@@ -154,6 +154,13 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			"Enabled": index < 0 || asM(shopPaymentMethods(settings)[index])["enabled"] != false,
 			"Name":    strOf(stored["name"]), "OtherLabel": strOf(stored["label"]), "Details": strOf(stored["details"])})
 	}
+	wallets := []map[string]any{}
+	walletEnabled := map[string]bool{}
+	for _, spec := range shopWalletKinds {
+		index, method := shopEditableMethod(shopPaymentMethods(settings), spec.Kind)
+		walletEnabled[spec.Kind] = index < 0 || asM(shopPaymentMethods(settings)[index])["enabled"] != false
+		wallets = append(wallets, map[string]any{"Kind": spec.Kind, "Label": spec.Label, "Enabled": walletEnabled[spec.Kind], "Address": strOf(method["address"])})
+	}
 	fikIndex, fik := shopEditableMethod(shopPaymentMethods(settings), "dk-fik")
 	fikEnabled := fikIndex < 0 || asM(shopPaymentMethods(settings)[fikIndex])["enabled"] != false
 	mnbIndex, mnb := shopEditableMethod(shopPaymentMethods(settings), "mnb")
@@ -511,6 +518,9 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			enabled          bool
 		}{
 			{"promptpay", "promptpayTarget", "target", promptEnabled},
+			{"bitcoin", "bitcoinAddress", "address", walletEnabled["bitcoin"]},
+			{"ethereum", "ethereumAddress", "address", walletEnabled["ethereum"]},
+			{"litecoin", "litecoinAddress", "address", walletEnabled["litecoin"]},
 			{"dk-fik", "fikCreditor", "creditor", fikEnabled},
 			{"mnb", "mnbIBAN", "iban", mnbEnabled},
 			{"ips", "ipsAccount", "account", ipsEnabled},
@@ -525,6 +535,9 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			}
 			enabled := option.enabled
 			limit := 32
+			if option.key == "address" {
+				limit = 91
+			}
 			if option.kind == "mnb" || option.kind == "spayd" || option.kind == "zbp" {
 				limit = 42
 			}
@@ -535,6 +548,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			method := bson.M{"type": option.kind, option.key: value}
 			remove := value == ""
 			switch option.kind {
+			case "bitcoin", "ethereum", "litecoin":
+				valid = valid && (remove || (shopWallet{option.kind, value}).link("", "", "", "") != "")
 			case "dk-fik":
 				valid = valid && (remove || (len(value) == 8 && shopDigits.MatchString(value)))
 			case "mnb":
@@ -822,8 +837,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		"Title": b.Title, "Board": b, "User": u, "Settings": settings, "Currency": currency,
 		"Pickers": pickers, "Lists": listOptions, "Labels": labelOptions, "OrderLists": orderLists,
 		"ConfirmationEmail": settings["confirmationEmail"] != false,
-		"ManualMethods":     manual,
-		"FiBankName":        strOf(fiBank["name"]), "FiBankIBAN": strOf(fiBank["iban"]), "FiBankBIC": strOf(fiBank["bic"]), "FiBankEnabled": fiBankEnabled,
+		"Wallets":           wallets, "ManualMethods": manual,
+		"FiBankName": strOf(fiBank["name"]), "FiBankIBAN": strOf(fiBank["iban"]), "FiBankBIC": strOf(fiBank["bic"]), "FiBankEnabled": fiBankEnabled,
 		"SEPAName": strOf(sepa["name"]), "SEPAIBAN": strOf(sepa["iban"]), "SEPABIC": strOf(sepa["bic"]), "SEPAEnabled": sepaEnabled,
 		"FikCreditor": strOf(fik["creditor"]), "FikEnabled": fikEnabled,
 		"MnbIBAN": strOf(mnb["iban"]), "MnbBIC": strOf(mnb["bic"]), "MnbName": strOf(mnb["name"]), "MnbEnabled": mnbEnabled,

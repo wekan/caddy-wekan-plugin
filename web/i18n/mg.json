@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Kaody QR famindrana avy hatrany hongroà",
   "billing-method-ips": "Kaody QR IPS (Serbia)",
   "billing-method-dk-fik": "Karatra FI +71 (Danemarka)",
-  "billing-field-creditor": "Laharan'ny mpampindram-bola"
+  "billing-field-creditor": "Laharan'ny mpampindram-bola",
+  "billing-method-bitcoin": "Bitcoin (vola nomerika)",
+  "billing-method-ethereum": "Ethereum (vola nomerika)",
+  "billing-method-litecoin": "Litecoin (vola nomerika)",
+  "billing-field-crypto-address": "Adiresin'ny kitapom-bola"
 }

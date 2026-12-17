@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "کۆدی QRی گواستنەوەی خێرای هەنگاری",
   "billing-method-ips": "کۆدی QRی IPS (سڕبیا)",
   "billing-method-dk-fik": "کارتی FI +71 (دانیمارک)",
-  "billing-field-creditor": "ژمارەی قەرزدەر"
+  "billing-field-creditor": "ژمارەی قەرزدەر",
+  "billing-method-bitcoin": "بیتکۆین",
+  "billing-method-ethereum": "ئیسێریۆم",
+  "billing-method-litecoin": "لایتکۆین",
+  "billing-field-crypto-address": "ناونیشانی جزدان"
 }

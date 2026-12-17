@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Kode QR transfer langsung Hongaria",
   "billing-method-ips": "Kode QR IPS (Serbia)",
   "billing-method-dk-fik": "Kertu FI +71 (Denmark)",
-  "billing-field-creditor": "Nomer kreditur"
+  "billing-field-creditor": "Nomer kreditur",
+  "billing-method-bitcoin": "Pambayaran Bitcoin",
+  "billing-method-ethereum": "Pambayaran Ethereum",
+  "billing-method-litecoin": "Pambayaran Litecoin",
+  "billing-field-crypto-address": "Alamat dompet"
 }

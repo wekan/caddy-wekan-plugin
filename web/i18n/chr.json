@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Hungary ᎠᏕᎳ ᎠᏅᏍᏙᏗ QR ᏗᎪᏪᎶᏗ",
   "billing-method-ips": "IPS QR ᏗᎪᏪᎶᏗ (Serbia)",
   "billing-method-dk-fik": "FI ᏗᎪᏪᎶᏗ +71 (Denmark)",
-  "billing-field-creditor": "ᎠᏕᎳ ᎠᏓᏁᎯ ᏗᏎᏍᏗ"
+  "billing-field-creditor": "ᎠᏕᎳ ᎠᏓᏁᎯ ᏗᏎᏍᏗ",
+  "billing-method-bitcoin": "Bitcoin ᎠᏕᎳ",
+  "billing-method-ethereum": "Ethereum ᎠᏕᎳ",
+  "billing-method-litecoin": "Litecoin ᎠᏕᎳ",
+  "billing-field-crypto-address": "ᎠᏕᎳ ᏗᏟᏍᏗ ᎦᏙ ᎨᏒ"
 }

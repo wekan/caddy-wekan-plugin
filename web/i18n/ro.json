@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Cod QR maghiar pentru transfer instant",
   "billing-method-ips": "Cod QR IPS (Serbia)",
   "billing-method-dk-fik": "Card FI +71 (Danemarca)",
-  "billing-field-creditor": "Număr de creditor"
+  "billing-field-creditor": "Număr de creditor",
+  "billing-method-bitcoin": "Plată Bitcoin",
+  "billing-method-ethereum": "Plată Ethereum",
+  "billing-method-litecoin": "Plată Litecoin",
+  "billing-field-crypto-address": "Adresa portofelului"
 }

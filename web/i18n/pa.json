@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "ਹੰਗੇਰੀਅਨ ਤੁਰੰਤ ਟ੍ਰਾਂਸਫਰ QR ਕੋਡ",
   "billing-method-ips": "IPS QR ਕੋਡ (ਸਰਬੀਆ)",
   "billing-method-dk-fik": "FI ਕਾਰਡ +71 (ਡੈਨਮਾਰਕ)",
-  "billing-field-creditor": "ਲੈਣਦਾਰ ਨੰਬਰ"
+  "billing-field-creditor": "ਲੈਣਦਾਰ ਨੰਬਰ",
+  "billing-method-bitcoin": "ਬਿਟਕੋਇਨ",
+  "billing-method-ethereum": "ਈਥੀਰੀਅਮ",
+  "billing-method-litecoin": "ਲਾਈਟਕੋਇਨ",
+  "billing-field-crypto-address": "ਵਾਲਿਟ ਪਤਾ"
 }

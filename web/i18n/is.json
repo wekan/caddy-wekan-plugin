@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Ungverskur QR-kóði fyrir skyndimillifærslu",
   "billing-method-ips": "IPS QR-kóði (Serbía)",
   "billing-method-dk-fik": "FI-kort +71 (Danmörk)",
-  "billing-field-creditor": "Kröfuhafanúmer"
+  "billing-field-creditor": "Kröfuhafanúmer",
+  "billing-method-bitcoin": "Bitcoin-greiðsla",
+  "billing-method-ethereum": "Ethereum-greiðsla",
+  "billing-method-litecoin": "Litecoin-greiðsla",
+  "billing-field-crypto-address": "Heimilisfang veskis"
 }

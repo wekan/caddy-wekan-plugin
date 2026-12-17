@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "헝가리 즉시 이체 QR 코드",
   "billing-method-ips": "IPS QR 코드 (세르비아)",
   "billing-method-dk-fik": "FI 카드 +71 (덴마크)",
-  "billing-field-creditor": "채권자 번호"
+  "billing-field-creditor": "채권자 번호",
+  "billing-method-bitcoin": "비트코인",
+  "billing-method-ethereum": "이더리움",
+  "billing-method-litecoin": "라이트코인",
+  "billing-field-crypto-address": "지갑 주소"
 }

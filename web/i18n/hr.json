@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Mađarski QR kod za trenutni prijenos",
   "billing-method-ips": "IPS QR kod (Srbija)",
   "billing-method-dk-fik": "FI kartica +71 (Danska)",
-  "billing-field-creditor": "Broj vjerovnika"
+  "billing-field-creditor": "Broj vjerovnika",
+  "billing-method-bitcoin": "Bitcoin plaćanje",
+  "billing-method-ethereum": "Ethereum plaćanje",
+  "billing-method-litecoin": "Litecoin plaćanje",
+  "billing-field-crypto-address": "Adresa novčanika"
 }

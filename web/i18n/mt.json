@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Kodiċi QR għal trasferiment immedjat Ungeriż",
   "billing-method-ips": "Kodiċi QR IPS (is-Serbja)",
   "billing-method-dk-fik": "Karta FI +71 (id-Danimarka)",
-  "billing-field-creditor": "Numru tal-kreditur"
+  "billing-field-creditor": "Numru tal-kreditur",
+  "billing-method-bitcoin": "Bitcoin (munita diġitali)",
+  "billing-method-ethereum": "Ethereum (munita diġitali)",
+  "billing-method-litecoin": "Litecoin (munita diġitali)",
+  "billing-field-crypto-address": "Indirizz tal-kartiera"
 }

@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Ungaresche QR-Code fir Direktiwwerweisung",
   "billing-method-ips": "IPS-QR-Code (Serbien)",
   "billing-method-dk-fik": "FI-Kaart +71 (Dänemark)",
-  "billing-field-creditor": "Gläubegernummer"
+  "billing-field-creditor": "Gläubegernummer",
+  "billing-method-bitcoin": "Bitcoin (Kryptowährung)",
+  "billing-method-ethereum": "Ethereum (Kryptowährung)",
+  "billing-method-litecoin": "Litecoin (Kryptowährung)",
+  "billing-field-crypto-address": "Portmonni-Adress"
 }

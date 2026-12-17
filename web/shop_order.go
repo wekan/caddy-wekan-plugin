@@ -424,6 +424,61 @@ func shopRegionalPayment(settings bson.M, currency, amount, id, reference string
 	return info, payload
 }
 
+var shopWalletKinds = []struct {
+	Kind, Label, Currency string
+	Address               *regexp.Regexp
+}{
+	{"bitcoin", msg("billing-method-bitcoin"), "BTC", regexp.MustCompile("^(bc1[ac-hj-np-z02-9]{11,87}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})$")},
+	{"ethereum", msg("billing-method-ethereum"), "ETH", regexp.MustCompile("^0x[0-9a-fA-F]{40}$")},
+	{"litecoin", msg("billing-method-litecoin"), "LTC", regexp.MustCompile("^(ltc1[ac-hj-np-z02-9]{11,87}|[LM3][a-km-zA-HJ-NP-Z1-9]{26,33})$")},
+}
+
+type shopWallet struct{ Kind, Address string }
+
+func (wallet shopWallet) link(currency, amount, issuer, id string) string {
+	for _, spec := range shopWalletKinds {
+		if wallet.Kind != spec.Kind || !spec.Address.MatchString(wallet.Address) {
+			continue
+		}
+		uri := spec.Kind + ":" + wallet.Address
+		var query []string
+		if currency == spec.Currency {
+			if spec.Kind == "ethereum" {
+				// Eight decimal places in Shop, eighteen in wei. Avoid integer overflow.
+				wei := strings.TrimLeft(strings.Replace(amount, ".", "", 1)+"0000000000", "0")
+				if wei == "" {
+					wei = "0"
+				}
+				return uri + "?value=" + url.QueryEscape(wei)
+			}
+			query = append(query, "amount="+url.QueryEscape(amount))
+		}
+		if spec.Kind == "bitcoin" && issuer != "" {
+			query = append(query, "label="+shopURIComponent(issuer))
+		}
+		if spec.Kind != "ethereum" && id != "" {
+			query = append(query, "message="+shopURIComponent(id))
+		}
+		if len(query) > 0 {
+			uri += "?" + strings.Join(query, "&")
+		}
+		return uri
+	}
+	return ""
+}
+
+func shopWallets(settings bson.M) []shopWallet {
+	var wallets []shopWallet
+	for _, spec := range shopWalletKinds {
+		_, method := shopMethod(shopPaymentMethods(settings), spec.Kind)
+		address := strOf(method["address"])
+		if spec.Address.MatchString(address) {
+			wallets = append(wallets, shopWallet{spec.Kind, address})
+		}
+	}
+	return wallets
+}
+
 var shopUPIAddress = regexp.MustCompile(`^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9.-]{1,63}$`)
 
 func shopUPIRecipient(settings bson.M, currency string) (string, string) {
@@ -439,14 +494,17 @@ func shopUPIRecipient(settings bson.M, currency string) (string, string) {
 	return vpa, name
 }
 
+func shopURIComponent(value string) string {
+	// Match encodeURIComponent in WeKan's paymentCodes.js.
+	return strings.NewReplacer("+", "%20", "%21", "!", "%27", "'", "%28", "(", "%29", ")", "%2A", "*").Replace(url.QueryEscape(value))
+}
+
 func shopUPILink(settings bson.M, currency, amount, id string) string {
 	vpa, name := shopUPIRecipient(settings, currency)
 	if vpa == "" || amount == "0.00" {
 		return ""
 	}
-	// Match encodeURIComponent in WeKan's paymentCodes.js.
-	encode := strings.NewReplacer("+", "%20", "%21", "!", "%27", "'", "%28", "(", "%29", ")", "%2A", "*")
-	return "upi://pay?pa=" + url.QueryEscape(vpa) + "&pn=" + encode.Replace(url.QueryEscape(name)) +
+	return "upi://pay?pa=" + url.QueryEscape(vpa) + "&pn=" + shopURIComponent(name) +
 		"&am=" + url.QueryEscape(amount) + "&cu=INR&tn=" + url.QueryEscape(id) + "&tr=" + url.QueryEscape(id)
 }
 
@@ -783,6 +841,9 @@ func shopOrderInstructions(settings bson.M, lang, currency, reference string, nu
 			instructions = append(instructions, shopInstructions{tr(lang, msg("billing-method-dk-fik")), "", details})
 		}
 	}
+	for _, wallet := range shopWallets(settings) {
+		instructions = append(instructions, shopInstructions{tr(lang, "billing-method-"+wallet.Kind), "", wallet.Address})
+	}
 	return instructions
 }
 
@@ -853,6 +914,7 @@ type shopOrderRecord struct {
 }
 
 type shopReceipt struct {
+	Wallets                                                                    []shopWallet
 	ReverseCharge                                                              bool
 	Terms                                                                      *shopPaymentTerms
 	IssuerContact                                                              map[string]string
@@ -906,6 +968,13 @@ func (s *Server) showShopReceipt(w http.ResponseWriter, r *http.Request, shop *B
 	lang := languageOf(r, u).Tag
 	message := strings.ReplaceAll(tr(lang, msg("shop-order-placed")), "__number__", id)
 	if receipt.Terms != nil || len(receipt.IssuerContact) > 0 || receipt.Footer != "" || receipt.IssuerAddress != "" || receipt.IssuerBusinessID != "" || receipt.IssuerVATID != "" || receipt.Issuer != "" || receipt.Net != "" || receipt.Payment != "" || receipt.PayPal != "" || receipt.Reference != "" || len(receipt.Instructions) > 0 {
+		amount, currency, _ := strings.Cut(receipt.Total, " ")
+		var wallets []map[string]any
+		for _, wallet := range receipt.Wallets {
+			if link := wallet.link(currency, amount, receipt.Issuer, id); link != "" {
+				wallets = append(wallets, map[string]any{"URL": template.URL(link), "Label": tr(lang, "billing-method-"+wallet.Kind), "Image": shopPaymentImage(link)})
+			}
+		}
 		var upi template.URL
 		if strings.HasPrefix(receipt.UPI, "upi://pay?pa=") {
 			upi = template.URL(receipt.UPI)
@@ -914,7 +983,7 @@ func (s *Server) showShopReceipt(w http.ResponseWriter, r *http.Request, shop *B
 			"PaymentImage": shopPaymentImage(receipt.Payment), "PayPalImage": shopPaymentImage(receipt.PayPal),
 			"Title": shop.Title, "User": u, "Total": receipt.Total, "Payment": receipt.Payment, "PaymentLabel": receipt.PaymentLabel, "ReverseCharge": receipt.ReverseCharge, "TaxNet": receipt.Net, "TaxVAT": receipt.VAT,
 			"Terms": receipt.Terms, "IssuerContact": receipt.IssuerContact, "Issuer": receipt.Issuer, "IssuerBusinessID": receipt.IssuerBusinessID, "IssuerVATID": receipt.IssuerVATID, "IssuerAddress": receipt.IssuerAddress, "Footer": receipt.Footer, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
-			"UPI": upi, "UPIImage": shopPaymentImage(string(upi)), "SwissReference": receipt.SwissReference, "SwissImage": receipt.SwissImage, "FinnishCode": receipt.FinnishCode, "FinnishImage": receipt.FinnishImage, "RegionalLabel": receipt.RegionalLabel, "RegionalImage": receipt.RegionalImage, "PixImage": receipt.PixImage, "SwishImage": receipt.SwishImage, "SEPAImage": receipt.SEPAImage, "Message": message, "Shop": shopLocation(shop, "", ""),
+			"Wallets": wallets, "UPI": upi, "UPIImage": shopPaymentImage(string(upi)), "SwissReference": receipt.SwissReference, "SwissImage": receipt.SwissImage, "FinnishCode": receipt.FinnishCode, "FinnishImage": receipt.FinnishImage, "RegionalLabel": receipt.RegionalLabel, "RegionalImage": receipt.RegionalImage, "PixImage": receipt.PixImage, "SwishImage": receipt.SwishImage, "SEPAImage": receipt.SEPAImage, "Message": message, "Shop": shopLocation(shop, "", ""),
 		})
 		return
 	}
@@ -1089,6 +1158,10 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 	amount, currency, _ := strings.Cut(total, " ")
 	_, method := shopMethod(shopPaymentMethods(settings), "link")
 	_, paypalMethod := shopMethod(shopPaymentMethods(settings), "paypal")
+	receipt.Wallets = shopWallets(settings)
+	for _, wallet := range receipt.Wallets {
+		card.Description += "\n    " + wallet.link(currency, amount, receipt.Issuer, id) + "\n"
+	}
 	receipt.UPI = shopUPILink(settings, currency, amount, id)
 	paypal := shopPayPalURL(strOf(paypalMethod["user"]), amount, currency)
 	payment := shopPaymentURL(strOf(method["url"]), amount, currency, id, reference)
@@ -1231,6 +1304,9 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 				label = tr(lang, msg("shop-email-pay"))
 			}
 			fmt.Fprintln(&message, label, payment)
+		}
+		for _, wallet := range receipt.Wallets {
+			fmt.Fprintln(&message, tr(lang, "billing-method-"+wallet.Kind), wallet.link(currency, amount, receipt.Issuer, id))
 		}
 		if receipt.UPI != "" {
 			fmt.Fprintln(&message, tr(lang, msg("billing-method-upi")), receipt.UPI)

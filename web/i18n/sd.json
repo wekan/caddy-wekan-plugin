@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "هنگري فوري منتقلي QR ڪوڊ",
   "billing-method-ips": "IPS QR ڪوڊ (سربيا)",
   "billing-method-dk-fik": "FI ڪارڊ +71 (ڊنمارڪ)",
-  "billing-field-creditor": "قرض خواه نمبر"
+  "billing-field-creditor": "قرض خواه نمبر",
+  "billing-method-bitcoin": "Bitcoin ادائگي",
+  "billing-method-ethereum": "Ethereum ادائگي",
+  "billing-method-litecoin": "Litecoin ادائگي",
+  "billing-field-crypto-address": "والٽ جو پتو"
 }

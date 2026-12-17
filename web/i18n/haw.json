@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Helu QR hoʻoneʻe koke Hungaria",
   "billing-method-ips": "Helu QR IPS (Seripia)",
   "billing-method-dk-fik": "Kāleka FI +71 (Kenemaka)",
-  "billing-field-creditor": "Helu o ka mea hōʻaiʻē"
+  "billing-field-creditor": "Helu o ka mea hōʻaiʻē",
+  "billing-method-bitcoin": "Uku Bitcoin",
+  "billing-method-ethereum": "Uku Ethereum",
+  "billing-method-litecoin": "Uku Litecoin",
+  "billing-field-crypto-address": "Wahi noho o ka ʻeke kālā"
 }

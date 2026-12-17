@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Ungarsk QR-kota til skjótflyting",
   "billing-method-ips": "IPS QR-kota (Serbia)",
   "billing-method-dk-fik": "FI-kort +71 (Danmark)",
-  "billing-field-creditor": "Kreditornummar"
+  "billing-field-creditor": "Kreditornummar",
+  "billing-method-bitcoin": "Bitcoin-gjald",
+  "billing-method-ethereum": "Ethereum-gjald",
+  "billing-method-litecoin": "Litecoin-gjald",
+  "billing-field-crypto-address": "Adressa á pengapungi"
 }

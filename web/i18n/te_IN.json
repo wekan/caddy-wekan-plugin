@@ -2382,5 +2382,9 @@
   "billing-method-mnb": "హంగేరి తక్షణ బదిలీ QR కోడ్",
   "billing-method-ips": "IPS QR కోడ్ (సెర్బియా)",
   "billing-method-dk-fik": "FI కార్డ్ +71 (డెన్మార్క్)",
-  "billing-field-creditor": "రుణదాత సంఖ్య"
+  "billing-field-creditor": "రుణదాత సంఖ్య",
+  "billing-method-bitcoin": "Bitcoin చెల్లింపు",
+  "billing-method-ethereum": "Ethereum చెల్లింపు",
+  "billing-method-litecoin": "Litecoin చెల్లింపు",
+  "billing-field-crypto-address": "వాలెట్ చిరునామా"
 }

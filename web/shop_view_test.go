@@ -259,6 +259,20 @@ func TestShopDanishLine(t *testing.T) {
 	}
 }
 
+func TestShopWallet(t *testing.T) {
+	wallet := shopWallet{"ethereum", "0xabababababababababababababababababababab"}
+	if got := wallet.link("ETH", "0.00000001", "", ""); got != "ethereum:"+wallet.Address+"?value=10000000000" {
+		t.Fatal(got)
+	}
+	if got := wallet.link("EUR", "10.00", "", ""); got != "ethereum:"+wallet.Address {
+		t.Fatal(got)
+	}
+	wallet.Address += "?value=1"
+	if wallet.link("EUR", "10.00", "", "") != "" {
+		t.Fatal("accepted injected query")
+	}
+}
+
 func TestShopPixPayload(t *testing.T) {
 	method := bson.M{"key": "123e4567-e12b-12d1-a456-426655440000", "name": "Fulano de Tal", "city": "BRASILIA"}
 	const want = "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D"

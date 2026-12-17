@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Msimbo wa QR wa uhamisho wa papo hapo wa Hungaria",
   "billing-method-ips": "Msimbo wa QR wa IPS (Serbia)",
   "billing-method-dk-fik": "Kadi ya FI +71 (Denmaki)",
-  "billing-field-creditor": "Nambari ya mdai"
+  "billing-field-creditor": "Nambari ya mdai",
+  "billing-method-bitcoin": "Malipo ya Bitcoin",
+  "billing-method-ethereum": "Malipo ya Ethereum",
+  "billing-method-litecoin": "Malipo ya Litecoin",
+  "billing-field-crypto-address": "Anwani ya pochi"
 }

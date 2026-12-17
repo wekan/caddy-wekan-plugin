@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "אונגעריש QR־קאָד פֿאַר גלײַכצײַטיקן איבערפֿיר",
   "billing-method-ips": "IPS QR־קאָד (סערביע)",
   "billing-method-dk-fik": "FI־קאַרטל +71 (דענמאַרק)",
-  "billing-field-creditor": "בעל־חובֿ־נומער"
+  "billing-field-creditor": "בעל־חובֿ־נומער",
+  "billing-method-bitcoin": "באַצאָלן מיט Bitcoin",
+  "billing-method-ethereum": "באַצאָלן מיט Ethereum",
+  "billing-method-litecoin": "באַצאָלן מיט Litecoin",
+  "billing-field-crypto-address": "בײַטל־אַדרעס"
 }

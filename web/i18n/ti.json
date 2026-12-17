@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "ናይ ሃንጋሪ ቅልጡፍ ምትሕልላፍ QR ኮድ",
   "billing-method-ips": "IPS QR ኮድ (ሰርብያ)",
   "billing-method-dk-fik": "ካርድ FI +71 (ደንማርክ)",
-  "billing-field-creditor": "ቁጽሪ ለቃሒ"
+  "billing-field-creditor": "ቁጽሪ ለቃሒ",
+  "billing-method-bitcoin": "ክፍሊት ብ Bitcoin",
+  "billing-method-ethereum": "ክፍሊት ብ Ethereum",
+  "billing-method-litecoin": "ክፍሊት ብ Litecoin",
+  "billing-field-crypto-address": "ኣድራሻ ቦርሳ"
 }

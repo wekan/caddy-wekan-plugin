@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "უნგრული მყისიერი გადარიცხვის QR კოდი",
   "billing-method-ips": "IPS QR კოდი (სერბეთი)",
   "billing-method-dk-fik": "FI ბარათი +71 (დანია)",
-  "billing-field-creditor": "კრედიტორის ნომერი"
+  "billing-field-creditor": "კრედიტორის ნომერი",
+  "billing-method-bitcoin": "ბიტკოინი",
+  "billing-method-ethereum": "ეთერიუმი",
+  "billing-method-litecoin": "ლაითქოინი",
+  "billing-field-crypto-address": "საფულის მისამართი"
 }

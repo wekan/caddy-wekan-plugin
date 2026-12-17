@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "QR niman mopanahuia Hungría",
   "billing-method-ips": "QR IPS (Serbia)",
   "billing-method-dk-fik": "Amatl FI +71 (Dinamarca)",
-  "billing-field-creditor": "Tlapohualli tetlaneuhqui"
+  "billing-field-creditor": "Tlapohualli tetlaneuhqui",
+  "billing-method-bitcoin": "Bitcoin (tepoztomin)",
+  "billing-method-ethereum": "Ethereum (tepoztomin)",
+  "billing-method-litecoin": "Litecoin (tepoztomin)",
+  "billing-field-crypto-address": "Ichan tomincuetlaxtli"
 }

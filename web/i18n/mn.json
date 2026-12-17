@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Унгарын шуурхай шилжүүлгийн QR код",
   "billing-method-ips": "IPS QR код (Серби)",
   "billing-method-dk-fik": "FI карт +71 (Дани)",
-  "billing-field-creditor": "Зээлдүүлэгчийн дугаар"
+  "billing-field-creditor": "Зээлдүүлэгчийн дугаар",
+  "billing-method-bitcoin": "Биткойн",
+  "billing-method-ethereum": "Этериум",
+  "billing-method-litecoin": "Лайткойн",
+  "billing-field-crypto-address": "Түрийвчний хаяг"
 }

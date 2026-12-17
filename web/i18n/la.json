@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Codex QR translationis instantaneae Hungaricae",
   "billing-method-ips": "Codex QR IPS (Serbia)",
   "billing-method-dk-fik": "Charta FI +71 (Dania)",
-  "billing-field-creditor": "Numerus creditoris"
+  "billing-field-creditor": "Numerus creditoris",
+  "billing-method-bitcoin": "Bitcoin (nummus digitalis)",
+  "billing-method-ethereum": "Ethereum (nummus digitalis)",
+  "billing-method-litecoin": "Litecoin (nummus digitalis)",
+  "billing-field-crypto-address": "Inscriptio crumenae"
 }

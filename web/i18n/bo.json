@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "ཧང་གྷ་རིའི་མྱུར་སྤོ་ QR ཨང་རྟགས།",
   "billing-method-ips": "IPS QR ཨང་རྟགས། (སེར་བི་ཡ།)",
   "billing-method-dk-fik": "FI ཁཱཌ། +71 (ཌེན་མཱཀ།)",
-  "billing-field-creditor": "བུ་ལོན་བདག་པོའི་ཨང་།"
+  "billing-field-creditor": "བུ་ལོན་བདག་པོའི་ཨང་།",
+  "billing-method-bitcoin": "Bitcoin དངུལ།",
+  "billing-method-ethereum": "Ethereum དངུལ།",
+  "billing-method-litecoin": "Litecoin དངུལ།",
+  "billing-field-crypto-address": "དངུལ་ཁུག་གི་ཁ་བྱང་།"
 }

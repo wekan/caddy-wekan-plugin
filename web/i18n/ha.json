@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Lambar QR ta canja kuɗi nan take ta Hungary",
   "billing-method-ips": "Lambar QR ta IPS (Serbia)",
   "billing-method-dk-fik": "Katin FI +71 (Denmark)",
-  "billing-field-creditor": "Lambar mai bin bashi"
+  "billing-field-creditor": "Lambar mai bin bashi",
+  "billing-method-bitcoin": "Biya da Bitcoin",
+  "billing-method-ethereum": "Biya da Ethereum",
+  "billing-method-litecoin": "Biya da Litecoin",
+  "billing-field-crypto-address": "Adireshin walat"
 }

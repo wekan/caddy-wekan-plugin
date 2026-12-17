@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "হাংগেৰীৰ তাৎক্ষণিক ট্ৰান্সফাৰ QR ক'ড",
   "billing-method-ips": "IPS QR ক'ড (ছাৰ্বিয়া)",
   "billing-method-dk-fik": "FI কাৰ্ড +71 (ডেনমাৰ্ক)",
-  "billing-field-creditor": "পাওনাদাৰ নম্বৰ"
+  "billing-field-creditor": "পাওনাদাৰ নম্বৰ",
+  "billing-method-bitcoin": "বিটকইন",
+  "billing-method-ethereum": "ইথেৰিয়াম",
+  "billing-method-litecoin": "লাইটকইন",
+  "billing-field-crypto-address": "ৱালেট ঠিকনা"
 }

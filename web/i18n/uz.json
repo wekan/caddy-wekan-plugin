@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Vengriya tezkor oʻtkazma QR-kodi",
   "billing-method-ips": "IPS QR-kodi (Serbiya)",
   "billing-method-dk-fik": "FI kartasi +71 (Daniya)",
-  "billing-field-creditor": "Kreditor raqami"
+  "billing-field-creditor": "Kreditor raqami",
+  "billing-method-bitcoin": "Bitcoin bilan toʻlov",
+  "billing-method-ethereum": "Ethereum bilan toʻlov",
+  "billing-method-litecoin": "Litecoin bilan toʻlov",
+  "billing-field-crypto-address": "Hamyon manzili"
 }

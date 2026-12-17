@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "คิวอาร์โค้ดโอนเงินทันทีฮังการี",
   "billing-method-ips": "คิวอาร์โค้ด IPS (เซอร์เบีย)",
   "billing-method-dk-fik": "บัตร FI +71 (เดนมาร์ก)",
-  "billing-field-creditor": "เลขเจ้าหนี้"
+  "billing-field-creditor": "เลขเจ้าหนี้",
+  "billing-method-bitcoin": "ชำระด้วย Bitcoin",
+  "billing-method-ethereum": "ชำระด้วย Ethereum",
+  "billing-method-litecoin": "ชำระด้วย Litecoin",
+  "billing-field-crypto-address": "ที่อยู่กระเป๋าเงิน"
 }

@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Cod QR trosglwyddiad sydyn Hwngaraidd",
   "billing-method-ips": "Cod QR IPS (Serbia)",
   "billing-method-dk-fik": "Cerdyn FI +71 (Denmarc)",
-  "billing-field-creditor": "Rhif credydwr"
+  "billing-field-creditor": "Rhif credydwr",
+  "billing-method-bitcoin": "Taliad Bitcoin",
+  "billing-method-ethereum": "Taliad Ethereum",
+  "billing-method-litecoin": "Taliad Litecoin",
+  "billing-field-crypto-address": "Cyfeiriad waled"
 }

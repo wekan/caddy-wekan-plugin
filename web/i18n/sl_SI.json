@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Madžarska koda QR za takojšnje nakazilo",
   "billing-method-ips": "Koda QR IPS (Srbija)",
   "billing-method-dk-fik": "Kartica FI +71 (Danska)",
-  "billing-field-creditor": "Številka upnika"
+  "billing-field-creditor": "Številka upnika",
+  "billing-method-bitcoin": "Plačilo z Bitcoin",
+  "billing-method-ethereum": "Plačilo z Ethereum",
+  "billing-method-litecoin": "Plačilo z Litecoin",
+  "billing-field-crypto-address": "Naslov denarnice"
 }

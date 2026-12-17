@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Hungarian instant transfer QR code",
   "billing-method-ips": "IPS QR code (Serbia)",
   "billing-method-dk-fik": "FI card +71 (Denmark)",
-  "billing-field-creditor": "Creditor number"
+  "billing-field-creditor": "Creditor number",
+  "billing-method-bitcoin": "Bitcoin",
+  "billing-method-ethereum": "Ethereum",
+  "billing-method-litecoin": "Litecoin",
+  "billing-field-crypto-address": "Wallet address"
 }

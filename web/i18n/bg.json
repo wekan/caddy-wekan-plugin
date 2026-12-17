@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Унгарски QR код за незабавен превод",
   "billing-method-ips": "IPS QR код (Сърбия)",
   "billing-method-dk-fik": "FI карта +71 (Дания)",
-  "billing-field-creditor": "Номер на кредитора"
+  "billing-field-creditor": "Номер на кредитора",
+  "billing-method-bitcoin": "Биткойн",
+  "billing-method-ethereum": "Етериум",
+  "billing-method-litecoin": "Лайткойн",
+  "billing-field-crypto-address": "Адрес на портфейла"
 }

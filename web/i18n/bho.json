@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "हंगरी के तुरंत ट्रांसफर QR कोड",
   "billing-method-ips": "IPS QR कोड (सर्बिया)",
   "billing-method-dk-fik": "FI कार्ड +71 (डेनमार्क)",
-  "billing-field-creditor": "लेनदार नंबर"
+  "billing-field-creditor": "लेनदार नंबर",
+  "billing-method-bitcoin": "बिटकॉइन",
+  "billing-method-ethereum": "इथेरियम",
+  "billing-method-litecoin": "लाइटकॉइन",
+  "billing-field-crypto-address": "वॉलेट पता"
 }

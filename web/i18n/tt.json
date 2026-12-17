@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Венгриянең тиз күчерү QR-коды",
   "billing-method-ips": "IPS QR-коды (Сербия)",
   "billing-method-dk-fik": "FI картасы +71 (Дания)",
-  "billing-field-creditor": "Кредитор номеры"
+  "billing-field-creditor": "Кредитор номеры",
+  "billing-method-bitcoin": "Bitcoin белән түләү",
+  "billing-method-ethereum": "Ethereum белән түләү",
+  "billing-method-litecoin": "Litecoin белән түләү",
+  "billing-field-crypto-address": "Янчык адресы"
 }

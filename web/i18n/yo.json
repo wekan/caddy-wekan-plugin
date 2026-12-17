@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Kóòdù QR ìfiránṣẹ́ owó lẹ́sẹ̀kẹsẹ̀ Họ́ngárì",
   "billing-method-ips": "Kóòdù QR IPS (Sẹ́bíà)",
   "billing-method-dk-fik": "Káàdì FI +71 (Dẹ́nmákì)",
-  "billing-field-creditor": "Nọmba onígbèsè"
+  "billing-field-creditor": "Nọmba onígbèsè",
+  "billing-method-bitcoin": "Sanwó pẹ̀lú Bitcoin",
+  "billing-method-ethereum": "Sanwó pẹ̀lú Ethereum",
+  "billing-method-litecoin": "Sanwó pẹ̀lú Litecoin",
+  "billing-field-crypto-address": "Àdírẹ́sì àpamọ́wọ́"
 }

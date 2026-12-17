@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Hungría ñemondo pya'e QR ra'ãnga",
   "billing-method-ips": "IPS QR ra'ãnga (Serbia)",
   "billing-method-dk-fik": "FI kuatia +71 (Dinamarca)",
-  "billing-field-creditor": "Viru me'ẽhára papapy"
+  "billing-field-creditor": "Viru me'ẽhára papapy",
+  "billing-method-bitcoin": "Jehepyme'ẽ Bitcoin-pe",
+  "billing-method-ethereum": "Jehepyme'ẽ Ethereum-pe",
+  "billing-method-litecoin": "Jehepyme'ẽ Litecoin-pe",
+  "billing-field-crypto-address": "Viru ryru kundaha"
 }

@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Koda QR ya veguhastina tavilê ya Macarî",
   "billing-method-ips": "Koda QR ya IPS (Sirbistan)",
   "billing-method-dk-fik": "Karta FI +71 (Danîmarka)",
-  "billing-field-creditor": "Hejmara deyndêr"
+  "billing-field-creditor": "Hejmara deyndêr",
+  "billing-method-bitcoin": "Dayîna Bitcoin",
+  "billing-method-ethereum": "Dayîna Ethereum",
+  "billing-method-litecoin": "Dayîna Litecoin",
+  "billing-field-crypto-address": "Navnîşana berîkê"
 }

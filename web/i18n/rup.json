@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Codu QR ungur trã pitricire di-unãoarã",
   "billing-method-ips": "Codu QR IPS (Serbia)",
   "billing-method-dk-fik": "Cartã FI +71 (Danimarca)",
-  "billing-field-creditor": "Numir di creditor"
+  "billing-field-creditor": "Numir di creditor",
+  "billing-method-bitcoin": "Plãtiri Bitcoin",
+  "billing-method-ethereum": "Plãtiri Ethereum",
+  "billing-method-litecoin": "Plãtiri Litecoin",
+  "billing-field-crypto-address": "Adresa a portofoliului"
 }

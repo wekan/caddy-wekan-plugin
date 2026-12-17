@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Vengrijan hätken siirdon QR-kod",
   "billing-method-ips": "IPS QR-kod (Serbii)",
   "billing-method-dk-fik": "FI-kart +71 (Danii)",
-  "billing-field-creditor": "Kreditoran nomer"
+  "billing-field-creditor": "Kreditoran nomer",
+  "billing-method-bitcoin": "Maks Bitcoinal",
+  "billing-method-ethereum": "Maks Ethereumal",
+  "billing-method-litecoin": "Maks Litecoinal",
+  "billing-field-crypto-address": "Kukaron adres"
 }

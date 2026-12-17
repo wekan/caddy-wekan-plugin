@@ -2399,5 +2399,9 @@
   "billing-method-mnb": "ハンガリーの そくじ ふりこみ QR コード",
   "billing-method-ips": "IPS QR コード（セルビア）",
   "billing-method-dk-fik": "FI カード +71（デンマーク）",
-  "billing-field-creditor": "さいけんしゃ ばんごう"
+  "billing-field-creditor": "さいけんしゃ ばんごう",
+  "billing-method-bitcoin": "ビットコイン",
+  "billing-method-ethereum": "イーサリアム",
+  "billing-method-litecoin": "ライトコイン",
+  "billing-field-crypto-address": "ウォレット アドレス"
 }

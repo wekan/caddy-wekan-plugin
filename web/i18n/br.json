@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Kod QR treuzkas prim Hungaria",
   "billing-method-ips": "Kod QR IPS (Serbia)",
   "billing-method-dk-fik": "Kartenn FI +71 (Danmark)",
-  "billing-field-creditor": "Niverenn ar c'hreder"
+  "billing-field-creditor": "Niverenn ar c'hreder",
+  "billing-method-bitcoin": "Bitcoin (kriptomoneiz)",
+  "billing-method-ethereum": "Ethereum (kriptomoneiz)",
+  "billing-method-litecoin": "Litecoin (kriptomoneiz)",
+  "billing-field-crypto-address": "Chomlec'h ar yalc'h"
 }

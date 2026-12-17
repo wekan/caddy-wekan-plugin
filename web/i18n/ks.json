@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "ہنگری ہُند فوری منتقلی QR کوڈ",
   "billing-method-ips": "IPS QR کوڈ (سربیا)",
   "billing-method-dk-fik": "FI کارڈ +71 (ڈنمارک)",
-  "billing-field-creditor": "قرض خواہ نمبر"
+  "billing-field-creditor": "قرض خواہ نمبر",
+  "billing-method-bitcoin": "بٹ کائن",
+  "billing-method-ethereum": "ایتھیریم",
+  "billing-method-litecoin": "لائٹ کائن",
+  "billing-field-crypto-address": "والٹ پتہٕ"
 }

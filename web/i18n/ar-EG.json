@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "رمز QR للتحويل الفوري المجري",
   "billing-method-ips": "رمز QR لنظام IPS (صربيا)",
   "billing-method-dk-fik": "بطاقة FI +71 (الدنمارك)",
-  "billing-field-creditor": "رقم الدائن"
+  "billing-field-creditor": "رقم الدائن",
+  "billing-method-bitcoin": "بيتكوين",
+  "billing-method-ethereum": "إيثيريوم",
+  "billing-method-litecoin": "لايتكوين",
+  "billing-field-crypto-address": "عنوان المحفظة"
 }

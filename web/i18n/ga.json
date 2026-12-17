@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Cód QR aistrithe láithrigh Ungárach",
   "billing-method-ips": "Cód QR IPS (an tSeirbia)",
   "billing-method-dk-fik": "Cárta FI +71 (an Danmhairg)",
-  "billing-field-creditor": "Uimhir an chreidiúnaí"
+  "billing-field-creditor": "Uimhir an chreidiúnaí",
+  "billing-method-bitcoin": "Íocaíocht Bitcoin",
+  "billing-method-ethereum": "Íocaíocht Ethereum",
+  "billing-method-litecoin": "Íocaíocht Litecoin",
+  "billing-field-crypto-address": "Seoladh an sparáin"
 }

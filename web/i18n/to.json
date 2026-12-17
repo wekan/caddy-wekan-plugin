@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Kouti QR ʻo e fetuku vave ʻo Hungalia",
   "billing-method-ips": "Kouti QR IPS (Sēpia)",
   "billing-method-dk-fik": "Kaati FI +71 (Tenimaʻake)",
-  "billing-field-creditor": "Fika ʻo e tokotaha nō"
+  "billing-field-creditor": "Fika ʻo e tokotaha nō",
+  "billing-method-bitcoin": "Totongi ʻaki ʻa e Bitcoin",
+  "billing-method-ethereum": "Totongi ʻaki ʻa e Ethereum",
+  "billing-method-litecoin": "Totongi ʻaki ʻa e Litecoin",
+  "billing-field-crypto-address": "Tuʻasila ʻo e kato paʻanga"
 }

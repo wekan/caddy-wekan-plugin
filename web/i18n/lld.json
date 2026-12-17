@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Codesc QR ungareis per bonifich istantan",
   "billing-method-ips": "Codesc QR IPS (Serbia)",
   "billing-method-dk-fik": "Carta FI +71 (Danimarca)",
-  "billing-field-creditor": "Numer dl crëditor"
+  "billing-field-creditor": "Numer dl crëditor",
+  "billing-method-bitcoin": "Bitcoin (muneda digitala)",
+  "billing-method-ethereum": "Ethereum (muneda digitala)",
+  "billing-method-litecoin": "Litecoin (muneda digitala)",
+  "billing-field-crypto-address": "Direzion dl portafoi"
 }

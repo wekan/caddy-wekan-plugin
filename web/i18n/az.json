@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Macarıstan ani köçürmə QR kodu",
   "billing-method-ips": "IPS QR kodu (Serbiya)",
   "billing-method-dk-fik": "FI kartı +71 (Danimarka)",
-  "billing-field-creditor": "Kreditor nömrəsi"
+  "billing-field-creditor": "Kreditor nömrəsi",
+  "billing-method-bitcoin": "Bitcoin (kriptovalyuta)",
+  "billing-method-ethereum": "Ethereum (kriptovalyuta)",
+  "billing-method-litecoin": "Litecoin (kriptovalyuta)",
+  "billing-field-crypto-address": "Pulqabı ünvanı"
 }

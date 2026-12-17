@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Mã QR chuyển khoản tức thì Hungary",
   "billing-method-ips": "Mã QR IPS (Serbia)",
   "billing-method-dk-fik": "Thẻ FI +71 (Đan Mạch)",
-  "billing-field-creditor": "Mã số chủ nợ"
+  "billing-field-creditor": "Mã số chủ nợ",
+  "billing-method-bitcoin": "Tiền Bitcoin",
+  "billing-method-ethereum": "Thanh toán bằng Ethereum",
+  "billing-method-litecoin": "Thanh toán bằng Litecoin",
+  "billing-field-crypto-address": "Địa chỉ ví"
 }

@@ -2423,5 +2423,9 @@
   "billing-method-mnb": "ହଙ୍ଗେରୀୟ ତତ୍କ୍ଷଣାତ ସ୍ଥାନାନ୍ତର QR କୋଡ",
   "billing-method-ips": "IPS QR କୋଡ (ସର୍ବିଆ)",
   "billing-method-dk-fik": "FI କାର୍ଡ +71 (ଡେନମାର୍କ)",
-  "billing-field-creditor": "ଋଣଦାତା ସଂଖ୍ୟା"
+  "billing-field-creditor": "ଋଣଦାତା ସଂଖ୍ୟା",
+  "billing-method-bitcoin": "ବିଟକଏନ",
+  "billing-method-ethereum": "ଇଥେରିୟମ",
+  "billing-method-litecoin": "ଲାଇଟକଏନ",
+  "billing-field-crypto-address": "ୱାଲେଟ ଠିକଣା"
 }

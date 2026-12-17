@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "የሃንጋሪ ፈጣን ዝውውር QR ኮድ",
   "billing-method-ips": "IPS QR ኮድ (ሰርቢያ)",
   "billing-method-dk-fik": "FI ካርድ +71 (ዴንማርክ)",
-  "billing-field-creditor": "የአበዳሪ ቁጥር"
+  "billing-field-creditor": "የአበዳሪ ቁጥር",
+  "billing-method-bitcoin": "ቢትኮይን",
+  "billing-method-ethereum": "ኢቴሪየም",
+  "billing-method-litecoin": "ላይትኮይን",
+  "billing-field-crypto-address": "የዋሌት አድራሻ"
 }

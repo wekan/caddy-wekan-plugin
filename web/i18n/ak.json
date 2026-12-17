@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Hungary ntɛmntɛm sika soma QR kood",
   "billing-method-ips": "IPS QR kood (Serbia)",
   "billing-method-dk-fik": "FI kaad +71 (Denmark)",
-  "billing-field-creditor": "Bosea wura nɔma"
+  "billing-field-creditor": "Bosea wura nɔma",
+  "billing-method-bitcoin": "Bitcoin (intanɛt sika)",
+  "billing-method-ethereum": "Ethereum (intanɛt sika)",
+  "billing-method-litecoin": "Litecoin (intanɛt sika)",
+  "billing-field-crypto-address": "Sika kotokuo address"
 }

@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Hungary gadɔdɔ kaba QR dzesi",
   "billing-method-ips": "IPS QR dzesi (Serbia)",
   "billing-method-dk-fik": "FI kad +71 (Denmark)",
-  "billing-field-creditor": "Fenyila xexlẽdzesi"
+  "billing-field-creditor": "Fenyila xexlẽdzesi",
+  "billing-method-bitcoin": "Bitcoin fexexe",
+  "billing-method-ethereum": "Ethereum fexexe",
+  "billing-method-litecoin": "Litecoin fexexe",
+  "billing-field-crypto-address": "Gakotoku ƒe adrɛs"
 }

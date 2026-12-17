@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Hongaarse QR-code voor directe overboeking",
   "billing-method-ips": "IPS-QR-code (Servië)",
   "billing-method-dk-fik": "FI-kaart +71 (Denemarken)",
-  "billing-field-creditor": "Crediteurnummer"
+  "billing-field-creditor": "Crediteurnummer",
+  "billing-method-bitcoin": "Bitcoin (cryptovaluta)",
+  "billing-method-ethereum": "Ethereum (cryptovaluta)",
+  "billing-method-litecoin": "Litecoin (cryptovaluta)",
+  "billing-field-crypto-address": "Walletadres"
 }

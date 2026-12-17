@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "کد QR انتقال فوری مجارستان",
   "billing-method-ips": "کد QR IPS (صربستان)",
   "billing-method-dk-fik": "کارت FI +71 (دانمارک)",
-  "billing-field-creditor": "شماره بستانکار"
+  "billing-field-creditor": "شماره بستانکار",
+  "billing-method-bitcoin": "پرداخت با بیت‌کوین",
+  "billing-method-ethereum": "پرداخت با اتریوم",
+  "billing-method-litecoin": "پرداخت با لایت‌کوین",
+  "billing-field-crypto-address": "نشانی کیف پول"
 }

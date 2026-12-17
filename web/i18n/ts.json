@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Khodi ya QR yo rhumela hi ku hatlisa ya Hungary",
   "billing-method-ips": "Khodi ya QR ya IPS (Serbia)",
   "billing-method-dk-fik": "Khadi ya FI +71 (Denmark)",
-  "billing-field-creditor": "Nomboro ya mulombisi"
+  "billing-field-creditor": "Nomboro ya mulombisi",
+  "billing-method-bitcoin": "Ntsengo hi Bitcoin",
+  "billing-method-ethereum": "Ntsengo hi Ethereum",
+  "billing-method-litecoin": "Ntsengo hi Litecoin",
+  "billing-field-crypto-address": "Adirese ya sikhwama"
 }

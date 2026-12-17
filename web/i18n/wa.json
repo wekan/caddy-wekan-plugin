@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Côde QR di viermint astoutrade hongrwès",
   "billing-method-ips": "Côde QR IPS (Serbeye)",
   "billing-method-dk-fik": "Cåte FI +71 (Danmark)",
-  "billing-field-creditor": "Limero di creancî"
+  "billing-field-creditor": "Limero di creancî",
+  "billing-method-bitcoin": "Payî e Bitcoin",
+  "billing-method-ethereum": "Payî e Ethereum",
+  "billing-method-litecoin": "Payî e Litecoin",
+  "billing-field-crypto-address": "Adresse do poite-manoye"
 }

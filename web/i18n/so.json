@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Koodhka QR ee wareejinta degdegga ah ee Hangari",
   "billing-method-ips": "Koodhka QR ee IPS (Serbiya)",
   "billing-method-dk-fik": "Kaarka FI +71 (Danmark)",
-  "billing-field-creditor": "Lambarka deyn-bixiyaha"
+  "billing-field-creditor": "Lambarka deyn-bixiyaha",
+  "billing-method-bitcoin": "Lacag bixin Bitcoin",
+  "billing-method-ethereum": "Lacag bixin Ethereum",
+  "billing-method-litecoin": "Lacag bixin Litecoin",
+  "billing-field-crypto-address": "Ciwaanka boorsada"
 }

@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Koodii QR dabarsa battalaa Hangaarii",
   "billing-method-ips": "Koodii QR IPS (Serbiyaa)",
   "billing-method-dk-fik": "Kaardii FI +71 (Deenmaark)",
-  "billing-field-creditor": "Lakkoofsa liqeessaa"
+  "billing-field-creditor": "Lakkoofsa liqeessaa",
+  "billing-method-bitcoin": "Bitcoin (maallaqa dijitaalaa)",
+  "billing-method-ethereum": "Ethereum (maallaqa dijitaalaa)",
+  "billing-method-litecoin": "Litecoin (maallaqa dijitaalaa)",
+  "billing-field-crypto-address": "Teessoo boorsaa"
 }

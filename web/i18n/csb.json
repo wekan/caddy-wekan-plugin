@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Wãgersczi kòd QR szëbczégò przelewù",
   "billing-method-ips": "Kòd QR IPS (Serbiô)",
   "billing-method-dk-fik": "Kôrta FI +71 (Dańskô)",
-  "billing-field-creditor": "Numer wierzëcéla"
+  "billing-field-creditor": "Numer wierzëcéla",
+  "billing-method-bitcoin": "Płacënk Bitcoin",
+  "billing-method-ethereum": "Płacënk Ethereum",
+  "billing-method-litecoin": "Płacënk Litecoin",
+  "billing-field-crypto-address": "Adresa pòrtfela"
 }

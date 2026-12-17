@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "匈牙利即時轉帳 QR 碼",
   "billing-method-ips": "IPS QR 碼（塞爾維亞）",
   "billing-method-dk-fik": "FI 卡 +71（丹麥）",
-  "billing-field-creditor": "債權人編號"
+  "billing-field-creditor": "債權人編號",
+  "billing-method-bitcoin": "比特幣",
+  "billing-method-ethereum": "以太幣",
+  "billing-method-litecoin": "萊特幣",
+  "billing-field-crypto-address": "錢包地址"
 }

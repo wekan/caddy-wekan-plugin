@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Kod QR treuslamm desempis Hungarek",
   "billing-method-ips": "Kod QR IPS (Serbi)",
   "billing-method-dk-fik": "Karten FI +71 (Danmark)",
-  "billing-field-creditor": "Niver kendoner"
+  "billing-field-creditor": "Niver kendoner",
+  "billing-method-bitcoin": "Tyli Bitcoin",
+  "billing-method-ethereum": "Tyli Ethereum",
+  "billing-method-litecoin": "Tyli Litecoin",
+  "billing-field-crypto-address": "Trigva an pors"
 }

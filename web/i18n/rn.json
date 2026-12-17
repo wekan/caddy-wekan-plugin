@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Kode QR yo kurungika ako kanya yo muri Hongiriya",
   "billing-method-ips": "Kode QR ya IPS (Seribiya)",
   "billing-method-dk-fik": "Ikarata FI +71 (Danimarike)",
-  "billing-field-creditor": "Inomero y'uwuguza"
+  "billing-field-creditor": "Inomero y'uwuguza",
+  "billing-method-bitcoin": "Kuriha na Bitcoin",
+  "billing-method-ethereum": "Kuriha na Ethereum",
+  "billing-method-litecoin": "Kuriha na Litecoin",
+  "billing-field-crypto-address": "Aderesi y'agasakoshi"
 }

@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Còd QR gluasad sa bhad às an Ungair",
   "billing-method-ips": "Còd QR IPS (an t-Sèirb)",
   "billing-method-dk-fik": "Cairt FI +71 (an Danmhairg)",
-  "billing-field-creditor": "Àireamh a' chreideasaiche"
+  "billing-field-creditor": "Àireamh a' chreideasaiche",
+  "billing-method-bitcoin": "Pàigheadh Bitcoin",
+  "billing-method-ethereum": "Pàigheadh Ethereum",
+  "billing-method-litecoin": "Pàigheadh Litecoin",
+  "billing-field-crypto-address": "Seòladh na sporain"
 }

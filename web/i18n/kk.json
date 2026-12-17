@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Венгрияның лезде аударым QR коды",
   "billing-method-ips": "IPS QR коды (Сербия)",
   "billing-method-dk-fik": "FI картасы +71 (Дания)",
-  "billing-field-creditor": "Кредитор нөмірі"
+  "billing-field-creditor": "Кредитор нөмірі",
+  "billing-method-bitcoin": "Биткоин",
+  "billing-method-ethereum": "Эфириум",
+  "billing-method-litecoin": "Лайткоин",
+  "billing-field-crypto-address": "Әмиян мекенжайы"
 }

@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Ungarsk QR-kode for straksoverføring",
   "billing-method-ips": "IPS-QR-kode (Serbia)",
   "billing-method-dk-fik": "FI-kort +71 (Danmark)",
-  "billing-field-creditor": "Kreditornummer"
+  "billing-field-creditor": "Kreditornummer",
+  "billing-method-bitcoin": "Bitcoin (kryptovaluta)",
+  "billing-method-ethereum": "Ethereum (kryptovaluta)",
+  "billing-method-litecoin": "Litecoin (kryptovaluta)",
+  "billing-field-crypto-address": "Lommebokadresse"
 }

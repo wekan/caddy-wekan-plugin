@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Kodu QR bu yónnee gaaw bu Ongari",
   "billing-method-ips": "Kodu QR IPS (Serbi)",
   "billing-method-dk-fik": "Kart FI +71 (Danmark)",
-  "billing-field-creditor": "Nimerou boroom bor"
+  "billing-field-creditor": "Nimerou boroom bor",
+  "billing-method-bitcoin": "Fey ak Bitcoin",
+  "billing-method-ethereum": "Fey ak Ethereum",
+  "billing-method-litecoin": "Fey ak Litecoin",
+  "billing-field-crypto-address": "Adrees bu portemone"
 }

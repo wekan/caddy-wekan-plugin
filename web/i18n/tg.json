@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Рамзи QR-и интиқоли фаврии Маҷористон",
   "billing-method-ips": "Рамзи QR-и IPS (Сербия)",
   "billing-method-dk-fik": "Корти FI +71 (Дания)",
-  "billing-field-creditor": "Рақами кредитор"
+  "billing-field-creditor": "Рақами кредитор",
+  "billing-method-bitcoin": "Пардохт бо Bitcoin",
+  "billing-method-ethereum": "Пардохт бо Ethereum",
+  "billing-method-litecoin": "Пардохт бо Litecoin",
+  "billing-field-crypto-address": "Суроғаи ҳамён"
 }

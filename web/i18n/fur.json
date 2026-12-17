@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Codiç QR di bonific istantani ongjarês",
   "billing-method-ips": "Codiç QR IPS (Serbie)",
   "billing-method-dk-fik": "Cjarte FI +71 (Danimarcje)",
-  "billing-field-creditor": "Numar dal creditôr"
+  "billing-field-creditor": "Numar dal creditôr",
+  "billing-method-bitcoin": "Paiament in Bitcoin",
+  "billing-method-ethereum": "Paiament in Ethereum",
+  "billing-method-litecoin": "Paiament in Litecoin",
+  "billing-field-crypto-address": "Direzion dal tacuin"
 }

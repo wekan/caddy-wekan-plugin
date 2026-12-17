@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Wengriýanyň derrew geçirim QR kody",
   "billing-method-ips": "IPS QR kody (Serbiýa)",
   "billing-method-dk-fik": "FI kartasy +71 (Daniýa)",
-  "billing-field-creditor": "Karz berijiniň belgisi"
+  "billing-field-creditor": "Karz berijiniň belgisi",
+  "billing-method-bitcoin": "Bitcoin bilen töleg",
+  "billing-method-ethereum": "Ethereum bilen töleg",
+  "billing-method-litecoin": "Litecoin bilen töleg",
+  "billing-field-crypto-address": "Gapjyk salgysy"
 }

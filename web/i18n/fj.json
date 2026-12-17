@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Kodi QR ni veisau totolo mai Hungary",
   "billing-method-ips": "Kodi QR IPS (Sebia)",
   "billing-method-dk-fik": "Kaadi FI +71 (Tenimaka)",
-  "billing-field-creditor": "Naba ni dauvakadinautaki"
+  "billing-field-creditor": "Naba ni dauvakadinautaki",
+  "billing-method-bitcoin": "Saumi ena Bitcoin",
+  "billing-method-ethereum": "Saumi ena Ethereum",
+  "billing-method-litecoin": "Saumi ena Litecoin",
+  "billing-field-crypto-address": "Itikotiko ni kato ni ilavo"
 }

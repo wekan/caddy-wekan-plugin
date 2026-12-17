@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "हंगेरियन त्वरित हस्तांतरण QR कोड",
   "billing-method-ips": "IPS QR कोड (सर्बिया)",
   "billing-method-dk-fik": "FI कार्ड +71 (डेन्मार्क)",
-  "billing-field-creditor": "धनको क्रमांक"
+  "billing-field-creditor": "धनको क्रमांक",
+  "billing-method-bitcoin": "बिटकॉइन",
+  "billing-method-ethereum": "इथेरियम",
+  "billing-method-litecoin": "लाइटकॉइन",
+  "billing-field-crypto-address": "वॉलेट पत्ता"
 }

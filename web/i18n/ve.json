@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Khoudu ya QR ya u rumela nga u ṱavhanya ya Hungary",
   "billing-method-ips": "Khoudu ya QR ya IPS (Serbia)",
   "billing-method-dk-fik": "Garaṱa ya FI +71 (Denmark)",
-  "billing-field-creditor": "Nomboro ya mukolodisi"
+  "billing-field-creditor": "Nomboro ya mukolodisi",
+  "billing-method-bitcoin": "Mbadelo nga Bitcoin",
+  "billing-method-ethereum": "Mbadelo nga Ethereum",
+  "billing-method-litecoin": "Mbadelo nga Litecoin",
+  "billing-field-crypto-address": "Ḓiresi ya tshikwama"
 }

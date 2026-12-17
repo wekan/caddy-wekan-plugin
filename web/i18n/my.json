@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "ဟန်ဂေရီ ချက်ချင်းငွေလွှဲ QR ကုဒ်",
   "billing-method-ips": "IPS QR ကုဒ် (ဆားဘီးယား)",
   "billing-method-dk-fik": "FI ကတ် +71 (ဒိန်းမတ်)",
-  "billing-field-creditor": "မြီရှင် နံပါတ်"
+  "billing-field-creditor": "မြီရှင် နံပါတ်",
+  "billing-method-bitcoin": "ဘစ်ကွိုင်",
+  "billing-method-ethereum": "အီသီရီယမ်",
+  "billing-method-litecoin": "လိုက်ကွိုင်",
+  "billing-field-crypto-address": "ပိုက်ဆံအိတ် လိပ်စာ"
 }

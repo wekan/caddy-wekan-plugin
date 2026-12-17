@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Vengrijos momentinio pervedimo QR kodas",
   "billing-method-ips": "IPS QR kodas (Serbija)",
   "billing-method-dk-fik": "FI kortelė +71 (Danija)",
-  "billing-field-creditor": "Kreditoriaus numeris"
+  "billing-field-creditor": "Kreditoriaus numeris",
+  "billing-method-bitcoin": "Bitcoin (kriptovaliuta)",
+  "billing-method-ethereum": "Ethereum (kriptovaliuta)",
+  "billing-method-litecoin": "Litecoin (kriptovaliuta)",
+  "billing-field-crypto-address": "Piniginės adresas"
 }

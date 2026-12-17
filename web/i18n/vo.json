@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Kod QR lovepola sunik Macaränik",
   "billing-method-ips": "Kod QR IPS (Särbän)",
   "billing-method-dk-fik": "Kad FI +71 (Danän)",
-  "billing-field-creditor": "Kredütananum"
+  "billing-field-creditor": "Kredütananum",
+  "billing-method-bitcoin": "Pelön me Bitcoin",
+  "billing-method-ethereum": "Pelön me Ethereum",
+  "billing-method-litecoin": "Pelön me Litecoin",
+  "billing-field-crypto-address": "Ladet monipöka"
 }

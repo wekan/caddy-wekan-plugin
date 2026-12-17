@@ -368,6 +368,17 @@
           label
             | {{t $.L "billing-field-creditor"}}
             input(type="text", name="fikCreditor", dir="ltr", maxlength="8", pattern="[0-9]{8}", value="{{.FikCreditor}}")
+      each wallet in .Wallets
+        fieldset
+          legend {{t $.L .Label}}
+          input(type="hidden", name="{{.Kind}}EnabledPresent", value="1")
+          label
+            | <input type="checkbox" name="{{.Kind}}Enabled" value="1" {{if .Enabled}}checked{{end}}>
+            | {{t $.L "active"}}
+          p
+            label
+              | {{t $.L "billing-field-crypto-address"}}
+              input(type="text", name="{{.Kind}}Address", dir="ltr", maxlength="91", value="{{.Address}}")
       each method in .ManualMethods
         fieldset
           legend {{t $.L .Label}}

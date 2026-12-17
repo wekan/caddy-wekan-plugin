@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Còdi QR ongrés de virament instantanèu",
   "billing-method-ips": "Còdi QR IPS (Serbia)",
   "billing-method-dk-fik": "Carta FI +71 (Danemarc)",
-  "billing-field-creditor": "Numèro de creditor"
+  "billing-field-creditor": "Numèro de creditor",
+  "billing-method-bitcoin": "Bitcoin (moneda numerica)",
+  "billing-method-ethereum": "Ethereum (moneda numerica)",
+  "billing-method-litecoin": "Litecoin (moneda numerica)",
+  "billing-field-crypto-address": "Adreça del portafuèlha"
 }

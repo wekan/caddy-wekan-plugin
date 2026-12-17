@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "QR kod bilong hariap salim mani long Hangari",
   "billing-method-ips": "QR kod bilong IPS (Serbia)",
   "billing-method-dk-fik": "FI kat +71 (Denmak)",
-  "billing-field-creditor": "Namba bilong man i givim dinau"
+  "billing-field-creditor": "Namba bilong man i givim dinau",
+  "billing-method-bitcoin": "Pei long Bitcoin",
+  "billing-method-ethereum": "Pei long Ethereum",
+  "billing-method-litecoin": "Pei long Litecoin",
+  "billing-field-crypto-address": "Adres bilong paus"
 }

@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Cod QR aistyrey tappee Ungaarish",
   "billing-method-ips": "Cod QR IPS (yn Serb)",
   "billing-method-dk-fik": "Kaart FI +71 (yn Danvarg)",
-  "billing-field-creditor": "Earroo creditor"
+  "billing-field-creditor": "Earroo creditor",
+  "billing-method-bitcoin": "Eeckey Bitcoin",
+  "billing-method-ethereum": "Eeckey Ethereum",
+  "billing-method-litecoin": "Eeckey Litecoin",
+  "billing-field-crypto-address": "Enmys y sporran"
 }

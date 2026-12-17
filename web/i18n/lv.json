@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Ungārijas tūlītējā pārveduma QR kods",
   "billing-method-ips": "IPS QR kods (Serbija)",
   "billing-method-dk-fik": "FI karte +71 (Dānija)",
-  "billing-field-creditor": "Kreditora numurs"
+  "billing-field-creditor": "Kreditora numurs",
+  "billing-method-bitcoin": "Bitcoin (kriptovalūta)",
+  "billing-method-ethereum": "Ethereum (kriptovalūta)",
+  "billing-method-litecoin": "Litecoin (kriptovalūta)",
+  "billing-field-crypto-address": "Maka adrese"
 }

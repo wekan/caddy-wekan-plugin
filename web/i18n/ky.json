@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Венгриянын заматта которуу QR коду",
   "billing-method-ips": "IPS QR коду (Сербия)",
   "billing-method-dk-fik": "FI картасы +71 (Дания)",
-  "billing-field-creditor": "Кредитор номери"
+  "billing-field-creditor": "Кредитор номери",
+  "billing-method-bitcoin": "Биткоин",
+  "billing-method-ethereum": "Эфириум",
+  "billing-method-litecoin": "Лайткоин",
+  "billing-field-crypto-address": "Капчыктын дареги"
 }

@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Kòd QR transfè imedya Ongwa",
   "billing-method-ips": "Kòd QR IPS (Sèbi)",
   "billing-method-dk-fik": "Kat FI +71 (Danmak)",
-  "billing-field-creditor": "Nimewo kreyansye"
+  "billing-field-creditor": "Nimewo kreyansye",
+  "billing-method-bitcoin": "Peman bitcoin",
+  "billing-method-ethereum": "Peman Ethereum",
+  "billing-method-litecoin": "Peman Litecoin",
+  "billing-field-crypto-address": "Adrès bous la"
 }

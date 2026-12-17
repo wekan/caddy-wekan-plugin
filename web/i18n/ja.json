@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "ハンガリーの即時振込 QR コード",
   "billing-method-ips": "IPS QR コード（セルビア）",
   "billing-method-dk-fik": "FI カード +71（デンマーク）",
-  "billing-field-creditor": "債権者番号"
+  "billing-field-creditor": "債権者番号",
+  "billing-method-bitcoin": "ビットコイン",
+  "billing-method-ethereum": "イーサリアム",
+  "billing-method-litecoin": "ライトコイン",
+  "billing-field-crypto-address": "ウォレットアドレス"
 }

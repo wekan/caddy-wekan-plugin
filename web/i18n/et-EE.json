@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Ungari kiirmakse QR-kood",
   "billing-method-ips": "IPS QR-kood (Serbia)",
   "billing-method-dk-fik": "FI-kaart +71 (Taani)",
-  "billing-field-creditor": "Võlausaldaja number"
+  "billing-field-creditor": "Võlausaldaja number",
+  "billing-method-bitcoin": "Bitcoini makse",
+  "billing-method-ethereum": "Ethereumi makse",
+  "billing-method-litecoin": "Litecoini makse",
+  "billing-field-crypto-address": "Rahakoti aadress"
 }

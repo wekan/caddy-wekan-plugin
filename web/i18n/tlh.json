@@ -2486,5 +2486,9 @@
   "billing-method-mnb": "maDyar SIbI' Huch lup QR mIllogh",
   "billing-method-ips": "IPS QR mIllogh (SerbIy Sep)",
   "billing-method-dk-fik": "FI chaw' +71 (DenmarQ Sep)",
-  "billing-field-creditor": "Huch poQwI' mI'"
+  "billing-field-creditor": "Huch poQwI' mI'",
+  "billing-method-bitcoin": "Bitcoin Huch",
+  "billing-method-ethereum": "Ethereum Huch",
+  "billing-method-litecoin": "Litecoin Huch",
+  "billing-field-crypto-address": "Huch buq' Daq"
 }

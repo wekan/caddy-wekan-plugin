@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Hungría jank'aki apayaña QR chimpu",
   "billing-method-ips": "IPS QR chimpu (Serbia)",
   "billing-method-dk-fik": "FI tarjeta +71 (Dinamarca)",
-  "billing-field-creditor": "Manukiri jakhu"
+  "billing-field-creditor": "Manukiri jakhu",
+  "billing-method-bitcoin": "Bitcoin qullqi",
+  "billing-method-ethereum": "Ethereum qullqi",
+  "billing-method-litecoin": "Litecoin qullqi",
+  "billing-field-crypto-address": "Qullqi wayaqa dirección"
 }

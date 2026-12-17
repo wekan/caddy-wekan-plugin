@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Khodi ya QR yotumiza mwachangu ya ku Hungary",
   "billing-method-ips": "Khodi ya QR ya IPS (Serbia)",
   "billing-method-dk-fik": "Khadi ya FI +71 (Denmark)",
-  "billing-field-creditor": "Nambala ya wobwereketsa"
+  "billing-field-creditor": "Nambala ya wobwereketsa",
+  "billing-method-bitcoin": "Bitcoin (ndalama za digito)",
+  "billing-method-ethereum": "Ethereum (ndalama za digito)",
+  "billing-method-litecoin": "Litecoin (ndalama za digito)",
+  "billing-field-crypto-address": "Adilesi ya chikwama"
 }

@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Ikhowudi ye-QR yokudlulisela ngoko nangoko yaseHungary",
   "billing-method-ips": "Ikhowudi ye-QR ye-IPS (eSerbia)",
   "billing-method-dk-fik": "Ikhadi le-FI +71 (eDenmark)",
-  "billing-field-creditor": "Inombolo yomboleki"
+  "billing-field-creditor": "Inombolo yomboleki",
+  "billing-method-bitcoin": "Hlawula nge-Bitcoin",
+  "billing-method-ethereum": "Hlawula nge-Ethereum",
+  "billing-method-litecoin": "Hlawula nge-Litecoin",
+  "billing-field-crypto-address": "Idilesi yesipaji"
 }

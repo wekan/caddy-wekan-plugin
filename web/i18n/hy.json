@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Հունգարական ակնթարթային փոխանցման QR կոդ",
   "billing-method-ips": "IPS QR կոդ (Սերբիա)",
   "billing-method-dk-fik": "FI քարտ +71 (Դանիա)",
-  "billing-field-creditor": "Պարտատիրոջ համար"
+  "billing-field-creditor": "Պարտատիրոջ համար",
+  "billing-method-bitcoin": "Բիթքոին",
+  "billing-method-ethereum": "Էթերիում",
+  "billing-method-litecoin": "Լայթքոին",
+  "billing-field-crypto-address": "Դրամապանակի հասցե"
 }

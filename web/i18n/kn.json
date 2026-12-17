@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "ಹಂಗೇರಿಯನ್ ತ್ವರಿತ ವರ್ಗಾವಣೆ QR ಕೋಡ್",
   "billing-method-ips": "IPS QR ಕೋಡ್ (ಸರ್ಬಿಯಾ)",
   "billing-method-dk-fik": "FI ಕಾರ್ಡ್ +71 (ಡೆನ್ಮಾರ್ಕ್)",
-  "billing-field-creditor": "ಸಾಲದಾತ ಸಂಖ್ಯೆ"
+  "billing-field-creditor": "ಸಾಲದಾತ ಸಂಖ್ಯೆ",
+  "billing-method-bitcoin": "ಬಿಟ್‌ಕಾಯಿನ್",
+  "billing-method-ethereum": "ಎಥೆರಿಯಮ್",
+  "billing-method-litecoin": "ಲೈಟ್‌ಕಾಯಿನ್",
+  "billing-field-crypto-address": "ವಾಲೆಟ್ ವಿಳಾಸ"
 }

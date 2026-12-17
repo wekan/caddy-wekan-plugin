@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "កូដ QR ផ្ទេរប្រាក់ភ្លាមៗហុងគ្រី",
   "billing-method-ips": "កូដ QR IPS (ស៊ែប៊ី)",
   "billing-method-dk-fik": "កាត FI +71 (ដាណឺម៉ាក)",
-  "billing-field-creditor": "លេខម្ចាស់បំណុល"
+  "billing-field-creditor": "លេខម្ចាស់បំណុល",
+  "billing-method-bitcoin": "ប៊ីតខញ",
+  "billing-method-ethereum": "អេធើរៀម",
+  "billing-method-litecoin": "ឡាយកូញ",
+  "billing-field-crypto-address": "អាសយដ្ឋានកាបូប"
 }

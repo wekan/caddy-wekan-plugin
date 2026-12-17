@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Унгарски QR код за инстант трансфер",
   "billing-method-ips": "IPS QR код (Србија)",
   "billing-method-dk-fik": "FI картичка +71 (Данска)",
-  "billing-field-creditor": "Број на доверител"
+  "billing-field-creditor": "Број на доверител",
+  "billing-method-bitcoin": "Биткоин",
+  "billing-method-ethereum": "Етериум",
+  "billing-method-litecoin": "Лајткоин",
+  "billing-field-crypto-address": "Адреса на паричник"
 }

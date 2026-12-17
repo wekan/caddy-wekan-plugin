@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Ungára dakkaviđe sirdima QR-kodá",
   "billing-method-ips": "IPS QR-kodá (Serbia)",
   "billing-method-dk-fik": "FI-kortta +71 (Dánmárku)",
-  "billing-field-creditor": "Kreditornummir"
+  "billing-field-creditor": "Kreditornummir",
+  "billing-method-bitcoin": "Bitcoin-máksu",
+  "billing-method-ethereum": "Ethereum-máksu",
+  "billing-method-litecoin": "Litecoin-máksu",
+  "billing-field-crypto-address": "Seahka čujuhus"
 }

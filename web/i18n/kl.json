@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Ungarnimi nuussinermut sukkasuumut QR-kode",
   "billing-method-ips": "IPS QR-kode (Serbia)",
   "billing-method-dk-fik": "FI-kort +71 (Danmarki)",
-  "billing-field-creditor": "Akiligassaqartitsisup normua"
+  "billing-field-creditor": "Akiligassaqartitsisup normua",
+  "billing-method-bitcoin": "Bitcoin-imik akiliineq",
+  "billing-method-ethereum": "Ethereum-imik akiliineq",
+  "billing-method-litecoin": "Litecoin-imik akiliineq",
+  "billing-field-crypto-address": "Aningaasivimmut adressi"
 }

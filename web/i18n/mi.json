@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Waehere QR whakawhiti tonu o Hanekeri",
   "billing-method-ips": "Waehere QR IPS (Serapia)",
   "billing-method-dk-fik": "Kāri FI +71 (Tenemāka)",
-  "billing-field-creditor": "Tau kaituku nama"
+  "billing-field-creditor": "Tau kaituku nama",
+  "billing-method-bitcoin": "Bitcoin (moni matihiko)",
+  "billing-method-ethereum": "Ethereum (moni matihiko)",
+  "billing-method-litecoin": "Litecoin (moni matihiko)",
+  "billing-field-crypto-address": "Wāhitau pūkoro"
 }

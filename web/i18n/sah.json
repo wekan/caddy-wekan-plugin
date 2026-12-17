@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Венгрия түргэн көһөрүү QR-куода",
   "billing-method-ips": "IPS QR-куода (Сербия)",
   "billing-method-dk-fik": "FI карта +71 (Дания)",
-  "billing-field-creditor": "Кредитор нүөмэрэ"
+  "billing-field-creditor": "Кредитор нүөмэрэ",
+  "billing-method-bitcoin": "Bitcoin төлөбүр",
+  "billing-method-ethereum": "Ethereum төлөбүр",
+  "billing-method-litecoin": "Litecoin төлөбүр",
+  "billing-field-crypto-address": "Кошелёк аадырыһа"
 }

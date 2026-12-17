@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "د هنګري د سملاسي لېږد QR کوډ",
   "billing-method-ips": "د IPS QR کوډ (سربیا)",
   "billing-method-dk-fik": "د FI کارت +71 (ډنمارک)",
-  "billing-field-creditor": "د پور ورکوونکي شمېره"
+  "billing-field-creditor": "د پور ورکوونکي شمېره",
+  "billing-method-bitcoin": "بټکوین",
+  "billing-method-ethereum": "ایتریوم",
+  "billing-method-litecoin": "لایټکوین",
+  "billing-field-crypto-address": "د بټوې پته"
 }

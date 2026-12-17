@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "QR code ng agarang paglilipat sa Hungary",
   "billing-method-ips": "QR code ng IPS (Serbia)",
   "billing-method-dk-fik": "FI kard +71 (Dinamarka)",
-  "billing-field-creditor": "Numero ng nagpapautang"
+  "billing-field-creditor": "Numero ng nagpapautang",
+  "billing-method-bitcoin": "Bayad sa Bitcoin",
+  "billing-method-ethereum": "Bayad sa Ethereum",
+  "billing-method-litecoin": "Bayad sa Litecoin",
+  "billing-field-crypto-address": "Address ng wallet"
 }

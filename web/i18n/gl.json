@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Código QR de transferencia inmediata húngara",
   "billing-method-ips": "Código QR IPS (Serbia)",
   "billing-method-dk-fik": "Tarxeta FI +71 (Dinamarca)",
-  "billing-field-creditor": "Número de acredor"
+  "billing-field-creditor": "Número de acredor",
+  "billing-method-bitcoin": "Pagamento con Bitcoin",
+  "billing-method-ethereum": "Pagamento con Ethereum",
+  "billing-method-litecoin": "Pagamento con Litecoin",
+  "billing-field-crypto-address": "Enderezo da carteira"
 }

@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Hungría utqaylla apachiy QR siq'i",
   "billing-method-ips": "IPS QR siq'i (Serbiya)",
   "billing-method-dk-fik": "FI tarjeta +71 (Dinamarka)",
-  "billing-field-creditor": "Manuq yupay"
+  "billing-field-creditor": "Manuq yupay",
+  "billing-method-bitcoin": "Bitcoin pagay",
+  "billing-method-ethereum": "Ethereum pagay",
+  "billing-method-litecoin": "Litecoin pagay",
+  "billing-field-crypto-address": "Qullqi wayaqap tiyanan"
 }

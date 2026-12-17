@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Hangaariyaa eesuwan sayssiyoogaa QR koodiyaa",
   "billing-method-ips": "IPS QR koodiyaa (Serbiya)",
   "billing-method-dk-fik": "FI kaardiyaa +71 (Denmaarke)",
-  "billing-field-creditor": "Acoy qoodaa"
+  "billing-field-creditor": "Acoy qoodaa",
+  "billing-method-bitcoin": "Bitcoinan qanxxiyoogaa",
+  "billing-method-ethereum": "Ethereuman qanxxiyoogaa",
+  "billing-method-litecoin": "Litecoinan qanxxiyoogaa",
+  "billing-field-crypto-address": "Kiisiyaa teessuwaa"
 }

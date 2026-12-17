@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Koodi ya QR ey'okusindika ssente amangu eya Hungary",
   "billing-method-ips": "Koodi ya QR ya IPS (Serbia)",
   "billing-method-dk-fik": "Kaadi ya FI +71 (Denmaaka)",
-  "billing-field-creditor": "Ennamba y'oyo abanja"
+  "billing-field-creditor": "Ennamba y'oyo abanja",
+  "billing-method-bitcoin": "Bitcoin (ssente za digito)",
+  "billing-method-ethereum": "Ethereum (ssente za digito)",
+  "billing-method-litecoin": "Litecoin (ssente za digito)",
+  "billing-field-crypto-address": "Endagiriro ya waleti"
 }

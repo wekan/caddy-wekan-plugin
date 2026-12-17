@@ -2483,5 +2483,9 @@
   "billing-method-mnb": "Kodhi QR yekutumira pakarepo yeHungary",
   "billing-method-ips": "Kodhi QR yeIPS (Serbia)",
   "billing-method-dk-fik": "Kadhi FI +71 (Denmark)",
-  "billing-field-creditor": "Nhamba yemukweretesi"
+  "billing-field-creditor": "Nhamba yemukweretesi",
+  "billing-method-bitcoin": "Kubhadhara neBitcoin",
+  "billing-method-ethereum": "Kubhadhara neEthereum",
+  "billing-method-litecoin": "Kubhadhara neLitecoin",
+  "billing-field-crypto-address": "Kero rechikwama"
 }

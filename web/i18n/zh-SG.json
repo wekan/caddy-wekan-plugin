@@ -2423,5 +2423,9 @@
   "billing-method-mnb": "匈牙利即时转账二维码",
   "billing-method-ips": "IPS 二维码（塞尔维亚）",
   "billing-method-dk-fik": "FI 卡 +71（丹麦）",
-  "billing-field-creditor": "债权人编号"
+  "billing-field-creditor": "债权人编号",
+  "billing-method-bitcoin": "比特币",
+  "billing-method-ethereum": "以太坊",
+  "billing-method-litecoin": "莱特币",
+  "billing-field-crypto-address": "钱包地址"
 }
