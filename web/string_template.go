@@ -1087,7 +1087,8 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 		}
 	}
 	first := hi
-	if bounded && width > 0 && terms[len(terms)-1].low > 0 && hi == (size-1)/width && hi > lo && hi > work/size/len(terms) {
+	unrestricted := (width > 0 && hi == (size-1)/width) || (width == 0 && hi-lo >= size-1)
+	if bounded && unrestricted && hi > lo && hi > work/size/len(terms) {
 		if size > work/len(terms) {
 			return nil, false
 		}
@@ -1096,7 +1097,10 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 			steps[k] = make([]int, size)
 		}
 		runs := make([]int, len(terms))
+		consumed := make([]bool, len(terms))
 		for i := size - 1; i >= 0; i-- {
+			// Exclude an empty iteration while solving this start.
+			steps[len(terms)][i] = -1
 			for k := len(terms) - 1; k >= 0; k-- {
 				t := terms[k]
 				if i+1 < size && t.matcher.MatchString(value[offsets[i]:offsets[i+1]]) {
@@ -1105,6 +1109,7 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 					runs[k] = 0
 				}
 				steps[k][i] = -1
+				consumed[k] = false
 				low, high := i+t.low, i+min(runs[k], t.high)
 				for low <= high {
 					work--
@@ -1120,6 +1125,7 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 					}
 					if steps[k+1][j] >= 0 {
 						steps[k][i] = steps[k+1][j]
+						consumed[k] = j > i
 						break
 					}
 				}
@@ -1134,9 +1140,16 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 					next[i].last = offsets[i]
 				}
 			}
-			steps[len(terms)][i] = -1
 			if next[i].finish >= 0 {
 				steps[len(terms)][i] = i
+				// Earlier starts may now reach i after consuming text
+				// and skip any trailing optional terms. A greedy term
+				// keeps its preferred consuming split when one exists.
+				for k := len(terms) - 1; k >= 0 && terms[k].low == 0; k-- {
+					if terms[k].lazy || !consumed[k] {
+						steps[k][i] = steps[k+1][i]
+					}
+				}
 			}
 		}
 		first = lo - 1
