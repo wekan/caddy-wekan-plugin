@@ -570,6 +570,14 @@ func (s *Server) replayDependencyHistory(ctx context.Context, u *User, row map[s
 
 	next, _ := row["newContent"].(map[string]any)
 	previous, _ := row["previousContent"].(map[string]any)
+	// Only additions and removals can omit the empty dependency list.
+	if direction != "restore" {
+		if row["previousContent"] == nil && row["changeType"] == "added" {
+			previous = map[string]any{"field": "cardDependencies", "value": []any{}}
+		} else if row["newContent"] == nil && row["changeType"] == "removed" {
+			next = map[string]any{"field": "cardDependencies", "value": []any{}}
+		}
+	}
 	put, expected := next, previous
 	if direction == "undo" {
 		put, expected = previous, next
