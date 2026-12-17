@@ -169,37 +169,37 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 			return jsonNumberOrBool(old) + " → " + jsonNumberOrBool(current)
 		}
 	}
-	if (entity == "attachment" && field == "name") || (entity == "card" && field == "description") ||
-		(entity == "comment" && field == "text") ||
-		((entity == "checklist" || entity == "checklistItem" || entity == "list" || entity == "swimlane" || entity == "card") && field == "title") {
+	colorField := field == "color" && (entity == "card" || entity == "list" || entity == "swimlane")
+	textField := (entity == "card" && field == "description") || (entity == "comment" && field == "text")
+	if colorField || textField {
 		before, _ := row["previousContent"].(map[string]any)
-		oldName, name := docString(before, "value"), docString(content, "value")
-		if ((entity == "card" && field == "description") || (entity == "comment" && field == "text")) &&
-			docString(before, "field") == field && oldName != name {
-			return orDefault(oldName, "—") + " → " + orDefault(name, "—")
-		}
-		if docString(before, "field") == field && oldName != "" && name != "" && oldName != name {
-			return oldName + " → " + name
-		}
-	}
-	if field == "color" && (entity == "card" || entity == "list" || entity == "swimlane") {
-		before, _ := row["previousContent"].(map[string]any)
-		oldColor, color := docString(before, "value"), docString(content, "value")
+		old, current := docString(before, "value"), docString(content, "value")
+		// Removed rows can supply previousContent as the display fallback.
 		if row["newContent"] == nil && docString(row, "changeType") == "removed" {
-			color = ""
+			current = ""
 		}
-		if (docString(before, "field") == field || (before == nil && docString(row, "changeType") == "added")) && oldColor != color {
+		if (docString(before, "field") == field || (before == nil && docString(row, "changeType") == "added")) && old != current {
 			label := func(value string) string {
 				if value == "" {
 					return "—"
 				}
-				key := "color-" + value
-				if translated := tr(lang, key); translated != key {
-					return translated
+				if colorField {
+					key := "color-" + value
+					if translated := tr(lang, key); translated != key {
+						return translated
+					}
 				}
 				return value
 			}
-			return label(oldColor) + " → " + label(color)
+			return label(old) + " → " + label(current)
+		}
+	}
+	if (entity == "attachment" && field == "name") ||
+		((entity == "checklist" || entity == "checklistItem" || entity == "list" || entity == "swimlane" || entity == "card") && field == "title") {
+		before, _ := row["previousContent"].(map[string]any)
+		oldName, name := docString(before, "value"), docString(content, "value")
+		if docString(before, "field") == field && oldName != "" && name != "" && oldName != name {
+			return oldName + " → " + name
 		}
 	}
 	// A Scrum row: each record's name (or id), state and Scrum metadata.
