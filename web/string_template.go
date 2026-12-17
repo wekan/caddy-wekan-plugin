@@ -1021,6 +1021,11 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 				for _, child := range node.Sub {
 					collect(child)
 				}
+			case syntax.OpQuest:
+				// The final capture matcher is already compiled. Normalize
+				// optional terms for the width search, preserving laziness.
+				node.Op, node.Min, node.Max = syntax.OpRepeat, 0, 1
+				terms = append(terms, node)
 			case syntax.OpRepeat:
 				if node.Min != node.Max && node.Max >= 0 {
 					terms = append(terms, node)
