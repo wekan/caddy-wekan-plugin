@@ -508,11 +508,15 @@ func TestTaigaMilestones(t *testing.T) {
 			"plannedStart": time.Date(2024, 3, 1, 0, 0, 0, 0, time.UTC),
 			"plannedEnd":   time.Date(2024, 3, 14, 0, 0, 0, 0, time.UTC)},
 	}
+	board.Releases = []map[string]any{{"_id": "a", "name": "Same"}, {"_id": "b", "name": "Same"}, {"_id": "c", "name": "Cancelled", "state": "cancelled"}}
 	board.Items = []extItem{
 		{CardID: "story", Title: "Story", SprintID: "second"},
 		{CardID: "task", Title: "Task", ParentCardID: "story", SprintID: "first"},
 		{CardID: "issue", Title: "Issue", SwimlaneTitle: "Issues", SprintID: "first"},
 		{CardID: "other", Title: "Other", SprintID: "omit"},
+	}
+	for i := range board.Items {
+		board.Items[i].MilestoneReleaseIDs = []string{"b", "c", "a"}
 	}
 	dump := formatTaiga(board, time.Date(2024, 4, 1, 0, 0, 0, 0, time.UTC))
 	data, err := json.Marshal(dump)
@@ -533,6 +537,23 @@ func TestTaigaMilestones(t *testing.T) {
 	}
 	if err := json.Unmarshal(data, &saved); err != nil {
 		t.Fatal(err)
+	}
+	var rows []map[string]any
+	for _, key := range []string{"user_stories", "tasks", "issues"} {
+		var fields map[string]json.RawMessage
+		if err := json.Unmarshal(data, &fields); err != nil {
+			t.Fatal(err)
+		}
+
+		if err := json.Unmarshal(fields[key], &rows); err != nil {
+			t.Fatal(err)
+		}
+		for _, row := range rows {
+			got, _ := json.Marshal(row["wekan_releases"])
+			if string(got) != `[{"id":"b","name":"Same"},{"id":"a","name":"Same"}]` {
+				t.Fatalf("%s releases: %s", key, got)
+			}
+		}
 	}
 	if !saved.Backlog || len(saved.Milestones) != 2 {
 		t.Fatalf("expected two milestones and backlog enabled: %+v", saved)

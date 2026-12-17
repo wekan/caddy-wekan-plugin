@@ -526,6 +526,23 @@ func formatTaiga(d extBoard, now time.Time) jsObject {
 	}
 	epicsOut, storiesOut, tasksOut, issuesOut := []any{}, []any{}, []any{}, []any{}
 	kanbanOrder := map[string]float64{}
+	releaseNames := map[string]string{}
+	for _, release := range d.Releases {
+		if release["state"] != "cancelled" {
+			releaseNames[strOf(release["_id"])] = strOf(release["name"])
+		}
+	}
+	addReleases := func(row *jsObject, item extItem) {
+		var records []any
+		for _, id := range item.MilestoneReleaseIDs {
+			if name := releaseNames[id]; name != "" {
+				records = append(records, jsObject{{"id", id}, {"name", name}})
+			}
+		}
+		if len(records) > 0 {
+			row.set("wekan_releases", records)
+		}
+	}
 	storyMilestone := map[float64]any{}
 	for _, it := range all {
 		switch kinds[it.CardID] {
@@ -549,6 +566,7 @@ func formatTaiga(d extBoard, now time.Time) jsObject {
 				}
 			}
 			e.set("related_user_stories", related)
+			addReleases(&e, it)
 			epicsOut = append(epicsOut, e)
 		case "story":
 			status := storyStatus(it)
@@ -608,6 +626,7 @@ func formatTaiga(d extBoard, now time.Time) jsObject {
 			s.set("history", jsGet(rest, "history"))
 			s.set("custom_attributes_values", jsGet(rest, "custom_attributes_values"))
 			storyMilestone[refs[it.CardID]] = sprintNames[it.SprintID]
+			addReleases(&s, it)
 			storiesOut = append(storiesOut, s)
 		case "issue":
 			facet := func(name string) string {
@@ -652,6 +671,7 @@ func formatTaiga(d extBoard, now time.Time) jsObject {
 			o.set("tags", tags)
 			o.set("due_date", taigaDateTimeText(it.DueAt))
 			o.set("due_date_reason", fieldText(it, "Due date reason"))
+			addReleases(&o, it)
 			issuesOut = append(issuesOut, o)
 		}
 	}
@@ -715,6 +735,7 @@ func formatTaiga(d extBoard, now time.Time) jsObject {
 		f.set("history", jsGet(rest, "history"))
 		f.set("watchers", []any{})
 		f.set("custom_attributes_values", jsGet(rest, "custom_attributes_values"))
+		addReleases(&f, it)
 		pushTask(f, taigaDateTimeText(it.EndAt))
 	}
 	for _, it := range all {

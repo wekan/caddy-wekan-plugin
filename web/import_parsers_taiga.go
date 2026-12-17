@@ -456,7 +456,26 @@ func parseTaiga(input any) (jsObject, error) {
 		sprint.set("plannedEnd", end)
 		sprints = append(sprints, sprint)
 	}
+	var releases []any
+	releaseSeen := map[string]bool{}
 	cardPlanning := func(item any, out *jsObject, path string) {
+		var ids []string
+		for _, record := range taigaList(jsGet(item, "wekan_releases")) {
+			id, _ := jsGet(record, "id").(string)
+			name, _ := jsGet(record, "name").(string)
+			name, _ = truncText(jsTrim(name), 200)
+			if id == "" || len(id) > 200 || name == "" || contains(ids, id) {
+				continue
+			}
+			ids = append(ids, id)
+			if !releaseSeen[id] {
+				releaseSeen[id] = true
+				releases = append(releases, jsObject{{"id", id}, {"name", name}, {"state", "planned"}, {"notes", ""}})
+			}
+		}
+		if len(ids) > 0 {
+			out.set("taiga_release_ids", ids)
+		}
 		if jsGet(item, "is_blocked") == true {
 			out.set("blocked", true)
 			if reason := jsTrim(taigaStr(jsGet(item, "blocked_note"))); reason != "" {
@@ -832,6 +851,9 @@ func parseTaiga(input any) (jsObject, error) {
 		cols = append(cols, o)
 	}
 	out := jsObject{}
+	if len(releases) > 0 {
+		out.set("taiga_releases", releases)
+	}
 	b := jsObject{}
 	b.set("name", jsOr(jsTrim(taigaStr(jsGet(dump, "name"))), "Imported Taiga project"))
 	out.set("board", b)

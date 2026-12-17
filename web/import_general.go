@@ -445,7 +445,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			return nil, err
 		}
 	}
-	if !people.OmitScrum && (source == "pivotal" || source == "jira" || source == "openproject" || source == "gitlab" || source == "asana" || source == "linear" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode" || source == "opml" || source == "leo" || source == "nullboard" || source == "kanri" || source == "taskwarrior" || importWorkbookSources[source] || source == "mslists" || source == "azuredevops" || source == "todoist" || source == "meistertask" || source == "quire" || source == "redmine" || source == "clickup" || source == "ticktick" || source == "notion" || source == "focalboard" || source == "zenkit" || source == "superproductivity" || source == "tasksorg" || source == "kanboard" || source == "deck" || source == "vikunja" || source == "github" || source == "gitea" || source == "forgejo") {
+	if !people.OmitScrum && (source == "taiga" || source == "pivotal" || source == "jira" || source == "openproject" || source == "gitlab" || source == "asana" || source == "linear" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode" || source == "opml" || source == "leo" || source == "nullboard" || source == "kanri" || source == "taskwarrior" || importWorkbookSources[source] || source == "mslists" || source == "azuredevops" || source == "todoist" || source == "meistertask" || source == "quire" || source == "redmine" || source == "clickup" || source == "ticktick" || source == "notion" || source == "focalboard" || source == "zenkit" || source == "superproductivity" || source == "tasksorg" || source == "kanboard" || source == "deck" || source == "vikunja" || source == "github" || source == "gitea" || source == "forgejo") {
 		if err := g.importExternalReleases(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -841,6 +841,19 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 		}
 		if g.source == "taiga" && !g.omitScrum {
 			scrum := bson.M{}
+			refs, _ := jsGet(task, "taiga_release_ids").([]string)
+			var ids []string
+			for _, ref := range refs {
+				if id := g.releases[ref]; id != "" {
+					ids = append(ids, id)
+				}
+			}
+			if len(ids) > 0 {
+				scrum["releaseId"] = ids[0]
+			}
+			if len(ids) > 1 {
+				scrum["releaseIds"] = ids
+			}
 			if name, _ := jsGet(task, "taiga_milestone").(string); g.sprints[name] != "" {
 				scrum["sprintId"] = g.sprints[name]
 			}
