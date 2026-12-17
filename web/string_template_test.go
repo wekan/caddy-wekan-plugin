@@ -1434,6 +1434,26 @@ func TestTemplateRegexNullableSequences(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexLargeOuterRanges(t *testing.T) {
+	if _, ok := templateRegexReplace("aa!", "(?:(?:(?<left>a{1,3})|(?<right>[ab]+))??){99999,10001}?!", "", "[$1/$2]"); ok {
+		t.Fatal("accepted reversed outer range")
+	}
+	for _, tc := range []struct {
+		n             int
+		pattern, want string
+	}{
+		{10, "(?:(?:(?<left>a{1,3})|(?<right>[ab]+))??){10001,10002}?!", "[/aaaaaaaaaa][/aabbb][/]"},
+		{10, "(?:(?:(?<left>a{1,3})|(?<right>[ab]+))??){99996,99999}?!", "[/aaaa][/bbb][/]"},
+		{4801, "(?:(?:(?<left>a{1,3})|(?<right>[ab]+))??){10000,99999}?!", "[a/][/bbb][/]"},
+		{10, "(?:(?:(?<left>a{1,3})|(?<right>[ab]+))??){10001}?!", "[/aaaaaaaaaa][/aabbb][/]"},
+	} {
+		got, ok := templateRegexReplace(strings.Repeat("a", tc.n)+"!aabbb!!", tc.pattern, "g", "[$<left>/$<right>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s length %d: got %.50q (%t)", tc.pattern, tc.n, got, ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteBranchSearch(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
 		{strings.Repeat("a", 3602) + "!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "aa[/aaa]"},

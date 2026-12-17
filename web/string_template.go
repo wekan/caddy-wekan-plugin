@@ -973,8 +973,14 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 	if group[5] != "" {
 		limit, _ = strconv.Atoi(group[5])
 	}
-	if limit < required || limit > maxTemplateValue {
+	if limit < required {
 		return "", false
+	}
+	// Empty required slots are skipped first. Preserve the number of
+	// spare slots when capping the consuming iterations at input length.
+	if limit > maxTemplateValue {
+		required = max(0, maxTemplateValue-(limit-required))
+		limit = maxTemplateValue
 	}
 	opt, err := syntax.Parse(prefix+group[2], syntax.Perl)
 	if err != nil || opt.Op != syntax.OpQuest || opt.Flags&syntax.NonGreedy == 0 {
