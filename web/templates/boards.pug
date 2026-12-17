@@ -1,5 +1,6 @@
 .board-list-wrapper
   h1.board-list-title {{t $.L "all-boards"}}
+  button.board-header-btn.js-all-boards-sidebar-multiselection(type="button", aria-pressed="false", data-duplicate-board="{{t $.L `duplicate-board`}}", data-select-all="{{t $.L `select-all`}}", data-select-none="{{t $.L `select-none`}}", data-cancel="{{t $.L `cancel`}}", data-swimlanes="{{t $.L `swimlanes`}}", data-lists="{{t $.L `lists`}}", data-labels="{{t $.L `labels`}}", data-custom-fields="{{t $.L `custom-fields`}}", data-rules="{{t $.L `rules`}}", data-outgoing-webhooks="{{t $.L `outgoing-webhooks`}}", data-cards="{{t $.L `cards`}}", data-checklists="{{t $.L `checklists`}}", data-comments="{{t $.L `comments`}}", data-attachments="{{t $.L `attachments`}}", data-board-view-group-scrum="{{t $.L `board-view-group-scrum`}}") {{t $.L "multi-selection"}}
   if not .ExportDisabled
     button.board-header-btn.js-export-all-boards(type="button") {{t $.L "export-all-boards"}}
     template.js-pop-over-template(data-pop="export-all-boards", data-title="{{t $.L `export-all-boards`}}")
@@ -34,6 +35,8 @@
                 i.fa.fa-undo
                 |  {{t $.L "restore-board"}}
         else
+          if .AdminOf $.User.ID
+            input.js-toggle-board-multi-selection(type="checkbox", hidden, aria-label="{{.Title}}")
           a.board-list-item(href="/b/{{.ID}}/{{.Slug}}", class="board-color-{{.Color}}", up-follow)
             span.board-list-item-name {{.Title}}
             if index $.BoardTileMembers .ID

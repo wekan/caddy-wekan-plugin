@@ -2626,6 +2626,100 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       reloadBoard(true);
     }, function (err) { window.alert((err && (err.reason || err.message)) || String(err)); });
   });
+  up.compiler('.js-all-boards-sidebar-multiselection', function (toggle) {
+    var wrapper = toggle.closest('.board-list-wrapper');
+    var boxes = Array.from(wrapper.querySelectorAll('.js-toggle-board-multi-selection'));
+    if (!boxes.length) { toggle.hidden = true; return; }
+    function label(key) { return toggle.getAttribute('data-' + key); }
+    function button(container, key, cls) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = cls;
+      b.textContent = label(key);
+      container.appendChild(b);
+      return b;
+    }
+    var duplicate = button(wrapper, 'duplicate-board', 'board-header-btn js-duplicate-selected-boards');
+    toggle.after(duplicate);
+    duplicate.hidden = true;
+    function selected() { return boxes.filter(function (box) { return box.checked; }); }
+    function update() { duplicate.disabled = !selected().length; }
+    boxes.forEach(function (box) { box.addEventListener('change', update); });
+    toggle.onclick = function () {
+      var active = toggle.getAttribute('aria-pressed') !== 'true';
+      toggle.setAttribute('aria-pressed', String(active));
+      duplicate.hidden = !active;
+      boxes.forEach(function (box) { box.hidden = !active; box.checked = false; });
+      update();
+    };
+    duplicate.onclick = function () {
+      var dialog = document.createElement('dialog');
+      dialog.setAttribute('aria-label', label('duplicate-board'));
+      var form = document.createElement('form');
+      form.className = 'js-duplicate-boards-form';
+      dialog.appendChild(form);
+      var all = button(form, 'select-all', 'js-copy-select-all');
+      var none = button(form, 'select-none', 'js-copy-select-none');
+      var fields = document.createElement('fieldset');
+      form.appendChild(fields);
+      var parents = { lists: 'swimlanes', cards: 'lists', checklists: 'cards', comments: 'cards',
+        attachments: 'cards', scrum: 'customFields' };
+      var names = { customFields: 'custom-fields', integrations: 'outgoing-webhooks', scrum: 'board-view-group-scrum' };
+      var inputs = {};
+      function set(key, on) {
+        inputs[key].checked = on;
+        inputs[key].setAttribute('aria-checked', String(on));
+        if (on && parents[key]) set(parents[key], true);
+        if (!on) Object.keys(inputs).forEach(function (child) { if (parents[child] === key) set(child, false); });
+      }
+      ['swimlanes', 'lists', 'labels', 'customFields', 'rules', 'integrations', 'cards', 'checklists',
+        'comments', 'attachments', 'scrum'].forEach(function (key) {
+        var row = document.createElement('label');
+        row.style.display = 'block';
+        var input = inputs[key] = document.createElement('input');
+        input.type = 'checkbox';
+        input.dataset.field = key;
+        input.onchange = function () { set(key, input.checked); };
+        row.append(input, ' ' + label(names[key] || key));
+        fields.appendChild(row);
+        set(key, true);
+      });
+      all.onclick = function () { Object.keys(inputs).forEach(function (key) { set(key, true); }); };
+      none.onclick = function () { Object.keys(inputs).forEach(function (key) { set(key, false); }); };
+      var error = document.createElement('p');
+      error.setAttribute('role', 'alert');
+      form.appendChild(error);
+      var submit = button(form, 'duplicate-board', 'primary');
+      submit.type = 'submit';
+      var cancel = button(form, 'cancel', 'js-copy-cancel');
+      cancel.onclick = function () { dialog.close(); };
+      dialog.oncancel = function (event) { if (submit.disabled) event.preventDefault(); };
+      dialog.onclose = function () { dialog.remove(); };
+      form.onsubmit = async function (event) {
+        event.preventDefault();
+        if (submit.disabled) return;
+        var copyOptions = {};
+        Object.keys(inputs).forEach(function (key) { copyOptions[key] = inputs[key].checked; });
+        fields.disabled = all.disabled = none.disabled = cancel.disabled = submit.disabled = true;
+        try {
+          for (var box of selected()) {
+            await window.Meteor.callAsync('copyBoard', box.closest('li.js-board').dataset.id, { copyOptions: copyOptions });
+            box.checked = false;
+          }
+          dialog.close();
+          update();
+          up.reload('.board-list-wrapper').catch(function () { window.location.reload(); });
+        } catch (err) {
+          error.textContent = err.reason || err.message || String(err);
+          fields.disabled = all.disabled = none.disabled = cancel.disabled = submit.disabled = false;
+          update();
+        }
+      };
+      wrapper.appendChild(dialog);
+      dialog.showModal();
+    };
+  });
+
   up.on('click', '.js-export-all-boards', function () {
     openPopOver('export-all-boards');
   });
