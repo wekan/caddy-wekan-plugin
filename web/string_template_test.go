@@ -1816,7 +1816,7 @@ func TestTemplateRegexIntervalPriority(t *testing.T) {
 					}
 				}
 			}
-			if checked < 256 {
+			if checked != 512 {
 				t.Fatalf("only %d interval cases checked", checked)
 			}
 		}
@@ -1829,6 +1829,21 @@ func TestTemplateRegexIntervalCompositeRepeats(t *testing.T) {
 		{strings.Repeat("a", 3000) + "!", "^(?<pair>(?<letter>a{1,3})a){1400,1500}a+!$", "[aa/a]"},
 		{strings.Repeat("a", 4500) + "!", "^(?<pair>(?<letter>a{1,3})a){2,1100}a+!$", "[aaaa/aaa]"},
 		{strings.Repeat("a", 3000) + "b!", "^(?<pair>(?<letter>[ab]{1,3})a){1400,99999}!$", strings.Repeat("a", 3000) + "b!"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "", "[$<pair>/$<letter>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s: got %.50q (%t)", tc.pattern, got, ok)
+		}
+	}
+}
+
+func TestTemplateRegexDisjointCompositeRepeats(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{strings.Repeat("a", 1399) + "bab!", "^(?<pair>(?<letter>[ab])c?){1400}b.*$", strings.Repeat("a", 1399) + "bab!"},
+		{strings.Repeat("a", 1399) + "bcb!", "^(?<pair>(?<letter>[abc])d?){1399,1401}b.*$", "[c/c]"},
+		{strings.Repeat("a", 1399) + "bcb!", "^(?<pair>(?<letter>[abc])d?){1399,1401}?b.*$", "[a/a]"},
+		{strings.Repeat("a", 1399) + "bcb!", "^(?<pair>(?<letter>[ab])c?){1400}b.*$", "[bc/b]"},
+		{strings.Repeat("a", 1399) + "bcdb!", "^(?<pair>(?<letter>[ab])c?d?){1400}b.*$", "[bcd/b]"},
 	} {
 		got, ok := templateRegexReplace(tc.input, tc.pattern, "", "[$<pair>/$<letter>]")
 		if !ok || got != tc.want {

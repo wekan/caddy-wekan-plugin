@@ -1067,20 +1067,56 @@ func mixedBlockWidth(n, lo, hi, width, maximum int, terms []compositeTerm) int {
 }
 
 // Each cell describes the counts that can still reach a suffix from
-// this term and scalar. Only merge touching intervals. A gap requires
-// the general matcher because min/max alone would invent a match.
+// this term and scalar. Keep disjoint ranges separate so a count
+// between two valid alternatives never becomes a match.
 func compositeIntervals(value string, offsets, stops []int, terms []compositeTerm, lo, hi int, lazy bool, work int) (map[int]compositeMatch, bool) {
 	type interval struct{ low, high int }
+	type spans []interval
+	viable := func(set spans, low, high int) bool {
+		for _, r := range set {
+			if r.low > high {
+				break
+			}
+			if r.high >= low {
+				return true
+			}
+		}
+		return false
+	}
+	// Merge sorted sets into a fresh row. Published rows are immutable.
+	merge := func(a, b spans) spans {
+		if len(a) == 0 {
+			return b
+		}
+		if len(b) == 0 {
+			return a
+		}
+		work -= len(a) + len(b)
+		out := make(spans, 0, len(a)+len(b))
+		for len(a)+len(b) > 0 {
+			if len(a) == 0 || len(b) > 0 && b[0].low < a[0].low {
+				a, b = b, a
+			}
+			r := a[0]
+			a = a[1:]
+			if n := len(out); n > 0 && r.low <= out[n-1].high+1 {
+				out[n-1].high = max(out[n-1].high, r.high)
+			} else {
+				out = append(out, r)
+			}
+		}
+		return out
+	}
 	size := len(offsets)
 	if size > work/(len(terms)+1) {
 		return nil, false
 	}
-	rows := make([][]interval, len(terms)+1)
+	rows := make([][]spans, len(terms)+1)
 	for k := range rows {
-		rows[k] = make([]interval, size)
+		rows[k] = make([]spans, size)
 	}
 	runs := make([]int, len(terms))
-	// high == 0 denotes an empty set. Store counts plus one.
+
 	tail := rows[len(terms)]
 	for i := size - 1; i >= 0; i-- {
 		for k := len(terms) - 1; k >= 0; k-- {
@@ -1090,48 +1126,46 @@ func compositeIntervals(value string, offsets, stops []int, terms []compositeTer
 			} else {
 				runs[k] = 0
 			}
-			var span interval
+			var span spans
 			for j := i + t.low; j <= i+min(t.high, runs[k]); j++ {
 				work--
 				if work < 0 {
 					return nil, false
 				}
-				r := rows[k+1][j]
-				if r.high == 0 {
-					continue
-				}
-				if span.high == 0 {
-					span = r
-					continue
-				}
-				if r.low > span.high+1 || span.low > r.high+1 {
-					return nil, false
-				}
-				span = interval{min(span.low, r.low), max(span.high, r.high)}
+				span = merge(span, rows[k+1][j])
 			}
 			rows[k][i] = span
 		}
-		r := rows[0][i]
-		if r.high > 0 {
-			tail[i] = interval{r.low + 1, r.high + 1}
-		}
 		if stops[i] >= 0 {
-			if tail[i].low > 2 {
-				return nil, false
+			tail[i] = spans{{0, 0}}
+		}
+		more := make(spans, 0, len(rows[0][i]))
+		for _, r := range rows[0][i] {
+			if r.low >= hi {
+				break
 			}
-			tail[i] = interval{1, max(1, tail[i].high)}
+			more = append(more, interval{r.low + 1, min(hi, r.high+1)})
+		}
+		tail[i] = merge(tail[i], more)
+		// Once the count at i is known, earlier starts can finish a
+		// consuming block at i by skipping its trailing optional terms.
+		for k := len(terms) - 1; k >= 0 && terms[k].low == 0; k-- {
+			rows[k][i] = merge(rows[k][i], tail[i])
+		}
+		if work < 0 {
+			return nil, false
 		}
 	}
 	results := make(map[int]compositeMatch)
 	for start := 0; start < size; start++ {
-		if tail[start].high <= lo || tail[start].low > hi+1 {
+		if !viable(tail[start], lo, hi) {
 			continue
 		}
 		pos, last := start, -1
 		for n := 0; ; n++ {
 			stop := n >= lo && stops[pos] >= 0
 			r := rows[0][pos]
-			if stop && (lazy || n == hi || r.high == 0 || r.low > hi-n) {
+			if stop && (lazy || n == hi || !viable(r, 0, hi-n-1)) {
 				break
 			}
 			if n >= hi {
@@ -1149,7 +1183,7 @@ func compositeIntervals(value string, offsets, stops []int, terms []compositeTer
 						break
 					}
 					r = rows[k+1][j]
-					if j-pos >= t.low && r.high > 0 && r.high >= lo-n && r.low <= hi-n {
+					if j-pos >= t.low && viable(r, lo-n-1, hi-n-1) {
 						chosen = j
 						if t.lazy {
 							break
@@ -1296,7 +1330,7 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 			bounded = false
 		}
 	}
-	if bounded && width > 0 && terms[len(terms)-1].low > 0 && hi > work/size/len(terms) {
+	if bounded && width > 0 && hi > work/size/len(terms) {
 		if matches, ok := compositeIntervals(value, offsets, stops, terms, lo, hi, lazy, work); ok {
 			return matches, true
 		}
