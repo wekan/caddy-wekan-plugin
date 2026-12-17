@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Vikt (poäng)",
   "sync-estimate-source-time": "Tidsuppskattning (timmar)",
   "sync-estimate-field-gitlab": "Uppskattningsfält på denna tavla",
+  "sync-issue-details": "Kommentarer, etiketter, status och filer",
   "scrum-issue-type": "Typ av arbetsuppgift",
   "scrum-new-sprint": "Ny sprint",
   "scrum-no-closed-sprints": "Ingen ögonblicksbild av en avslutad sprint finns tillgänglig.",

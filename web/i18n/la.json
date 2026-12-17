@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Pondus (puncta)",
   "sync-estimate-source-time": "Aestimatio temporis (horae)",
   "sync-estimate-field-gitlab": "Campus aestimationis in hac tabula",
+  "sync-issue-details": "Commentarii, tituli, status et fasciculi",
   "scrum-issue-type": "Genus operis",
   "scrum-new-sprint": "Novus cursus brevis",
   "scrum-no-closed-sprints": "Nullum exemplar status cursus brevis clausi praesto est.",

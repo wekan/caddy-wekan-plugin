@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Bigat (puntos)",
   "sync-estimate-source-time": "Tantiyang oras (oras)",
   "sync-estimate-field-gitlab": "Field ng pagtatantiya sa pisarang ito",
+  "sync-issue-details": "Mga komento, etiketa, estado at file",
   "scrum-issue-type": "Uri ng gawain",
   "scrum-new-sprint": "Bagong sprint",
   "scrum-no-closed-sprints": "Walang nakaimbak na tala ng saradong sprint.",

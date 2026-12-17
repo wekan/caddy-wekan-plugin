@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "น้ำหนัก (คะแนน)",
   "sync-estimate-source-time": "เวลาที่ประมาณ (ชั่วโมง)",
   "sync-estimate-field-gitlab": "ช่องค่าประมาณบนกระดานนี้",
+  "sync-issue-details": "ความคิดเห็น ป้ายกำกับ สถานะ และไฟล์",
   "scrum-issue-type": "ประเภทงาน",
   "scrum-new-sprint": "สปรินต์ใหม่",
   "scrum-no-closed-sprints": "ไม่มีภาพบันทึกสถานะของสปรินต์ที่ปิดแล้ว",

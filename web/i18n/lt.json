@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Svoris (taškai)",
   "sync-estimate-source-time": "Laiko įvertis (valandos)",
   "sync-estimate-field-gitlab": "Įverčio laukas šioje lentoje",
+  "sync-issue-details": "Komentarai, etiketės, būsena ir failai",
   "scrum-issue-type": "Darbo elemento tipas",
   "scrum-new-sprint": "Naujas sprintas",
   "scrum-no-closed-sprints": "Nėra užbaigto sprinto būsenos kopijos.",

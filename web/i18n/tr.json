@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Ağırlık (puan)",
   "sync-estimate-source-time": "Süre tahmini (saat)",
   "sync-estimate-field-gitlab": "Bu panodaki tahmin alanı",
+  "sync-issue-details": "Yorumlar, etiketler, durum ve dosyalar",
   "scrum-issue-type": "İş öğesi türü",
   "scrum-new-sprint": "Yeni sprint",
   "scrum-no-closed-sprints": "Kapatılmış bir sprintin anlık görüntüsü bulunmuyor.",

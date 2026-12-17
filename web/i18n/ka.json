@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "წონა (ქულები)",
   "sync-estimate-source-time": "დროის შეფასება (საათები)",
   "sync-estimate-field-gitlab": "შეფასების ველი ამ დაფაზე",
+  "sync-issue-details": "კომენტარები, ჭდეები, მდგომარეობა და ფაილები",
   "scrum-issue-type": "სამუშაო ელემენტის ტიპი",
   "scrum-new-sprint": "ახალი სპრინტი",
   "scrum-no-closed-sprints": "დახურული სპრინტის მდგომარეობის ჩანაწერი ხელმისაწვდომი არ არის.",

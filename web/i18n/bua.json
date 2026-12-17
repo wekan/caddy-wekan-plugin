@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Шэгнүүр (баллнууд)",
   "sync-estimate-source-time": "Сагай багсаамжа (часууд)",
   "sync-estimate-field-gitlab": "Энэ самбар дээрэхи багсаамжын талбар",
+  "sync-issue-details": "Тайлбаринууд, тэмдэгүүд, байдал ба файлнууд",
   "scrum-issue-type": "Ажалай зүйлэй түрэл",
   "scrum-new-sprint": "Шэнэ спринт",
   "scrum-no-closed-sprints": "Хаагдаһан спринтын агшанай зураг байхагүй.",

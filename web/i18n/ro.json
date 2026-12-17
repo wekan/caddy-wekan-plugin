@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Pondere (puncte)",
   "sync-estimate-source-time": "Estimare de timp (ore)",
   "sync-estimate-field-gitlab": "Câmpul de estimare din acest panou",
+  "sync-issue-details": "Comentarii, etichete, stare și fișiere",
   "scrum-issue-type": "Tipul elementului de lucru",
   "scrum-new-sprint": "Sprint nou",
   "scrum-no-closed-sprints": "Nu este disponibil niciun instantaneu al unui sprint închis.",

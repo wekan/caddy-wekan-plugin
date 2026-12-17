@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "भार (अङ्क)",
   "sync-estimate-source-time": "समयको अनुमान (घण्टा)",
   "sync-estimate-field-gitlab": "यस बोर्डमा अनुमानको फिल्ड",
+  "sync-issue-details": "टिप्पणी, लेबल, अवस्था र फाइलहरू",
   "scrum-issue-type": "कामको प्रकार",
   "scrum-new-sprint": "नयाँ स्प्रिन्ट",
   "scrum-no-closed-sprints": "समाप्त स्प्रिन्टको सुरक्षित अवस्थाचित्र उपलब्ध छैन।",

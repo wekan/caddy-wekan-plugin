@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Waga (punkty)",
   "sync-estimate-source-time": "Szacowany czas (godziny)",
   "sync-estimate-field-gitlab": "Pole oszacowania na tej tablicy",
+  "sync-issue-details": "Komentarze, etykiety, stan i pliki",
   "scrum-issue-type": "Typ zadania",
   "scrum-new-sprint": "Nowy sprint",
   "scrum-no-closed-sprints": "Brak zapisanej migawki zamkniętego sprintu.",

@@ -2141,6 +2141,7 @@
   "sync-estimate-source-weight": "Gewicht (Punkte)",
   "sync-estimate-source-time": "Zeitschätzung (Stunden)",
   "sync-estimate-field-gitlab": "Schätzfeld auf dieser Arbeitstafel",
+  "sync-issue-details": "Kommentare, Labels, Status und Dateien",
   "scrum-issue-type": "Art des Arbeitselements",
   "scrum-new-sprint": "Neuer Sprint",
   "scrum-no-closed-sprints": "Keine Momentaufnahme eines abgeschlossenen Sprints verfügbar.",

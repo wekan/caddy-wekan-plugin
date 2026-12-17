@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Bobot (poin)",
   "sync-estimate-source-time": "Estimasi waktu (jam)",
   "sync-estimate-field-gitlab": "Bidang estimasi di papan ini",
+  "sync-issue-details": "Komentar, label, status, dan berkas",
   "scrum-issue-type": "Jenis butir pekerjaan",
   "scrum-new-sprint": "Sprint baru",
   "scrum-no-closed-sprints": "Tidak ada rekaman keadaan sprint tertutup yang tersedia.",

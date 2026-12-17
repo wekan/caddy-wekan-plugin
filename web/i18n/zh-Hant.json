@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "權重（點數）",
   "sync-estimate-source-time": "時間估算（小時）",
   "sync-estimate-field-gitlab": "此看板上的估算欄位",
+  "sync-issue-details": "留言、標籤、狀態與檔案",
   "scrum-issue-type": "工作項目類型",
   "scrum-new-sprint": "新增衝刺",
   "scrum-no-closed-sprints": "沒有已結束衝刺的快照。",

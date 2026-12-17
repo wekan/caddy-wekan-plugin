@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Կշիռ (միավորներ)",
   "sync-estimate-source-time": "Ժամանակի գնահատական (ժամեր)",
   "sync-estimate-field-gitlab": "Գնահատման դաշտն այս տախտակում",
+  "sync-issue-details": "Մեկնաբանություններ, պիտակներ, վիճակ և ֆայլեր",
   "scrum-issue-type": "Աշխատանքի տարրի տեսակը",
   "scrum-new-sprint": "Նոր սպրինտ",
   "scrum-no-closed-sprints": "Փակված սպրինտի պահպանված վիճակ հասանելի չէ։",

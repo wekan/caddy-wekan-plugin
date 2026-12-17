@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Váha (body)",
   "sync-estimate-source-time": "Časový odhad (hodiny)",
   "sync-estimate-field-gitlab": "Pole odhadu na tejto tabuli",
+  "sync-issue-details": "Komentáre, štítky, stav a súbory",
   "scrum-issue-type": "Typ pracovnej položky",
   "scrum-new-sprint": "Nový šprint",
   "scrum-no-closed-sprints": "Nie je dostupná žiadna snímka uzavretého šprintu.",

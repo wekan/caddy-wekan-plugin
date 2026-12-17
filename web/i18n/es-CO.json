@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Peso (puntos)",
   "sync-estimate-source-time": "Estimación de tiempo (horas)",
   "sync-estimate-field-gitlab": "Campo de estimación en este tablero",
+  "sync-issue-details": "Comentarios, etiquetas, estado y archivos",
   "scrum-issue-type": "Tipo de elemento de trabajo",
   "scrum-new-sprint": "Nueva iteración",
   "scrum-no-closed-sprints": "No hay ninguna instantánea disponible de una iteración cerrada.",

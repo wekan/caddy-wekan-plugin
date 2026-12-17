@@ -5769,12 +5769,22 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.dataset.enabled = settings.enabled;
       editor.elements.filterId.value = settings.filter || '';
       editor.elements.project.value = settings.project || '';
+      editor.dataset.details = settings.details || 'false';
+      editor.elements.issueDetails.checked = editor.dataset.details === 'true';
+      editor.elements.issueDetails.onchange = function () {
+        ['syncComments', 'syncLabels', 'syncState'].forEach(function (key) {
+          var control = editor.elements[key];
+          control.disabled = editor.elements.issueDetails.checked;
+          if (control.disabled) control.checked = true;
+        });
+      };
       editor.dataset.comments = settings.comments || 'false';
       editor.elements.syncComments.checked = editor.dataset.comments === 'true';
       editor.dataset.labels = settings.labels || 'false';
       editor.elements.syncLabels.checked = editor.dataset.labels === 'true';
       editor.dataset.status = settings.status || 'false';
       editor.elements.syncState.checked = editor.dataset.status === 'true';
+      editor.elements.issueDetails.onchange();
       editor.dataset.archive = settings.archive || 'false';
       editor.elements.archiveCards.checked = editor.dataset.archive === 'true';
       editor.dataset.create = settings.create || 'true';
@@ -6067,7 +6077,75 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     panel.appendChild(apply);
     output.prepend(panel);
   }
-  async function repositoryComments(form, number) {
+  // Never send browser credentials or repository tokens to linked assets.
+  function repositoryFiles(form, issue, files) {
+    var kind = form.elements.provider.value;
+    var origin = forgeOrigin(kind);
+    var project = 'https://gitlab.com/' + form.dataset.project;
+    if (kind === 'gitlab' && /^\d+$/.test(form.dataset.project) &&
+        /^https:\/\/gitlab\.com\/[\w./-]+\/-\/issues\//.test(issue.web_url)) project = issue.web_url.split('/-/issues/')[0];
+    function add(raw, label) {
+      if (files.size >= 50 || typeof raw !== 'string' || raw.length > 2048) return;
+      var url;
+      try { url = new URL(raw); } catch (_) { return; }
+      if (url.username || url.password || url.search || url.hash || url.protocol !== 'https:') return;
+      var allowed = kind === 'github' && ((url.origin === 'https://github.com' &&
+        /^\/user-attachments\/(assets|files)\//.test(url.pathname)) ||
+        url.origin === 'https://user-images.githubusercontent.com' || url.origin === 'https://private-user-images.githubusercontent.com');
+      if (origin && url.origin === origin && /^\/attachments\/[0-9a-f-]{36}$/i.test(url.pathname)) allowed = true;
+      if (kind === 'gitlab' && url.href.startsWith(project + '/uploads/') && /\/uploads\/[0-9a-f]{32}\/[^/]+$/i.test(url.pathname)) allowed = true;
+      if (!allowed || files.has(url.href)) return;
+      var name;
+      try { name = decodeURIComponent(url.pathname.split('/').pop()); } catch (_) { return; }
+      if (label && /^[0-9a-f-]{36}$/i.test(name)) name = label;
+      name = String(name || 'attachment').replace(/[/\\\x00-\x1f]/g, '_').slice(0, 180);
+      files.set(url.href, name);
+    }
+    return function (row) {
+      if (Array.isArray(row.assets)) row.assets.forEach(function (a) {
+        if (a) add(a.browser_download_url, a.name);
+      });
+      var body = String(row.body || row.description || '');
+      var pattern = /!?\[([^\]\n]{0,512})\]\((\S+?)(?:\s+"[^"]*")?\)|<img\b[^>]*?\bsrc="([^"]+)"/gi;
+      var match;
+      while ((match = pattern.exec(body)) && files.size < 50) {
+        var url = (match[2] || match[3]).replace(/^<|>$/g, '');
+        if (kind === 'gitlab' && url.startsWith('/uploads/')) url = project + url;
+        add(url, match[1]);
+      }
+    };
+  }
+
+  async function storeRepositoryFiles(form, issue, files) {
+    for (var [url, name] of files) {
+      var target = form.action.replace(/github-sync$/, 'github-file') + '?' + new URLSearchParams({
+        list: form.dataset.list, revision: form.dataset.revision, number: issue.number, url: url
+      });
+      var check = await fetch(target, { method: 'POST', credentials: 'same-origin', redirect: 'error' });
+      if (check.status === 204) continue;
+      if (check.status !== 200) throw new Error('File check failed');
+      var response = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
+        signal: AbortSignal.timeout(30000) });
+      if (!response.ok || !response.body) throw new Error('File download failed');
+      var reader = response.body.getReader(), size = 0, parts = [];
+      while (true) {
+        var chunk = await reader.read();
+        if (chunk.done) break;
+        size += chunk.value.length;
+        if (size > 10 * 1024 * 1024) {
+          await reader.cancel();
+          throw new Error('File too large');
+        }
+        parts.push(chunk.value);
+      }
+      var data = new FormData();
+      data.append('file', new Blob(parts, { type: 'application/octet-stream' }), name);
+      var stored = await fetch(target, { method: 'POST', credentials: 'same-origin', redirect: 'error', body: data });
+      if (stored.status !== 204) throw new Error('File import failed');
+    }
+  }
+
+  async function repositoryComments(form, number, collect) {
     var kind = form.elements.provider.value;
     var project = form.dataset.project;
     var forge = forgeOrigin(kind);
@@ -6094,6 +6172,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         if (gitlab && (row.internal || row.confidential || row.system)) return;
         if (!Number.isSafeInteger(row.id) || row.id < 1 || typeof row.body !== 'string') throw new Error('Invalid comment');
         var author = gitlab ? row.author && row.author.username : row.user && row.user.login;
+        if (collect) collect(row);
         var body = row.body.trim();
         if (!body) return;
         var stamp = Date.parse(row.created_at);
@@ -6121,10 +6200,13 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       while (pending.length && form.isConnected) {
         var issue = pending[0];
         trigger.value = (total - pending.length) + ' / ' + total + ' · #' + issue.number;
+        var files = new Map();
+        var collect = form.dataset.details === 'true' && issue.state === 'open' ? repositoryFiles(form, issue, files) : null;
+        if (collect) collect(issue);
         var comments = '';
         if (form.dataset.comments === 'true' && (issue.state === 'open' ||
             (issue.state === 'closed' && form.dataset.archive !== 'true'))) {
-          comments = await repositoryComments(form, issue.number);
+          comments = await repositoryComments(form, issue.number, collect);
         }
         var emails = issue.state === 'open' && form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value, form.dataset.private === 'true') : '';
         if (!form.isConnected) return;
@@ -6152,6 +6234,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
           continue;
         }
         if (response.status !== 204) throw new Error('Import failed');
+        if (files.size && response.headers.get('X-Sync-Skipped') !== 'true') await storeRepositoryFiles(form, issue, files);
         choices = null;
         pending.shift();
       }
@@ -6209,6 +6292,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         ': ' + (estimate === 'null' ? '—' : estimate);
       output.appendChild(row);
       if (!form.dataset.revision || form.dataset.enabled !== 'true' || !form.elements.enabled.checked ||
+          String(form.elements.issueDetails.checked) !== form.dataset.details ||
           String(form.elements.syncComments.checked) !== form.dataset.comments ||
           String(form.elements.syncLabels.checked) !== form.dataset.labels ||
           String(form.elements.syncState.checked) !== form.dataset.status ||
@@ -6286,7 +6370,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     fetch(form.action, {
       method: 'POST', credentials: 'same-origin',
       body: new URLSearchParams({ list: form.dataset.list, revision: form.dataset.revision,
-        provider: form.elements.provider.value, project: form.elements.project.value, syncComments: String(form.elements.syncComments.checked), syncLabels: String(form.elements.syncLabels.checked), syncState: String(form.elements.syncState.checked), archiveCards: String(form.elements.archiveCards.checked), createCards: String(form.elements.createCards.checked), syncDescription: String(form.elements.syncDescription.checked), estimateSourceField: form.elements.estimateSourceField.value, estimateCustomFieldId: form.elements.estimateCustomFieldId.value, sprint: String(form.elements.sprint.checked), releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
+        provider: form.elements.provider.value, project: form.elements.project.value, issueDetails: String(form.elements.issueDetails.checked), syncComments: String(form.elements.syncComments.checked), syncLabels: String(form.elements.syncLabels.checked), syncState: String(form.elements.syncState.checked), archiveCards: String(form.elements.archiveCards.checked), createCards: String(form.elements.createCards.checked), syncDescription: String(form.elements.syncDescription.checked), estimateSourceField: form.elements.estimateSourceField.value, estimateCustomFieldId: form.elements.estimateCustomFieldId.value, sprint: String(form.elements.sprint.checked), releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
         enabled: String(form.elements.enabled.checked) })
     }).then(function (response) {
       if (response.status !== 204) throw new Error('Could not save');

@@ -79,11 +79,11 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 				if _, ok := value.(bool); !ok {
 					return nil, invalid
 				}
-			case "createCards", "archiveCards", "syncState", "syncLabels", "syncComments":
+			case "createCards", "archiveCards", "syncState", "syncLabels", "syncComments", "issueDetails":
 				if _, ok := value.(bool); !ok {
 					return nil, invalid
 				}
-			case "issueDetails", "writeBack", "writeBackState":
+			case "writeBack", "writeBackState":
 				if value != false {
 					return nil, invalid
 				}
@@ -144,7 +144,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 		if strings.ContainsAny(token+username, "\x00\r\n") || (token != "" && strings.TrimSpace(token) == "") || (username != "" && token == "") {
 			return nil, invalid
 		}
-		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, cfg["syncState"] == true, cfg["syncLabels"] == true, cfg["syncComments"] == true, cfg["fields"] == nil || description, sprint, source, fieldID, token, username, true) {
+		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, cfg["syncState"] == true, cfg["syncLabels"] == true, cfg["syncComments"] == true, cfg["issueDetails"] == true, cfg["fields"] == nil || description, sprint, source, fieldID, token, username, true) {
 		case http.StatusNoContent:
 			return map[string]bool{"ok": true}, nil
 		case http.StatusConflict:
@@ -252,10 +252,10 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		w.WriteHeader(http.StatusForbidden)
 		return
 	}
-	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true", r.PostFormValue("syncState") == "true", r.PostFormValue("syncLabels") == "true", r.PostFormValue("syncComments") == "true", r.PostFormValue("syncDescription") != "false", r.PostFormValue("sprint") == "true", r.PostFormValue("estimateSourceField"), r.PostFormValue("estimateCustomFieldId"), "", "", false))
+	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true", r.PostFormValue("syncState") == "true", r.PostFormValue("syncLabels") == "true", r.PostFormValue("syncComments") == "true", r.PostFormValue("issueDetails") == "true", r.PostFormValue("syncDescription") != "false", r.PostFormValue("sprint") == "true", r.PostFormValue("estimateSourceField"), r.PostFormValue("estimateCustomFieldId"), "", "", false))
 }
 
-func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards, syncState, syncLabels, syncComments, syncDescription, sprint bool, estimateSource, estimateField, token, username string, method bool) int {
+func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards, syncState, syncLabels, syncComments, issueDetails, syncDescription, sprint bool, estimateSource, estimateField, token, username string, method bool) int {
 	ctx := r.Context()
 	project := strings.ToLower(strings.TrimSpace(targetProject))
 	provider, origin := publicProvider(name)
@@ -349,6 +349,10 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	source := bson.M{"type": provider, "url": origin, "projectKey": project,
 		"enabled": enabled == "true", "publicRepository": token == "", "createCards": createCards,
 		"archiveCards": archiveCards, "syncState": syncState, "syncLabels": syncLabels, "syncComments": syncComments, "fields": bson.A{"title"}}
+	if issueDetails {
+		source["issueDetails"] = true
+		source["syncState"], source["syncLabels"], source["syncComments"] = true, true, true
+	}
 	if syncDescription {
 		source["fields"] = append(source["fields"].(bson.A), "description")
 	}
@@ -643,6 +647,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		return
 	}
 	if count == 0 && !list.SyncSource.AllowsCreation() {
+		w.Header().Set("X-Sync-Skipped", "true")
 		w.WriteHeader(http.StatusNoContent)
 		return
 	}
@@ -1355,4 +1360,74 @@ func (e *gitlabIssueEstimate) merge(raw any, last, match, set bson.M, local, con
 	}
 	set["customFields"] = next
 	return true
+}
+
+// The browser supplies the bytes. The URL is a deduplication key only.
+func (s *Server) importRepositoryFile(w http.ResponseWriter, r *http.Request, u *User) {
+	ctx := r.Context()
+	q := r.URL.Query()
+	id, rev, number, url := q.Get("list"), q.Get("revision"), q.Get("number"), q.Get("url")
+	if !validID(id) || rev == "" || !githubIssueNumber.MatchString(number) || !strings.HasPrefix(url, "https://") || len(url) > 2048 || strings.ContainsAny(url, "\x00\r\n") {
+		w.WriteHeader(400)
+		return
+	}
+	b, err := s.boardFor(ctx, r.PathValue("board"), u)
+	if err != nil || b.Archived || !b.AdminOf(u.ID) || assignedOnlyOn(b, u) || s.attachmentUploadBlocked(r) {
+		w.WriteHeader(403)
+		return
+	}
+	var list List
+	var card Card
+	s.githubImportMu.Lock()
+	defer s.githubImportMu.Unlock()
+	if s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(id), "boardId": eq(b.ID), "syncRevision": eq(rev), "archived": bson.M{"$ne": true}, "deletedAt": nil}).Decode(&list) != nil || list.SyncSource == nil {
+		w.WriteHeader(409)
+		return
+	}
+	src := list.SyncSource
+	_, origin := publicProvider(src.Type)
+	if !src.IssueDetails || origin == "" || src.Origin != origin || (src.Enabled != nil && !*src.Enabled) || (!src.PublicRepository && !src.CredentialedRepository) {
+		w.WriteHeader(409)
+		return
+	}
+	key := repositoryKey(src.Type, origin, src.ProjectKey)
+	if src.CredentialedRepository && (list.SyncCredentialIncarnation == "" || s.findDoc(ctx, "listSyncCredentials", bson.M{"_id": eq(rev), "configurationId": eq(rev), "listId": eq(id), "incarnation": eq(list.SyncCredentialIncarnation), "runAsUserId": eq(u.ID), "sourceKey": eq(key), "token": bson.M{"$type": "string", "$ne": ""}}) == nil) {
+		w.WriteHeader(403)
+		return
+	}
+	cards := s.db.Collection("cards")
+	match := bson.M{"boardId": eq(b.ID), "listId": eq(id), "syncSourceKey": eq(key), "syncSourceType": eq(src.Type), "syncExternalId": eq(number), "archived": bson.M{"$ne": true}, "deletedAt": nil}
+	if n, err := cards.CountDocuments(ctx, match); err != nil || n != 1 || cards.FindOne(ctx, match).Decode(&card) != nil || !b.WritableIn(ctx, s, u, "write", &card) {
+		w.WriteHeader(409)
+		return
+	}
+	exists, err := s.db.Collection("attachments").CountDocuments(ctx, bson.M{"meta.boardId": eq(b.ID), "meta.cardId": eq(card.ID), "meta.syncUrl": eq(url), "deletedAt": nil})
+	if err != nil {
+		w.WriteHeader(500)
+		return
+	}
+	if exists > 0 {
+		w.WriteHeader(204)
+		return
+	}
+	if r.ContentLength == 0 {
+		w.WriteHeader(200)
+		return
+	}
+	r.Body = http.MaxBytesReader(w, r.Body, 11<<20)
+	file, h, err := r.FormFile("file")
+	if err != nil {
+		w.WriteHeader(400)
+		return
+	}
+	defer file.Close()
+	if h.Size > 10<<20 || !validAttachmentName(h.Filename) {
+		w.WriteHeader(400)
+		return
+	}
+	if _, err := s.storeAttachment(r, b, &card, u, h.Filename, "application/octet-stream", file, url); err != nil {
+		w.WriteHeader(500)
+		return
+	}
+	w.WriteHeader(204)
 }

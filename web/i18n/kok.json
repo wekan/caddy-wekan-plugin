@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "वजन (गुण)",
   "sync-estimate-source-time": "वेळेचो अदमास (वरां)",
   "sync-estimate-field-gitlab": "ह्या फळ्याचेर अदमासाचें क्षेत्र",
+  "sync-issue-details": "टिप्पण्यो, लेबलां, स्थिती आनी फायली",
   "scrum-issue-type": "कामाच्या घटकाचो प्रकार",
   "scrum-new-sprint": "नवो स्प्रिंट",
   "scrum-no-closed-sprints": "बंद केल्ल्या स्प्रिंटाची जतन केल्ली स्थिती उपलब्ध ना.",

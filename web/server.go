@@ -475,6 +475,7 @@ func (s *Server) routes() {
 	s.cardCustomFieldRoutes(m)
 	s.boardAnnouncementRoutes(m)
 	m.HandleFunc("POST /b/{board}/lists/stop-sync", s.page(s.stopListSync))
+	m.HandleFunc("POST /b/{board}/lists/github-file", s.page(s.importRepositoryFile))
 	m.HandleFunc("POST /b/{board}/lists/github-issue", s.page(s.importGitHubIssue))
 	m.HandleFunc("POST /b/{board}/lists/github-sync", s.page(s.saveGitHubSync))
 	m.HandleFunc("POST /b/{board}/list-counters", s.page(s.saveBoardListCounters))

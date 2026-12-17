@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "බර (ලකුණු)",
   "sync-estimate-source-time": "කාල ඇස්තමේන්තුව (පැය)",
   "sync-estimate-field-gitlab": "මෙම පුවරුවේ ඇස්තමේන්තු ක්ෂේත්‍රය",
+  "sync-issue-details": "අදහස්, ලේබල, තත්ත්වය සහ ගොනු",
   "scrum-issue-type": "වැඩ අයිතමයේ වර්ගය",
   "scrum-new-sprint": "නව ස්ප්‍රින්ට් එකක්",
   "scrum-no-closed-sprints": "අවසන් කළ ස්ප්‍රින්ට් එකක තත්ත්ව පිටපතක් නොමැත.",

@@ -430,6 +430,7 @@ func (s *listSyncSummary) AllowsCreation() bool {
 }
 
 type listSyncSummary struct {
+	IssueDetails           bool     `bson:"issueDetails,omitempty"`
 	EstimateSourceField    string   `bson:"estimateSourceField,omitempty"`
 	EstimateCustomFieldID  string   `bson:"estimateCustomFieldId,omitempty"`
 	Origin                 string   `bson:"url,omitempty"`

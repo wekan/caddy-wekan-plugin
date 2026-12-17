@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "ལྗིད་ཚད། (སྐར་གྲངས།)",
   "sync-estimate-source-time": "དུས་ཚོད་ཀྱི་ཚོད་དཔག (ཆུ་ཚོད།)",
   "sync-estimate-field-gitlab": "བྱང་བུ་འདིའི་ཚོད་དཔག་ས་ཁོངས།",
+  "sync-issue-details": "བསམ་ཚུལ། ཁ་བྱང་། གནས་སྟངས་དང་ཡིག་ཆ།",
   "scrum-issue-type": "ལས་ཀའི་དོན་ཚན་གྱི་རིགས།",
   "scrum-new-sprint": "Sprint གསར་པ།",
   "scrum-no-closed-sprints": "མཇུག་སྒྲིལ་བའི་ sprint གྱི་པར་རིས་མེད།",

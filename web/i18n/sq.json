@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Pesha (pikë)",
   "sync-estimate-source-time": "Vlerësimi i kohës (orë)",
   "sync-estimate-field-gitlab": "Fusha e vlerësimit në këtë tabelë",
+  "sync-issue-details": "Komente, etiketa, gjendje dhe skedarë",
   "scrum-issue-type": "Lloji i njësisë së punës",
   "scrum-new-sprint": "Sprint i ri",
   "scrum-no-closed-sprints": "Nuk ka pamje të ruajtur të një sprinti të mbyllur.",

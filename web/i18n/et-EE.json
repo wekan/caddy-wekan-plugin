@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Kaal (punktid)",
   "sync-estimate-source-time": "Ajahinnang (tunnid)",
   "sync-estimate-field-gitlab": "Hinnanguväli sellel tahvlil",
+  "sync-issue-details": "Kommentaarid, sildid, olek ja failid",
   "scrum-issue-type": "Tööüksuse liik",
   "scrum-new-sprint": "Uus sprint",
   "scrum-no-closed-sprints": "Lõpetatud sprindi hetktõmmist pole saadaval.",

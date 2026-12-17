@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Weight (points)",
   "sync-estimate-source-time": "Time estimate (hours)",
   "sync-estimate-field-gitlab": "Estimate field on this board",
+  "sync-issue-details": "Comments, labels, state and files",
   "scrum-issue-type": "Work item type",
   "scrum-new-sprint": "New sprint",
   "scrum-no-closed-sprints": "No closed sprint snapshot is available.",

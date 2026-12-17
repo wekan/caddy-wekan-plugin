@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "وزن (نمرې)",
   "sync-estimate-source-time": "د وخت اټکل (ساعتونه)",
   "sync-estimate-field-gitlab": "په دې تخته کې د اټکل ډګر",
+  "sync-issue-details": "تبصرې، نښې، حالت او فایلونه",
   "scrum-issue-type": "د کاري توکي ډول",
   "scrum-new-sprint": "نوی سپرېنټ",
   "scrum-no-closed-sprints": "د تړل شوي سپرېنټ د حالت خوندي انځور نشته.",

@@ -2103,6 +2103,7 @@
   "sync-estimate-source-weight": "Pes (punts)",
   "sync-estimate-source-time": "Estimació de temps (hores)",
   "sync-estimate-field-gitlab": "Camp d’estimació d’aquest tauler",
+  "sync-issue-details": "Comentaris, etiquetes, estat i fitxers",
   "scrum-issue-type": "Tipus d'element de treball",
   "scrum-new-sprint": "Iteració nova",
   "scrum-no-closed-sprints": "No hi ha cap instantània d'una iteració tancada.",

@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Svars (punkti)",
   "sync-estimate-source-time": "Laika novērtējums (stundas)",
   "sync-estimate-field-gitlab": "Novērtējuma lauks šajā dēlī",
+  "sync-issue-details": "Komentāri, etiķetes, stāvoklis un faili",
   "scrum-issue-type": "Darba vienības veids",
   "scrum-new-sprint": "Jauns sprints",
   "scrum-no-closed-sprints": "Nav pieejams noslēgta sprinta momentuzņēmums.",

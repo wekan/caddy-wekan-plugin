@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Peso (punti)",
   "sync-estimate-source-time": "Stima del tempo (ore)",
   "sync-estimate-field-gitlab": "Campo della stima su questa bacheca",
+  "sync-issue-details": "Commenti, etichette, stato e file",
   "scrum-issue-type": "Tipo di attività",
   "scrum-new-sprint": "Nuovo sprint",
   "scrum-no-closed-sprints": "Non è disponibile alcuna istantanea di uno sprint chiuso.",

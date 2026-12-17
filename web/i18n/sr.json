@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Тежина (поени)",
   "sync-estimate-source-time": "Процена времена (сати)",
   "sync-estimate-field-gitlab": "Поље процене на овој табли",
+  "sync-issue-details": "Коментари, ознаке, стање и датотеке",
   "scrum-issue-type": "Врста радне ставке",
   "scrum-new-sprint": "Нови спринт",
   "scrum-no-closed-sprints": "Није доступан снимак завршеног спринта.",

@@ -2141,6 +2141,7 @@
   "sync-estimate-source-weight": "Súly (pont)",
   "sync-estimate-source-time": "Időbecslés (óra)",
   "sync-estimate-field-gitlab": "A becslés mezője ezen a táblán",
+  "sync-issue-details": "Megjegyzések, címkék, állapot és fájlok",
   "scrum-issue-type": "Munkaelem típusa",
   "scrum-new-sprint": "Új sprint",
   "scrum-no-closed-sprints": "Nem áll rendelkezésre lezárt sprint pillanatképe.",

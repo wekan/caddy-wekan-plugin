@@ -2103,6 +2103,7 @@
   "sync-estimate-source-weight": "Вага (балы)",
   "sync-estimate-source-time": "Ацэнка часу (гадзіны)",
   "sync-estimate-field-gitlab": "Поле ацэнкі на гэтай дошцы",
+  "sync-issue-details": "Каментарыі, меткі, стан і файлы",
   "scrum-issue-type": "Тып працоўнага элемента",
   "scrum-new-sprint": "Новы спрынт",
   "scrum-no-closed-sprints": "Здымак закрытага спрынту недаступны.",

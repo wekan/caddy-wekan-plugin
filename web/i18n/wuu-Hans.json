@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "权重（点数）",
   "sync-estimate-source-time": "时间估算（钟头）",
   "sync-estimate-field-gitlab": "搿个看板上个估算字段",
+  "sync-issue-details": "评论、标签、状态搭文件",
   "scrum-issue-type": "工作项目类型",
   "scrum-new-sprint": "新冲刺",
   "scrum-no-closed-sprints": "呒没结束过个冲刺快照好用。",

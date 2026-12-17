@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Vægi (stig)",
   "sync-estimate-source-time": "Tímaáætlun (klukkustundir)",
   "sync-estimate-field-gitlab": "Áætlunarreitur á þessari töflu",
+  "sync-issue-details": "Athugasemdir, merki, staða og skrár",
   "scrum-issue-type": "Tegund verkþáttar",
   "scrum-new-sprint": "Nýr sprettur",
   "scrum-no-closed-sprints": "Engin stöðumynd af loknum spretti er tiltæk.",

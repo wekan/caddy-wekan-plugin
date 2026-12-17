@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "משקל (נקודות)",
   "sync-estimate-source-time": "הערכת זמן (שעות)",
   "sync-estimate-field-gitlab": "שדה הערכה בלוח הזה",
+  "sync-issue-details": "תגובות, תוויות, מצב וקבצים",
   "scrum-issue-type": "סוג פריט עבודה",
   "scrum-new-sprint": "ספרינט חדש",
   "scrum-no-closed-sprints": "אין תמונת מצב זמינה של ספרינט סגור.",

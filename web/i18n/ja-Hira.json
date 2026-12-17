@@ -2103,6 +2103,7 @@
   "sync-estimate-source-weight": "重み（ポイント）",
   "sync-estimate-source-time": "時間見積もり（時間）",
   "sync-estimate-field-gitlab": "このボードの見積もりフィールド",
+  "sync-issue-details": "コメント、ラベル、状態、ファイル",
   "scrum-issue-type": "作業項目の種類",
   "scrum-new-sprint": "新しいスプリント",
   "scrum-no-closed-sprints": "終了したスプリントのスナップショットがありません。",

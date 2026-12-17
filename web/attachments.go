@@ -90,6 +90,10 @@ func cleanFileName(name string) string {
 // StoreAttachment writes an attachment of a card from r (at most
 // MaxAttachmentBytes) and records it.
 func (s *Server) StoreAttachment(r *http.Request, b *Board, c *Card, u *User, name, typ string, body io.Reader) (*Attachment, error) {
+	return s.storeAttachment(r, b, c, u, name, typ, body, "")
+}
+
+func (s *Server) storeAttachment(r *http.Request, b *Board, c *Card, u *User, name, typ string, body io.Reader, syncURL string) (*Attachment, error) {
 	if s.FilesDir == "" {
 		return nil, errors.New("attachments are not kept here")
 	}
@@ -135,6 +139,10 @@ func (s *Server) StoreAttachment(r *http.Request, b *Board, c *Card, u *User, na
 		"versions":   bson.M{"original": bson.M{"path": path, "size": n, "type": typ, "extension": ext, "storage": "fs"}},
 		"meta":       bson.M{"boardId": b.ID, "fileId": id, "source": "weddy"},
 		"uploadedAt": now,
+	}
+	if syncURL != "" {
+		doc["meta"].(bson.M)["source"] = "import"
+		doc["meta"].(bson.M)["syncUrl"] = syncURL
 	}
 	if c != nil { // a card's attachment; without one, a board's own image
 		doc["meta"].(bson.M)["swimlaneId"], doc["meta"].(bson.M)["listId"], doc["meta"].(bson.M)["cardId"] = c.SwimlaneID, c.ListID, c.ID

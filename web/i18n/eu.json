@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Pisua (puntuak)",
   "sync-estimate-source-time": "Denbora-estimazioa (orduak)",
   "sync-estimate-field-gitlab": "Taula honetako estimazio-eremua",
+  "sync-issue-details": "Iruzkinak, etiketak, egoera eta fitxategiak",
   "scrum-issue-type": "Lan-elementu mota",
   "scrum-new-sprint": "Sprint berria",
   "scrum-no-closed-sprints": "Ez dago itxitako sprint baten egoera-kopiarik eskuragarri.",

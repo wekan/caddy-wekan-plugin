@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Pezo (poentoj)",
   "sync-estimate-source-time": "Tempotakso (horoj)",
   "sync-estimate-field-gitlab": "Taksokampo sur ĉi tiu tabulo",
+  "sync-issue-details": "Komentoj, etikedoj, stato kaj dosieroj",
   "scrum-issue-type": "Tipo de laborero",
   "scrum-new-sprint": "Nova sprinto",
   "scrum-no-closed-sprints": "Neniu momentfoto de fermita sprinto disponeblas.",

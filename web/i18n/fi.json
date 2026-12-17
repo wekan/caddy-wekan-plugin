@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Paino (pisteet)",
   "sync-estimate-source-time": "Aika-arvio (tunnit)",
   "sync-estimate-field-gitlab": "Tämän taulun arviokenttä",
+  "sync-issue-details": "Kommentit, tunnisteet, tila ja tiedostot",
   "scrum-issue-type": "Työkohteen tyyppi",
   "scrum-new-sprint": "Uusi sprintti",
   "scrum-no-closed-sprints": "Päätetyn sprintin tilannekuvaa ei ole saatavilla.",

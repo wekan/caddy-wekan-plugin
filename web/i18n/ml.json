@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "ഭാരം (പോയിന്റുകൾ)",
   "sync-estimate-source-time": "സമയ കണക്കുകൂട്ടൽ (മണിക്കൂറുകൾ)",
   "sync-estimate-field-gitlab": "ഈ ബോർഡിലെ കണക്കുകൂട്ടൽ ഫീൽഡ്",
+  "sync-issue-details": "കമന്റുകൾ, ലേബലുകൾ, നില, ഫയലുകൾ",
   "scrum-issue-type": "ജോലി ഇനത്തിന്റെ തരം",
   "scrum-new-sprint": "പുതിയ സ്പ്രിന്റ്",
   "scrum-no-closed-sprints": "അവസാനിപ്പിച്ച സ്പ്രിന്റിന്റെ സ്നാപ്പ്ഷോട്ട് ലഭ്യമല്ല.",

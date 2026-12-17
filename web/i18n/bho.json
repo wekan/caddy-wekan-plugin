@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "वजन (अंक)",
   "sync-estimate-source-time": "समय के अनुमान (घंटा)",
   "sync-estimate-field-gitlab": "एह बोर्ड पर अनुमान के खाना",
+  "sync-issue-details": "टिप्पणी, लेबल, स्थिति आ फाइल",
   "scrum-issue-type": "काम के प्रकार",
   "scrum-new-sprint": "नया स्प्रिंट",
   "scrum-no-closed-sprints": "बंद स्प्रिंट के कवनो सहेजल स्थिति उपलब्ध नइखे।",

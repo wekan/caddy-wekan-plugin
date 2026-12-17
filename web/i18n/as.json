@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "ওজন (পইণ্ট)",
   "sync-estimate-source-time": "সময়ৰ অনুমান (ঘণ্টা)",
   "sync-estimate-field-gitlab": "এই ফলকৰ অনুমান ক্ষেত্ৰ",
+  "sync-issue-details": "মন্তব্য, লেবেল, অৱস্থা আৰু ফাইল",
   "scrum-issue-type": "কামৰ উপাদানৰ প্ৰকাৰ",
   "scrum-new-sprint": "নতুন স্প্ৰিণ্ট",
   "scrum-no-closed-sprints": "বন্ধ কৰা স্প্ৰিণ্টৰ কোনো স্নেপশ্বট উপলব্ধ নহয়।",

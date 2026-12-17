@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Тежест (точки)",
   "sync-estimate-source-time": "Оценка на времето (часове)",
   "sync-estimate-field-gitlab": "Поле за оценка на това табло",
+  "sync-issue-details": "Коментари, етикети, състояние и файлове",
   "scrum-issue-type": "Тип работен елемент",
   "scrum-new-sprint": "Нов спринт",
   "scrum-no-closed-sprints": "Няма налична моментна снимка на приключен спринт.",

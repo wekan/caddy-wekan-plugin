@@ -2137,6 +2137,7 @@
   "sync-estimate-source-weight": "Вага (бали)",
   "sync-estimate-source-time": "Оцінка часу (години)",
   "sync-estimate-field-gitlab": "Поле оцінки на цій дошці",
+  "sync-issue-details": "Коментарі, мітки, стан і файли",
   "scrum-issue-type": "Тип робочого елемента",
   "scrum-new-sprint": "Новий спринт",
   "scrum-no-closed-sprints": "Немає доступного знімка закритого спринту.",

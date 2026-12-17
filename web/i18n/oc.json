@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "Pes (punts)",
   "sync-estimate-source-time": "Estimacion de temps (oras)",
   "sync-estimate-field-gitlab": "Camp d'estimacion sus aqueste tablèu",
+  "sync-issue-details": "Comentaris, etiquetas, estat e fichièrs",
   "scrum-issue-type": "Tipe d'element de trabalh",
   "scrum-new-sprint": "Iteracion novèla",
   "scrum-no-closed-sprints": "Cap d'instantanèu d'una iteracion tampada es pas disponible.",

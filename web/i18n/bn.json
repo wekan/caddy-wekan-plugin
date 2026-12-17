@@ -2136,6 +2136,7 @@
   "sync-estimate-source-weight": "ওজন (পয়েন্ট)",
   "sync-estimate-source-time": "সময়ের অনুমান (ঘণ্টা)",
   "sync-estimate-field-gitlab": "এই বোর্ডের অনুমান ক্ষেত্র",
+  "sync-issue-details": "মন্তব্য, লেবেল, অবস্থা ও ফাইল",
   "scrum-issue-type": "কাজের ধরন",
   "scrum-new-sprint": "নতুন স্প্রিন্ট",
   "scrum-no-closed-sprints": "সমাপ্ত স্প্রিন্টের কোনো সংরক্ষিত অবস্থা পাওয়া যায়নি।",
