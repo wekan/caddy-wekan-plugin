@@ -1252,6 +1252,24 @@ func TestTemplateRegexOverlappingRanges(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexOverlappingSequences(t *testing.T) {
+	for _, tc := range []struct {
+		n             int
+		pattern, want string
+	}{
+		{3016, "(?:(?:a(?<left>a{1,3})a|(?<right>a{2,3})a{1,3})??){1200,}?!", "[a/][a/][/]"},
+		{3016, "(?:(?:a(?<left>a{1,3}?)a|(?<right>a{2,3})a{1,3})??){1200,}?!", "[aa/][a/][/]"},
+		{19, "(?:(?:a(?<left>a{1,3})a|(?<right>a{2,3})a{1,3})??){1199,1200}?!", "[aa/][a/][/]"},
+		{19, "(?:(?:a(?<left>a{1,3}?)a|(?<right>a{2,3})a{1,3})??){1199,1200}?!", "[/aaa][a/][/]"},
+		{7199, "(?:(?:a(?<left>a{1,3})a|(?<right>a{2,3})a{1,3})??){1100,1200}?!", "[/aaa][a/][/]"},
+	} {
+		got, ok := templateRegexReplace(strings.Repeat("a", tc.n)+"!aaa!!", tc.pattern, "g", "[$<left>/$<right>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s length %d: got %.50q (%t)", tc.pattern, tc.n, got, ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteBranchSearch(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
 		{strings.Repeat("a", 3602) + "!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "aa[/aaa]"},

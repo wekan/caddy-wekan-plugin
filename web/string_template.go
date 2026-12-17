@@ -1011,46 +1011,58 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 	var branches []branch
 	work := 0
 	for _, part := range alternatives.Sub {
-		// Enumerate a bounded run in regex priority order. Each width
-		// has a distinct successor and shares the same suffix table.
-		run := part
-		for run.Op == syntax.OpCapture {
-			run = run.Sub[0]
-		}
-		first, last, step := 1, 1, 1
-		if run.Op == syntax.OpRepeat && run.Min != run.Max && run.Max >= 0 {
-			first, last = run.Min, run.Max
-			if run.Flags&syntax.NonGreedy == 0 {
-				first, last, step = last, first, -1
+		// Visit the variable terms left to right. The first term's
+		// preferred width takes priority over all subsequent choices.
+		var terms []*syntax.Regexp
+		var collect func(*syntax.Regexp)
+		collect = func(node *syntax.Regexp) {
+			switch node.Op {
+			case syntax.OpCapture, syntax.OpConcat:
+				for _, child := range node.Sub {
+					collect(child)
+				}
+			case syntax.OpRepeat:
+				if node.Min != node.Max && node.Max >= 0 {
+					terms = append(terms, node)
+				}
 			}
 		}
-		for count := first; ; count += step {
-			fixed := *run
-			if first != last {
-				fixed.Min, fixed.Max = count, count
+		collect(part)
+		var visit func(int) bool
+		visit = func(index int) bool {
+			if index < len(terms) {
+				term := terms[index]
+				low, high := term.Min, term.Max
+				defer func() { term.Min, term.Max = low, high }()
+				for i := low; i <= high; i++ {
+					count := i
+					if term.Flags&syntax.NonGreedy == 0 {
+						count = high - (i - low)
+					}
+					term.Min, term.Max = count, count
+					if !visit(index + 1) {
+						return false
+					}
+				}
+				return true
 			}
-			width := templateRegexMinimumWidth(&fixed)
-			if width == 0 || !templateFixedSequence(&fixed) {
-				return "", false
+			width := templateRegexMinimumWidth(part)
+			work += min(width, n+1) * max(n, 1)
+			if width == 0 || !templateFixedSequence(part) || work > 1000000 {
+				return false
 			}
 			if width > n {
-				if count == last {
-					break
-				}
-				continue
+				return true
 			}
-			work += width * n
-			if work > 1000000 {
-				return "", false
-			}
-			re, err := regexp.Compile("^(?:" + fixed.String() + ")$")
+			re, err := regexp.Compile("^(?:" + part.String() + ")$")
 			if err != nil {
-				return "", false
+				return false
 			}
 			branches = append(branches, branch{width, re})
-			if count == last {
-				break
-			}
+			return true
+		}
+		if !visit(0) {
+			return "", false
 		}
 	}
 	need := make([]int, n+1)
