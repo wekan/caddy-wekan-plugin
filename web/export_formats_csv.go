@@ -811,9 +811,26 @@ func formatPivotalCsv(d extBoard) string {
 		}
 		iterations[id] = iteration{number, monthDayYear(start), monthDayYear(end)}
 	}
+	releaseNames := map[string]string{}
+	for _, release := range d.Releases {
+		if release["state"] != "cancelled" {
+			releaseNames[strOf(release["_id"])] = strOf(release["name"])
+		}
+	}
+	releases := func(i extItem) []string {
+		var names []string
+		for _, id := range i.MilestoneReleaseIDs {
+			if name := releaseNames[id]; name != "" && !contains(names, name) {
+				names = append(names, name)
+			}
+		}
+		return names
+	}
+	nReleases := 0
 	hasIterations := false
 	nOwners, nComments, nTasks := 1, 0, 0
 	for _, i := range d.Items {
+		nReleases = max(nReleases, len(releases(i)))
 		hasIterations = hasIterations || iterations[i.SprintID].number != ""
 		nOwners, nComments, nTasks = max(nOwners, len(owners(i))), max(nComments, len(comments(i))), max(nTasks, len(tasks(i)))
 	}
@@ -821,6 +838,7 @@ func formatPivotalCsv(d extBoard) string {
 	if hasIterations {
 		header = append(header, "Iteration", "Iteration Start", "Iteration End")
 	}
+	header = append(header, repeatCells("WeKan Release", nReleases)...)
 	header = append(header, repeatCells("Owned By", nOwners)...)
 	header = append(header, repeatCells("Comment", nComments)...)
 	for k := 0; k < nTasks; k++ {
@@ -902,6 +920,8 @@ func formatPivotalCsv(d extBoard) string {
 			iteration := iterations[i.SprintID]
 			row = append(row, iteration.number, iteration.start, iteration.end)
 		}
+		names := releases(i)
+		row = append(append(row, names...), repeatCells("", nReleases-len(names))...)
 		owned := owners(i)
 		row = append(append(row, owned...), repeatCells("", nOwners-len(owned))...)
 		said := comments(i)

@@ -1638,13 +1638,18 @@ func TestPivotalPlanningExportAndReimport(t *testing.T) {
 			{"_id": "current", "state": "planned", "plannedEnd": time.Date(2026, 11, 20, 0, 0, 0, 0, time.UTC)},
 		},
 		Items: []extItem{
-			{Title: "Assigned", SprintID: "current", CustomFields: jsObject{{"Story points", int32(0)}}},
+			{Title: "Assigned", SprintID: "current", MilestoneReleaseIDs: []string{"b", "c", "a"}, CustomFields: jsObject{{"Story points", int32(0)}}},
 			{Title: "Excluded", SprintID: "cancelled"},
 		},
 	}
+	d.Releases = []map[string]any{{"_id": "a", "name": "First"}, {"_id": "b", "name": "Beta, two"}, {"_id": "c", "name": "Cancelled", "state": "cancelled"}}
 	doc, err := parsePivotalCsv(formatPivotalCsv(d))
 	if err != nil {
 		t.Fatal(err)
+	}
+	releases, _ := jsGet(doc, "pivotal_releases").([]any)
+	if len(releases) != 2 || jsGet(releases[0], "name") != "Beta, two" || jsGet(releases[1], "name") != "First" {
+		t.Fatalf("releases: %v", releases)
 	}
 	sprints, _ := jsGet(doc, "pivotal_sprints").([]any)
 	tasks, _ := jsGet(doc, "tasks").([]any)

@@ -18,7 +18,7 @@ import (
 func init() { importTextParsers["pivotal"] = parsePivotalCsv }
 
 var (
-	pivotalKnown = map[string]bool{"id": true, "title": true, "labels": true, "iteration": true, "iteration start": true,
+	pivotalKnown = map[string]bool{"wekan release": true, "id": true, "title": true, "labels": true, "iteration": true, "iteration start": true,
 		"iteration end": true, "type": true, "estimate": true, "priority": true, "current state": true, "created at": true,
 		"accepted at": true, "deadline": true, "requested by": true, "description": true, "url": true, "owned by": true,
 		"blocker": true, "blocker status": true, "comment": true, "task": true, "task status": true, "pull request": true,
@@ -166,6 +166,8 @@ func parsePivotalCsv(text string) (jsObject, error) {
 		accepted       bool
 	}
 	var iterations []iterationRow
+	var releases []any
+	releaseSeen := map[string]bool{}
 	hasStoryPoints := false
 	states := map[string]bool{}
 	for index, cells := range rows[1:] {
@@ -309,6 +311,20 @@ func parsePivotalCsv(text string) (jsObject, error) {
 		if len(deps) > 0 {
 			t.set("dependencies", deps)
 		}
+		var names []string
+		for _, name := range all(cells, "wekan release") {
+			if name == "" || strings.ContainsRune(name, 0) || contains(names, name) {
+				continue
+			}
+			names = append(names, name)
+			if !releaseSeen[name] {
+				releaseSeen[name] = true
+				releases = append(releases, jsObject{{"id", name}, {"name", name}, {"state", "planned"}, {"notes", ""}})
+			}
+		}
+		if len(names) > 0 {
+			t.set("todotxt_releases", names)
+		}
 		tasks = append(tasks, t)
 		iteration := iterationRow{id: get(cells, "iteration"), accepted: state == "accepted"}
 		if iteration.id != "" {
@@ -374,6 +390,9 @@ func parsePivotalCsv(text string) (jsObject, error) {
 			task.set("pivotal_iteration", id)
 			tasks[index] = task
 		}
+	}
+	if len(releases) > 0 {
+		doc.set("pivotal_releases", releases)
 	}
 	if len(sprints) > 0 {
 		doc.set("pivotal_sprints", sprints)
