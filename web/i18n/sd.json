@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI پتو",
   "billing-method-pix": "Pix ادائگي",
   "billing-field-pix-key": "Pix ڪنجي",
-  "billing-field-town": "شهر"
+  "billing-field-town": "شهر",
+  "billing-method-fi-bank": "فنلينڊ جو بئنڪ بارڪوڊ"
 }

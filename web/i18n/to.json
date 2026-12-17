@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Tuʻasila UPI",
   "billing-method-pix": "Totongi ʻaki ʻa e Pix",
   "billing-field-pix-key": "Kī Pix",
-  "billing-field-town": "Kolo"
+  "billing-field-town": "Kolo",
+  "billing-method-fi-bank": "Kouti pā ʻa e pangikē ʻo Finilani"
 }

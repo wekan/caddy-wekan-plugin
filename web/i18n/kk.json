@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI мекенжайы",
   "billing-method-pix": "Pix төлемі",
   "billing-field-pix-key": "Pix кілті",
-  "billing-field-town": "Қала"
+  "billing-field-town": "Қала",
+  "billing-method-fi-bank": "Фин банкінің штрихкоды"
 }

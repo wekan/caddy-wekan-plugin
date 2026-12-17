@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI ವಿಳಾಸ",
   "billing-method-pix": "Pix ಪಾವತಿ",
   "billing-field-pix-key": "Pix ಕೀ",
-  "billing-field-town": "ಊರು"
+  "billing-field-town": "ಊರು",
+  "billing-method-fi-bank": "ಫಿನ್ನಿಶ್ ಬ್ಯಾಂಕ್ ಬಾರ್‌ಕೋಡ್"
 }

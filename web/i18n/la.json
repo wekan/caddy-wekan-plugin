@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Inscriptio UPI",
   "billing-method-pix": "Pix (solutio Brasiliensis)",
   "billing-field-pix-key": "Clavis Pix",
-  "billing-field-town": "Oppidum"
+  "billing-field-town": "Oppidum",
+  "billing-method-fi-bank": "Codex virgatus argentariae Finnicae"
 }

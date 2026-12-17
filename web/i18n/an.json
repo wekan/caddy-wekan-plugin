@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adreza UPI",
   "billing-method-pix": "Pix (Brasil)",
   "billing-field-pix-key": "Clau Pix",
-  "billing-field-town": "Localidat"
+  "billing-field-town": "Localidat",
+  "billing-method-fi-bank": "Codigo de barras bancario finlandés"
 }

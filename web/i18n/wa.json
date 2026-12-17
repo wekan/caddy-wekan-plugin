@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adresse UPI",
   "billing-method-pix": "Payî avou Pix",
   "billing-field-pix-key": "Clé Pix",
-  "billing-field-town": "Veye"
+  "billing-field-town": "Veye",
+  "billing-method-fi-bank": "Côde a bâres del bance finlandesse"
 }

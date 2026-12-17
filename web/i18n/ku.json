@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Navnîşana UPI",
   "billing-method-pix": "Dayîna Pix",
   "billing-field-pix-key": "Mifteya Pix",
-  "billing-field-town": "Bajar"
+  "billing-field-town": "Bajar",
+  "billing-method-fi-bank": "Barkoda banka Fînlandî"
 }

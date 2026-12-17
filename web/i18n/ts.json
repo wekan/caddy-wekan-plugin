@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adirese ya UPI",
   "billing-method-pix": "Ntsengo hi Pix",
   "billing-field-pix-key": "Xilotlelo xa Pix",
-  "billing-field-town": "Doroba"
+  "billing-field-town": "Doroba",
+  "billing-method-fi-bank": "Khodibara ya bangi ya Finland"
 }

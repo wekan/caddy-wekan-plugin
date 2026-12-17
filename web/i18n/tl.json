@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Address ng UPI",
   "billing-method-pix": "Bayad sa Pix",
   "billing-field-pix-key": "Susi ng Pix",
-  "billing-field-town": "Bayan"
+  "billing-field-town": "Bayan",
+  "billing-method-fi-bank": "Barcode ng bangko sa Finland"
 }

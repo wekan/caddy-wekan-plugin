@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI־אַדרעס",
   "billing-method-pix": "באַצאָלן מיט Pix",
   "billing-field-pix-key": "Pix־שליסל",
-  "billing-field-town": "שטאָט"
+  "billing-field-town": "שטאָט",
+  "billing-method-fi-bank": "פֿיניש באַנק־באַרקאָד"
 }

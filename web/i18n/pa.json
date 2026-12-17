@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI ਪਤਾ",
   "billing-method-pix": "ਪਿਕਸ",
   "billing-field-pix-key": "Pix ਕੁੰਜੀ",
-  "billing-field-town": "ਸ਼ਹਿਰ"
+  "billing-field-town": "ਸ਼ਹਿਰ",
+  "billing-method-fi-bank": "ਫਿਨਿਸ਼ ਬੈਂਕ ਬਾਰਕੋਡ"
 }

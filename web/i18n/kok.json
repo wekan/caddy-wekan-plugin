@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI पत्तो",
   "billing-method-pix": "Pix भरपाय",
   "billing-field-pix-key": "Pix किल्ली",
-  "billing-field-town": "शार"
+  "billing-field-town": "शार",
+  "billing-method-fi-bank": "फिनीश बँक बारकोड"
 }

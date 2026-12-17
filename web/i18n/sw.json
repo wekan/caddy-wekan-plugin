@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Anwani ya UPI",
   "billing-method-pix": "Malipo ya Pix",
   "billing-field-pix-key": "Ufunguo wa Pix",
-  "billing-field-town": "Mji"
+  "billing-field-town": "Mji",
+  "billing-method-fi-bank": "Msimbopau wa benki ya Ufini"
 }

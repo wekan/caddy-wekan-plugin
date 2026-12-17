@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adresa UPI",
   "billing-method-pix": "Płacënk Pix",
   "billing-field-pix-key": "Klucz Pix",
-  "billing-field-town": "Gard"
+  "billing-field-town": "Gard",
+  "billing-method-fi-bank": "Fińsczi bankòwi kòd kresków"
 }

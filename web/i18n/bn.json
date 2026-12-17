@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI ঠিকানা",
   "billing-method-pix": "Pix (ব্রাজিল)",
   "billing-field-pix-key": "Pix কী",
-  "billing-field-town": "শহর"
+  "billing-field-town": "শহর",
+  "billing-method-fi-bank": "ফিনিশ ব্যাংক বারকোড"
 }

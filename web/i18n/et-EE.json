@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI aadress",
   "billing-method-pix": "Pixi makse",
   "billing-field-pix-key": "Pixi võti",
-  "billing-field-town": "Linn"
+  "billing-field-town": "Linn",
+  "billing-method-fi-bank": "Soome panga vöötkood"
 }

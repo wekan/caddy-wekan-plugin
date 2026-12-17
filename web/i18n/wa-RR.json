@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adres han UPI",
   "billing-method-pix": "Pagbayad ha Pix",
   "billing-field-pix-key": "Yawi han Pix",
-  "billing-field-town": "Bungto"
+  "billing-field-town": "Bungto",
+  "billing-method-fi-bank": "Barcode han bangko ha Finland"
 }

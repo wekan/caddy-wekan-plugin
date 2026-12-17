@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adresa UPI",
   "billing-method-pix": "Platba Pix",
   "billing-field-pix-key": "Klíč Pix",
-  "billing-field-town": "Obec"
+  "billing-field-town": "Obec",
+  "billing-method-fi-bank": "Finský bankovní čárový kód"
 }

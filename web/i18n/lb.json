@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI-Adress",
   "billing-method-pix": "Pix (brasilianesch Bezuelung)",
   "billing-field-pix-key": "Pix-Schlëssel",
-  "billing-field-town": "Uertschaft"
+  "billing-field-town": "Uertschaft",
+  "billing-method-fi-bank": "Finnesche Bank-Barcode"
 }

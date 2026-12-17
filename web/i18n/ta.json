@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI முகவரி",
   "billing-method-pix": "Pix கட்டணம்",
   "billing-field-pix-key": "Pix சாவி",
-  "billing-field-town": "ஊர்"
+  "billing-field-town": "ஊர்",
+  "billing-method-fi-bank": "பின்லாந்து வங்கிப் பட்டைக்குறியீடு"
 }

@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Direición UPI",
   "billing-method-pix": "Pix (Brasil)",
   "billing-field-pix-key": "Clave Pix",
-  "billing-field-town": "Llocalidá"
+  "billing-field-town": "Llocalidá",
+  "billing-method-fi-bank": "Códigu de barres bancariu finlandés"
 }

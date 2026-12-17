@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI-adresse",
   "billing-method-pix": "Pix-betaling",
   "billing-field-pix-key": "Pix-nøgle",
-  "billing-field-town": "By"
+  "billing-field-town": "By",
+  "billing-method-fi-bank": "Finsk bankstregkode"
 }

@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI baabi",
   "billing-method-pix": "Pix (Brazil)",
   "billing-field-pix-key": "Pix safe",
-  "billing-field-town": "Kurow"
+  "billing-field-town": "Kurow",
+  "billing-method-fi-bank": "Finland sikakorabea barcode"
 }

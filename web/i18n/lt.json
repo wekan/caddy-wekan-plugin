@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI adresas",
   "billing-method-pix": "Pix (Brazilijos mokėjimas)",
   "billing-field-pix-key": "Pix raktas",
-  "billing-field-town": "Miestas"
+  "billing-field-town": "Miestas",
+  "billing-method-fi-bank": "Suomijos banko brūkšninis kodas"
 }

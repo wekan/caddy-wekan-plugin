@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Indirizz UPI",
   "billing-method-pix": "Pix (ħlas Brażiljan)",
   "billing-field-pix-key": "Ċavetta Pix",
-  "billing-field-town": "Belt"
+  "billing-field-town": "Belt",
+  "billing-method-fi-bank": "Barcode bankarju Finlandiż"
 }

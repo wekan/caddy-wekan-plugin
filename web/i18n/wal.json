@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI teessuwaa",
   "billing-method-pix": "Pixan qanxxiyoogaa",
   "billing-field-pix-key": "Pix qulfiyaa",
-  "billing-field-town": "Kataman"
+  "billing-field-town": "Kataman",
+  "billing-method-fi-bank": "Fiinlaandi baankiyaa baarkoodiyaa"
 }

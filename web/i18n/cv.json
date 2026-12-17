@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI адресӗ",
   "billing-method-pix": "Pix тӳлевӗ",
   "billing-field-pix-key": "Pix ҫӑраҫҫи",
-  "billing-field-town": "Хула"
+  "billing-field-town": "Хула",
+  "billing-method-fi-bank": "Финлянди банк штрих-кочӗ"
 }

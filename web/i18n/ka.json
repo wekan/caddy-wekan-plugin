@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI მისამართი",
   "billing-method-pix": "Pix გადახდა",
   "billing-field-pix-key": "Pix გასაღები",
-  "billing-field-town": "ქალაქი"
+  "billing-field-town": "ქალაქი",
+  "billing-method-fi-bank": "ფინური საბანკო შტრიხკოდი"
 }

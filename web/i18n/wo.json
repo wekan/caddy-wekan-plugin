@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adreesu UPI",
   "billing-method-pix": "Fey ak Pix",
   "billing-field-pix-key": "Caabiu Pix",
-  "billing-field-town": "Dëkk"
+  "billing-field-town": "Dëkk",
+  "billing-method-fi-bank": "Kodu bànk bu Finlànd"
 }

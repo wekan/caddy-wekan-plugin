@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Naslov UPI",
   "billing-method-pix": "Plačilo s Pix",
   "billing-field-pix-key": "Ključ Pix",
-  "billing-field-town": "Kraj"
+  "billing-field-town": "Kraj",
+  "billing-method-fi-bank": "Finska bančna črtna koda"
 }

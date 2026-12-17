@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI utjawi",
   "billing-method-pix": "Pix (Brasil)",
   "billing-field-pix-key": "Pix llave",
-  "billing-field-town": "Marka"
+  "billing-field-town": "Marka",
+  "billing-method-fi-bank": "Finlandia banco barra chimpu"
 }

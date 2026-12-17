@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI tiyana",
   "billing-method-pix": "Pix pagay",
   "billing-field-pix-key": "Pix kichana",
-  "billing-field-town": "Llaqta"
+  "billing-field-town": "Llaqta",
+  "billing-method-fi-bank": "Finlandiya qullqi wasip siq'i yupaynin"
 }

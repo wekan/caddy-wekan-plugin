@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI адреса",
   "billing-method-pix": "Плаћање Pix-ом",
   "billing-field-pix-key": "Pix кључ",
-  "billing-field-town": "Место"
+  "billing-field-town": "Место",
+  "billing-method-fi-bank": "Фински банковни бар-код"
 }

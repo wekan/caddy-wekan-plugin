@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI хаяг",
   "billing-method-pix": "Pix (Бразили)",
   "billing-field-pix-key": "Pix түлхюур",
-  "billing-field-town": "Хото"
+  "billing-field-town": "Хото",
+  "billing-method-fi-bank": "Финландын банкын зураасан код"
 }

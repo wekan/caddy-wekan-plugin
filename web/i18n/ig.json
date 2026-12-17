@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adreesị UPI",
   "billing-method-pix": "Ịkwụ ụgwọ Pix",
   "billing-field-pix-key": "Igodo Pix",
-  "billing-field-town": "Obodo mepere emepe"
+  "billing-field-town": "Obodo mepere emepe",
+  "billing-method-fi-bank": "Koodu ogwe ụlọ akụ Finland"
 }

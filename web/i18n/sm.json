@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Tuatusi UPI",
   "billing-method-pix": "Totogi Pix",
   "billing-field-pix-key": "Ki Pix",
-  "billing-field-town": "Taulaga"
+  "billing-field-town": "Taulaga",
+  "billing-method-fi-bank": "Pa koti a faletupe Finelani"
 }

@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adireshin UPI",
   "billing-method-pix": "Biya da Pix",
   "billing-field-pix-key": "Mabuɗin Pix",
-  "billing-field-town": "Gari"
+  "billing-field-town": "Gari",
+  "billing-method-fi-bank": "Lambar banki ta Finland (barcode)"
 }

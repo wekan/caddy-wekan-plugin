@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Ohtli UPI",
   "billing-method-pix": "Pix (tlaxtlahuilli Brasil)",
   "billing-field-pix-key": "Tlatlapolli Pix",
-  "billing-field-town": "Altepetl"
+  "billing-field-town": "Altepetl",
+  "billing-method-fi-bank": "Tomincalli Finlandia itlachiyaliz"
 }

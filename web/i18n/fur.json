@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Direzion UPI",
   "billing-method-pix": "Paiament Pix",
   "billing-field-pix-key": "Clâf Pix",
-  "billing-field-town": "Citât"
+  "billing-field-town": "Citât",
+  "billing-method-fi-bank": "Codiç a barris bancjari finlandês"
 }

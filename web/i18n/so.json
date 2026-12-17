@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Cinwaanka UPI",
   "billing-method-pix": "Lacag bixin Pix",
   "billing-field-pix-key": "Furaha Pix",
-  "billing-field-town": "Magaalo"
+  "billing-field-town": "Magaalo",
+  "billing-method-fi-bank": "Baarkoodhka bangiga Finland"
 }

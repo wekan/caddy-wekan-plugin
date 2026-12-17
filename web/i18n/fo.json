@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI-adressa",
   "billing-method-pix": "Pix-gjald",
   "billing-field-pix-key": "Pix-lykil",
-  "billing-field-town": "Bygd ella býur"
+  "billing-field-town": "Bygd ella býur",
+  "billing-method-fi-bank": "Finsk bankastrikukota"
 }

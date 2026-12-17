@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI ঠিকনা",
   "billing-method-pix": "Pix (ব্ৰাজিল)",
   "billing-field-pix-key": "Pix চাবি",
-  "billing-field-town": "চহৰ"
+  "billing-field-town": "চহৰ",
+  "billing-method-fi-bank": "ফিনলেণ্ডৰ বেংক বাৰক'ড"
 }

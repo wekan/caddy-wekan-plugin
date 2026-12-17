@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adres bilong UPI",
   "billing-method-pix": "Pei long Pix",
   "billing-field-pix-key": "Ki bilong Pix",
-  "billing-field-town": "Taun"
+  "billing-field-town": "Taun",
+  "billing-method-fi-bank": "Ba kod bilong beng bilong Finlan"
 }

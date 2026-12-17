@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "ناونیشانی UPI",
   "billing-method-pix": "پارەدان بە Pix",
   "billing-field-pix-key": "کلیلی Pix",
-  "billing-field-town": "شار"
+  "billing-field-town": "شار",
+  "billing-method-fi-bank": "بارکۆدی بانکی فینلەندی"
 }

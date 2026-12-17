@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI വിലാസം",
   "billing-method-pix": "പിക്സ്",
   "billing-field-pix-key": "Pix കീ",
-  "billing-field-town": "പട്ടണം"
+  "billing-field-town": "പട്ടണം",
+  "billing-method-fi-bank": "ഫിന്നിഷ് ബാങ്ക് ബാർകോഡ്"
 }

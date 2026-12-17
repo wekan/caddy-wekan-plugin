@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI adres",
   "billing-method-pix": "Pix (Brasil)",
   "billing-field-pix-key": "Pix ki",
-  "billing-field-town": "Taon"
+  "billing-field-town": "Taon",
+  "billing-method-fi-bank": "Finlan bank baakod"
 }

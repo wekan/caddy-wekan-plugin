@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI adrɛs",
   "billing-method-pix": "Pix fexexe",
   "billing-field-pix-key": "Pix safui",
-  "billing-field-town": "Du"
+  "billing-field-town": "Du",
+  "billing-method-fi-bank": "Finland gadzraɖoƒe ƒe barcode"
 }

@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI アドレス",
   "billing-method-pix": "Pix 決済",
   "billing-field-pix-key": "Pix キー",
-  "billing-field-town": "市区町村"
+  "billing-field-town": "市区町村",
+  "billing-method-fi-bank": "フィンランド銀行バーコード"
 }

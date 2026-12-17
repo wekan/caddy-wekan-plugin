@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI સરનામું",
   "billing-method-pix": "પિક્સ",
   "billing-field-pix-key": "Pix કી",
-  "billing-field-town": "શહેર"
+  "billing-field-town": "શહેર",
+  "billing-method-fi-bank": "ફિનિશ બેંક બારકોડ"
 }

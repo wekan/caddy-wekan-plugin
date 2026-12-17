@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adresa UPI",
   "billing-method-pix": "Platba Pix",
   "billing-field-pix-key": "Kľúč Pix",
-  "billing-field-town": "Mesto"
+  "billing-field-town": "Mesto",
+  "billing-method-fi-bank": "Fínsky bankový čiarový kód"
 }

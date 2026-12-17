@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Kero yeUPI",
   "billing-method-pix": "Kubhadhara nePix",
   "billing-field-pix-key": "Kiyi yePix",
-  "billing-field-town": "Guta"
+  "billing-field-town": "Guta",
+  "billing-method-fi-bank": "Bhakodhi yebhangi reFinland"
 }

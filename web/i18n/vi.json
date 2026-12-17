@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Địa chỉ UPI",
   "billing-method-pix": "Thanh toán Pix",
   "billing-field-pix-key": "Khóa Pix",
-  "billing-field-town": "Thành phố"
+  "billing-field-town": "Thành phố",
+  "billing-method-fi-bank": "Mã vạch ngân hàng Phần Lan"
 }

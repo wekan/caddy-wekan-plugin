@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Nnirizzu UPI",
   "billing-method-pix": "Pagamentu Pix",
   "billing-field-pix-key": "Chiavi Pix",
-  "billing-field-town": "Paisi o cità"
+  "billing-field-town": "Paisi o cità",
+  "billing-method-fi-bank": "Còdici a barri bancariu finlannisi"
 }

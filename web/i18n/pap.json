@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adrès di UPI",
   "billing-method-pix": "Pix (pago brasileño)",
   "billing-field-pix-key": "Yabi di Pix",
-  "billing-field-town": "Stat"
+  "billing-field-town": "Stat",
+  "billing-method-fi-bank": "Kódigo di bara bankario finlandes"
 }

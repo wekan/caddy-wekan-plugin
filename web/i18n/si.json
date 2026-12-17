@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI ලිපිනය",
   "billing-method-pix": "Pix ගෙවීම",
   "billing-field-pix-key": "Pix යතුර",
-  "billing-field-town": "නගරය"
+  "billing-field-town": "නගරය",
+  "billing-method-fi-bank": "ෆින්ලන්ත බැංකු තීරු කේතය"
 }

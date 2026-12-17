@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Indiriso UPI",
   "billing-method-pix": "Pagamento co Pix",
   "billing-field-pix-key": "Ciave Pix",
-  "billing-field-town": "Sità"
+  "billing-field-town": "Sità",
+  "billing-method-fi-bank": "Còdeze a bare bancario fiłandeze"
 }

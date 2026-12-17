@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI-čujuhus",
   "billing-method-pix": "Pix-máksu",
   "billing-field-pix-key": "Pix-čoavdda",
-  "billing-field-town": "Gávpot"
+  "billing-field-town": "Gávpot",
+  "billing-method-fi-bank": "Suoma bánkko sárgokodá"
 }

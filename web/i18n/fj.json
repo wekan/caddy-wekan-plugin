@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Tikotiko ni UPI",
   "billing-method-pix": "Saumi ena Pix",
   "billing-field-pix-key": "Ki ni Pix",
-  "billing-field-town": "Koro"
+  "billing-field-town": "Koro",
+  "billing-method-fi-bank": "Barcode ni baqe ni Finilad"
 }

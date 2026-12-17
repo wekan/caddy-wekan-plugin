@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI ünvanı",
   "billing-method-pix": "Pix (Braziliya)",
   "billing-field-pix-key": "Pix açarı",
-  "billing-field-town": "Şəhər"
+  "billing-field-town": "Şəhər",
+  "billing-method-fi-bank": "Fin bank ştrix-kodu"
 }

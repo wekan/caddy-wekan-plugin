@@ -2362,5 +2362,6 @@
   "billing-field-vpa": "UPI చిరునామా",
   "billing-method-pix": "Pix చెల్లింపు",
   "billing-field-pix-key": "Pix కీ",
-  "billing-field-town": "పట్టణం"
+  "billing-field-town": "పట్టణం",
+  "billing-method-fi-bank": "ఫిన్లాండ్ బ్యాంక్ బార్‌కోడ్"
 }

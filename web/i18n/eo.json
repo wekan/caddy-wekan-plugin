@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI-adreso",
   "billing-method-pix": "Pix-pago",
   "billing-field-pix-key": "Pix-ŝlosilo",
-  "billing-field-town": "Urbo"
+  "billing-field-town": "Urbo",
+  "billing-method-fi-bank": "Finna banka strikodo"
 }

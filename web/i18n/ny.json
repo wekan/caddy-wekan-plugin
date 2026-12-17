@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adilesi ya UPI",
   "billing-method-pix": "Pix (malipiro a ku Brazil)",
   "billing-field-pix-key": "Kiyi ya Pix",
-  "billing-field-town": "Tawuni"
+  "billing-field-town": "Tawuni",
+  "billing-method-fi-bank": "Barcode ya banki ya ku Finland"
 }

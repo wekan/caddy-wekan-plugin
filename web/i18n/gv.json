@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Enmys UPI",
   "billing-method-pix": "Eeckey Pix",
   "billing-field-pix-key": "Iuchair Pix",
-  "billing-field-town": "Balley"
+  "billing-field-town": "Balley",
+  "billing-method-fi-bank": "Barrchod banc Finnlynn"
 }

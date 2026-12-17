@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adresă UPI",
   "billing-method-pix": "Plată Pix",
   "billing-field-pix-key": "Cheie Pix",
-  "billing-field-town": "Localitate"
+  "billing-field-town": "Localitate",
+  "billing-method-fi-bank": "Cod de bare bancar finlandez"
 }

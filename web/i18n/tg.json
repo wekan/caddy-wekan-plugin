@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Суроғаи UPI",
   "billing-method-pix": "Пардохт бо Pix",
   "billing-field-pix-key": "Калиди Pix",
-  "billing-field-town": "Шаҳр"
+  "billing-field-town": "Шаҳр",
+  "billing-method-fi-bank": "Штрих-коди бонкии Финляндия"
 }

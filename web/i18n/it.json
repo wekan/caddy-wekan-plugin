@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Indirizzo UPI",
   "billing-method-pix": "Pagamento Pix",
   "billing-field-pix-key": "Chiave Pix",
-  "billing-field-town": "Città"
+  "billing-field-town": "Città",
+  "billing-method-fi-bank": "Codice a barre bancario finlandese"
 }

@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI-adres",
   "billing-method-pix": "Maks Pixal",
   "billing-field-pix-key": "Pix-avadim",
-  "billing-field-town": "Lidn"
+  "billing-field-town": "Lidn",
+  "billing-method-fi-bank": "Suomen bankan štrihkod"
 }

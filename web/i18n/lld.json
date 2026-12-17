@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adressa UPI",
   "billing-method-pix": "Pix (paiament brasilian)",
   "billing-field-pix-key": "Tlé Pix",
-  "billing-field-town": "Luech"
+  "billing-field-town": "Luech",
+  "billing-method-fi-bank": "Codesc a stanghetes bancar finlandeis"
 }

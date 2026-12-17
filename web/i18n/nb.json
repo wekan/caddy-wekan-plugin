@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI-adresse",
   "billing-method-pix": "Pix (brasiliansk betaling)",
   "billing-field-pix-key": "Pix-nøkkel",
-  "billing-field-town": "Poststed"
+  "billing-field-town": "Poststed",
+  "billing-method-fi-bank": "Finsk bankstrekkode"
 }

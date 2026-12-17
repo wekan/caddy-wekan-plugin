@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Indiritzu UPI",
   "billing-method-pix": "Pagamentu Pix",
   "billing-field-pix-key": "Crae Pix",
-  "billing-field-town": "Bidda"
+  "billing-field-town": "Bidda",
+  "billing-method-fi-bank": "Còdighe a barras bancàriu finlandesu"
 }

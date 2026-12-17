@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Chomlec'h UPI",
   "billing-method-pix": "Pix (Brazil)",
   "billing-field-pix-key": "Alc'hwez Pix",
-  "billing-field-town": "Kêr"
+  "billing-field-town": "Kêr",
+  "billing-method-fi-bank": "Barrennkod bank Finland"
 }

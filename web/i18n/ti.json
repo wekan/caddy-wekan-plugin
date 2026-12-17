@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "ኣድራሻ UPI",
   "billing-method-pix": "ክፍሊት ብ Pix",
   "billing-field-pix-key": "መፍትሕ Pix",
-  "billing-field-town": "ከተማ"
+  "billing-field-town": "ከተማ",
+  "billing-method-fi-bank": "ናይ ፊንላንድ ባንኪ ባርኮድ"
 }

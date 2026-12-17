@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Alamat UPI",
   "billing-method-pix": "Pambayaran Pix",
   "billing-field-pix-key": "Kunci Pix",
-  "billing-field-town": "Kutha"
+  "billing-field-town": "Kutha",
+  "billing-method-fi-bank": "Kode bar bank Finlandia"
 }

@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adreça UPI",
   "billing-method-pix": "Pix (pagament brasilian)",
   "billing-field-pix-key": "Clau Pix",
-  "billing-field-town": "Vila"
+  "billing-field-town": "Vila",
+  "billing-method-fi-bank": "Còdi de barras bancari finlandés"
 }

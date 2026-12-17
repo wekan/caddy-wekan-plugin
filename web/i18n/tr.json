@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI adresi",
   "billing-method-pix": "Pix ile ödeme",
   "billing-field-pix-key": "Pix anahtarı",
-  "billing-field-town": "Şehir"
+  "billing-field-town": "Şehir",
+  "billing-method-fi-bank": "Fin banka barkodu"
 }

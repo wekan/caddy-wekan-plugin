@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI adrese",
   "billing-method-pix": "Pix (Brazīlijas maksājums)",
   "billing-field-pix-key": "Pix atslēga",
-  "billing-field-town": "Pilsēta"
+  "billing-field-town": "Pilsēta",
+  "billing-method-fi-bank": "Somijas bankas svītrkods"
 }

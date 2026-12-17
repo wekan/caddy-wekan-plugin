@@ -2408,5 +2408,6 @@
   "billing-field-vpa": "UPI-Adresse",
   "billing-method-pix": "Pix-Zahlung",
   "billing-field-pix-key": "Pix-Schlüssel",
-  "billing-field-town": "Ort"
+  "billing-field-town": "Ort",
+  "billing-method-fi-bank": "Finnischer Bank-Barcode"
 }

@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Cyfeiriad UPI",
   "billing-method-pix": "Taliad Pix",
   "billing-field-pix-key": "Allwedd Pix",
-  "billing-field-town": "Tref"
+  "billing-field-town": "Tref",
+  "billing-method-fi-bank": "Cod bar banc o'r Ffindir"
 }

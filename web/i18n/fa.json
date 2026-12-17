@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "نشانی UPI",
   "billing-method-pix": "پرداخت با Pix",
   "billing-field-pix-key": "کلید Pix",
-  "billing-field-town": "شهر"
+  "billing-field-town": "شهر",
+  "billing-method-fi-bank": "بارکد بانکی فنلاند"
 }

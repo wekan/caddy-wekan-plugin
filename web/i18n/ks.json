@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI پتہٕ",
   "billing-method-pix": "Pix ادایگی",
   "billing-field-pix-key": "Pix کُنٛز",
-  "billing-field-town": "شہر"
+  "billing-field-town": "شہر",
+  "billing-method-fi-bank": "فِنِش بینک بارکوڈ"
 }

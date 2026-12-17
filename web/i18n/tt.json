@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI адресы",
   "billing-method-pix": "Pix белән түләү",
   "billing-field-pix-key": "Pix ачкычы",
-  "billing-field-town": "Шәһәр"
+  "billing-field-town": "Шәһәр",
+  "billing-method-fi-bank": "Финляндия банк штрих-коды"
 }

@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI-adres",
   "billing-method-pix": "Pix-betelling",
   "billing-field-pix-key": "Pix-kaai",
-  "billing-field-town": "Plak"
+  "billing-field-town": "Plak",
+  "billing-method-fi-bank": "Finske bankbarkoade"
 }

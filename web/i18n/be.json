@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Адрас UPI",
   "billing-method-pix": "Pix (Бразілія)",
   "billing-field-pix-key": "Ключ Pix",
-  "billing-field-town": "Горад"
+  "billing-field-town": "Горад",
+  "billing-method-fi-bank": "Фінскі банкаўскі штрых-код"
 }

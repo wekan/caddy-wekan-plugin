@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Idilesi ye-UPI",
   "billing-method-pix": "Hlawula nge-Pix",
   "billing-field-pix-key": "Isitshixo se-Pix",
-  "billing-field-town": "Idolophu"
+  "billing-field-town": "Idolophu",
+  "billing-method-fi-bank": "Ibhakhowudi yebhanki yaseFinland"
 }

@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Alamat UPI",
   "billing-method-pix": "Pix (Brasil)",
   "billing-field-pix-key": "Kunci Pix",
-  "billing-field-town": "Kuta"
+  "billing-field-town": "Kuta",
+  "billing-method-fi-bank": "Kode garéh bank Finlandia"
 }

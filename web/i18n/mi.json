@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Wāhitau UPI",
   "billing-method-pix": "Pix (utu o Parīhi)",
   "billing-field-pix-key": "Kī Pix",
-  "billing-field-town": "Tāone"
+  "billing-field-town": "Tāone",
+  "billing-method-fi-bank": "Waehere pae pēke o Finirana"
 }

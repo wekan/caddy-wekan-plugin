@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "عنوان UPI",
   "billing-method-pix": "Pix (البرازيل)",
   "billing-field-pix-key": "مفتاح Pix",
-  "billing-field-town": "المدينة"
+  "billing-field-town": "المدينة",
+  "billing-method-fi-bank": "الكود ديال البنك الفنلندي"
 }

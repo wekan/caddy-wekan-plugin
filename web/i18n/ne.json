@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI ठेगाना",
   "billing-method-pix": "पिक्स",
   "billing-field-pix-key": "Pix कुञ्जी",
-  "billing-field-town": "सहर"
+  "billing-field-town": "सहर",
+  "billing-method-fi-bank": "फिनिश बैंक बारकोड"
 }

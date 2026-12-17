@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Wahi UPI",
   "billing-method-pix": "Uku Pix",
   "billing-field-pix-key": "Kī Pix",
-  "billing-field-town": "Kūlanakauhale"
+  "billing-field-town": "Kūlanakauhale",
+  "billing-method-fi-bank": "Kaha helu panakō Finilana"
 }

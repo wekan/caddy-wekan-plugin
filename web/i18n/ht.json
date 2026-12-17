@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adrès UPI",
   "billing-method-pix": "Peman Pix",
   "billing-field-pix-key": "Kle Pix",
-  "billing-field-town": "Vil"
+  "billing-field-town": "Vil",
+  "billing-method-fi-bank": "Kòd ba bank Fenlandè"
 }

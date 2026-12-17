@@ -2403,5 +2403,6 @@
   "billing-field-vpa": "UPI 地址",
   "billing-method-pix": "Pix 支付",
   "billing-field-pix-key": "Pix 密钥",
-  "billing-field-town": "城市"
+  "billing-field-town": "城市",
+  "billing-method-fi-bank": "芬兰银行条形码"
 }

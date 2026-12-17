@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Alamat UPI",
   "billing-method-pix": "Pix (pembayaran Brazil)",
   "billing-field-pix-key": "Kunci Pix",
-  "billing-field-town": "Bandar"
+  "billing-field-town": "Bandar",
+  "billing-method-fi-bank": "Kod bar bank Finland"
 }

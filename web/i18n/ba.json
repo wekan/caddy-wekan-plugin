@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI адресы",
   "billing-method-pix": "Pix (Бразилия)",
   "billing-field-pix-key": "Pix асҡысы",
-  "billing-field-town": "Ҡала"
+  "billing-field-town": "Ҡала",
+  "billing-method-fi-bank": "Финляндия банкы штрих-коды"
 }

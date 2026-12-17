@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI-adres",
   "billing-method-pix": "Betalen met Pix",
   "billing-field-pix-key": "Pix-sleutel",
-  "billing-field-town": "Gemeente"
+  "billing-field-town": "Gemeente",
+  "billing-method-fi-bank": "Finse bankstreepjescode"
 }

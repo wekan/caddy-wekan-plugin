@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adiresy UPI",
   "billing-method-pix": "Pix (fandoavana breziliana)",
   "billing-field-pix-key": "Fanalahidy Pix",
-  "billing-field-town": "Tanàna"
+  "billing-field-town": "Tanàna",
+  "billing-method-fi-bank": "Kaody bara banky finlandey"
 }

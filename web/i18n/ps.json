@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "د UPI پته",
   "billing-method-pix": "پېکس",
   "billing-field-pix-key": "د Pix کیلي",
-  "billing-field-town": "ښار"
+  "billing-field-town": "ښار",
+  "billing-method-fi-bank": "د فنلنډ د بانک بارکوډ"
 }

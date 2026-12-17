@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adressa UPI",
   "billing-method-pix": "Pajament Pix",
   "billing-field-pix-key": "Clav Pix",
-  "billing-field-town": "Lieu"
+  "billing-field-town": "Lieu",
+  "billing-method-fi-bank": "Code a stangas bancar finlandais"
 }

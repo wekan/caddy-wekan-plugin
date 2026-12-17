@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "ที่อยู่ UPI",
   "billing-method-pix": "ชำระด้วย Pix",
   "billing-field-pix-key": "คีย์ Pix",
-  "billing-field-town": "เมือง"
+  "billing-field-town": "เมือง",
+  "billing-method-fi-bank": "บาร์โค้ดธนาคารฟินแลนด์"
 }

@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI дареги",
   "billing-method-pix": "Pix төлөмү",
   "billing-field-pix-key": "Pix ачкычы",
-  "billing-field-town": "Шаар"
+  "billing-field-town": "Шаар",
+  "billing-method-fi-bank": "Финляндия банкынын штрихкоду"
 }

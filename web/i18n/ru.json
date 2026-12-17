@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Адрес UPI",
   "billing-method-pix": "Оплата Pix",
   "billing-field-pix-key": "Ключ Pix",
-  "billing-field-town": "Город"
+  "billing-field-town": "Город",
+  "billing-method-fi-bank": "Финский банковский штрихкод"
 }

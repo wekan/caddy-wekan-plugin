@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI հասցե",
   "billing-method-pix": "Pix վճարում",
   "billing-field-pix-key": "Pix բանալի",
-  "billing-field-town": "Քաղաք"
+  "billing-field-town": "Քաղաք",
+  "billing-method-fi-bank": "Ֆինլանդական բանկային շտրիխ կոդ"
 }

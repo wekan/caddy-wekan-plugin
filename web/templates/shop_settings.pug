@@ -190,6 +190,25 @@
             | {{t $.L "billing-field-name"}}
             input(type="text", name="upiName", maxlength="99", value="{{.UPIName}}")
       fieldset
+        legend {{t $.L "billing-method-fi-bank"}}
+        p
+          input(type="hidden", name="fiBankEnabledPresent", value="1")
+          label
+            | <input type="checkbox" name="fiBankEnabled" value="1" {{if .FiBankEnabled}}checked{{end}}>
+            | {{t $.L "active"}}
+        p
+          label
+            | {{t $.L "billing-field-name"}}
+            input(type="text", name="fiBankName", maxlength="70", value="{{.FiBankName}}")
+        p
+          label
+            | {{t $.L "billing-field-iban"}}
+            input(type="text", name="fiBankIBAN", dir="ltr", maxlength="42", value="{{.FiBankIBAN}}")
+        p
+          label
+            | {{t $.L "billing-field-bic"}}
+            input(type="text", name="fiBankBIC", dir="ltr", maxlength="14", value="{{.FiBankBIC}}")
+      fieldset
         legend SEPA
         p
           input(type="hidden", name="sepaEnabledPresent", value="1")

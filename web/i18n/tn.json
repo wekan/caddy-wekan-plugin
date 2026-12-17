@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Aterese ya UPI",
   "billing-method-pix": "Tuelo ka Pix",
   "billing-field-pix-key": "Senotlolo sa Pix",
-  "billing-field-town": "Toropo"
+  "billing-field-town": "Toropo",
+  "billing-method-fi-bank": "Khoutubara ya banka ya Finland"
 }

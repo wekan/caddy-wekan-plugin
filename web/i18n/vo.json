@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Ladet UPI",
   "billing-method-pix": "Pelön me Pix",
   "billing-field-pix-key": "Kik Pix",
-  "billing-field-town": "Zif"
+  "billing-field-town": "Zif",
+  "billing-method-fi-bank": "Strigakod banka Suomänik"
 }

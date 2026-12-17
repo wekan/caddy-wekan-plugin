@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI منزیلی",
   "billing-method-pix": "Pix بیلن تۉلاو",
   "billing-field-pix-key": "Pix کلیتی",
-  "billing-field-town": "شهر"
+  "billing-field-town": "شهر",
+  "billing-method-fi-bank": "فینلندیه بانک شتریخ-کادی"
 }

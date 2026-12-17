@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI-adres",
   "billing-method-pix": "Pix (Braziliaanse betaling)",
   "billing-field-pix-key": "Pix-sleutel",
-  "billing-field-town": "Plaats"
+  "billing-field-town": "Plaats",
+  "billing-method-fi-bank": "Finse bankbarcode"
 }

@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI-adres",
   "billing-method-pix": "Pix-betaling",
   "billing-field-pix-key": "Pix-sleutel",
-  "billing-field-town": "Dorp"
+  "billing-field-town": "Dorp",
+  "billing-method-fi-bank": "Finse bankstrepieskode"
 }

@@ -159,6 +159,19 @@ func TestShopSEPAPayload(t *testing.T) {
 	}
 }
 
+func TestShopFinnishCode(t *testing.T) {
+	const iban = "FI7944052020036082"
+	if got := shopFinnishCode(iban, "4883.15", "868516259619897", "fi"); got != "479440520200360820048831500000000868516259619897000000" {
+		t.Fatal(got)
+	}
+	if got := shopFinnishCode(iban, "1000000.00", "RF18539007547034", "rf"); got != "579440520200360820000000018000000000539007547034000000" {
+		t.Fatal(got)
+	}
+	if shopFinnishCode(iban, "1.00", "1232", "no") != "" {
+		t.Fatal("foreign reference")
+	}
+}
+
 func TestShopPixPayload(t *testing.T) {
 	method := bson.M{"key": "123e4567-e12b-12d1-a456-426655440000", "name": "Fulano de Tal", "city": "BRASILIA"}
 	const want = "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D"

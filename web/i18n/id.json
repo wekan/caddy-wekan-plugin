@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Alamat UPI",
   "billing-method-pix": "Pembayaran Pix",
   "billing-field-pix-key": "Kunci Pix",
-  "billing-field-town": "Kota"
+  "billing-field-town": "Kota",
+  "billing-method-fi-bank": "Kode batang bank Finlandia"
 }

@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI ئادرېسى",
   "billing-method-pix": "Pix بىلەن تۆلەش",
   "billing-field-pix-key": "Pix ئاچقۇچى",
-  "billing-field-town": "شەھەر"
+  "billing-field-town": "شەھەر",
+  "billing-method-fi-bank": "فىنلاندىيە بانكا تاياقچە كودى"
 }

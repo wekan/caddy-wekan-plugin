@@ -158,6 +158,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 	pixEnabled := pixIndex < 0 || asM(shopPaymentMethods(settings)[pixIndex])["enabled"] != false
 	upiIndex, upi := shopEditableMethod(shopPaymentMethods(settings), "upi")
 	upiEnabled := upiIndex < 0 || asM(shopPaymentMethods(settings)[upiIndex])["enabled"] != false
+	fiBankIndex, fiBank := shopEditableMethod(shopPaymentMethods(settings), "fi-bank")
+	fiBankEnabled := fiBankIndex < 0 || asM(shopPaymentMethods(settings)[fiBankIndex])["enabled"] != false
 	sepaIndex, sepa := shopEditableMethod(shopPaymentMethods(settings), "sepa")
 	sepaEnabled := sepaIndex < 0 || asM(shopPaymentMethods(settings)[sepaIndex])["enabled"] != false
 	swishIndex, swish := shopEditableMethod(shopPaymentMethods(settings), "swish")
@@ -548,6 +550,42 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			}
 			set["shopSettings.paymentMethods"] = methods
 		}
+		if r.PostForm.Has("fiBankIBAN") {
+			name, valid := shopContactField(r.PostForm.Get("fiBankName"), 70, false)
+			iban := normalizeShopBankCode(r.PostForm.Get("fiBankIBAN"))
+			bic := normalizeShopBankCode(r.PostForm.Get("fiBankBIC"))
+			remove := name == "" && iban == "" && bic == ""
+			method := bson.M{"type": "fi-bank", "name": name, "iban": iban, "bic": bic}
+			// Reserve room for the maximum amount and the full checkout order ID.
+			if !valid || (!remove && !shopFinnishIBAN(iban)) || (!remove && shopSEPAPayload(method, "999999999.99", "EUR", strings.Repeat("0", 32), "") == "") {
+				http.Error(w, "Invalid Finnish bank payment details", http.StatusBadRequest)
+				return
+			}
+			methods, updated := set["shopSettings.paymentMethods"].(bson.A)
+			if !updated {
+				methods = slices.Clone(shopPaymentMethods(settings))
+			}
+			index, _ := shopEditableMethod(methods, "fi-bank")
+			if r.PostForm.Has("fiBankEnabledPresent") {
+				fiBankEnabled = r.PostForm.Get("fiBankEnabled") == "1"
+			}
+			switch {
+			case remove && index >= 0:
+				methods = slices.Delete(methods, index, index+1)
+			case !remove && index >= 0:
+				entry := asM(methods[index])
+				entry["method"], entry["enabled"] = method, fiBankEnabled
+				methods[index] = entry
+			case !remove:
+				if len(methods) >= 20 {
+					http.Error(w, "Too many Shop payment methods", http.StatusBadRequest)
+					return
+				}
+				methods = append(methods, bson.M{"id": randomID(), "enabled": fiBankEnabled, "method": method})
+			}
+			set["shopSettings.paymentMethods"] = methods
+		}
+
 		if r.PostForm.Has("sepaIBAN") {
 			name, valid := shopContactField(r.PostForm.Get("sepaName"), 70, false)
 			iban := normalizeShopBankCode(r.PostForm.Get("sepaIBAN"))
@@ -622,7 +660,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		"Pickers": pickers, "Lists": listOptions, "Labels": labelOptions, "OrderLists": orderLists,
 		"ConfirmationEmail": settings["confirmationEmail"] != false,
 		"ManualMethods":     manual,
-		"SEPAName":          strOf(sepa["name"]), "SEPAIBAN": strOf(sepa["iban"]), "SEPABIC": strOf(sepa["bic"]), "SEPAEnabled": sepaEnabled,
+		"FiBankName":        strOf(fiBank["name"]), "FiBankIBAN": strOf(fiBank["iban"]), "FiBankBIC": strOf(fiBank["bic"]), "FiBankEnabled": fiBankEnabled,
+		"SEPAName": strOf(sepa["name"]), "SEPAIBAN": strOf(sepa["iban"]), "SEPABIC": strOf(sepa["bic"]), "SEPAEnabled": sepaEnabled,
 		"PixKey": strOf(pix["key"]), "PixName": strOf(pix["name"]), "PixCity": strOf(pix["city"]), "PixEnabled": pixEnabled,
 		"UPIVPA": strOf(upi["vpa"]), "UPIName": strOf(upi["name"]), "UPIEnabled": upiEnabled,
 		"SwishPayee": strOf(swish["payee"]), "SwishEnabled": swishEnabled,

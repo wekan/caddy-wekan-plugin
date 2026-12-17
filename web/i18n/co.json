@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Indirizzu UPI",
   "billing-method-pix": "Pagamentu Pix",
   "billing-field-pix-key": "Chjave Pix",
-  "billing-field-town": "Cità"
+  "billing-field-town": "Cità",
+  "billing-method-fi-bank": "Codice à barre bancariu finlandese"
 }

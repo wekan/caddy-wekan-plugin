@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Adresã UPI",
   "billing-method-pix": "Plãtiri Pix",
   "billing-field-pix-key": "Clidã Pix",
-  "billing-field-town": "Hoarã"
+  "billing-field-town": "Hoarã",
+  "billing-method-fi-bank": "Codu cu bari a bancãljei finlandezã"
 }

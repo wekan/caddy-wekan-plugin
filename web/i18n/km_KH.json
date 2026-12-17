@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "អាសយដ្ឋាន UPI",
   "billing-method-pix": "ការបង់ប្រាក់ Pix",
   "billing-field-pix-key": "កូនសោ Pix",
-  "billing-field-town": "ទីក្រុង"
+  "billing-field-town": "ទីក្រុង",
+  "billing-method-fi-bank": "បាកូដធនាគារហ្វាំងឡង់"
 }

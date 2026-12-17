@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Διεύθυνση UPI",
   "billing-method-pix": "Πληρωμή με Pix",
   "billing-field-pix-key": "Κλειδί Pix",
-  "billing-field-town": "Πόλη"
+  "billing-field-town": "Πόλη",
+  "billing-method-fi-bank": "Φινλανδικός τραπεζικός γραμμωτός κώδικας"
 }

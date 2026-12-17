@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI helbidea",
   "billing-method-pix": "Pix bidezko ordainketa",
   "billing-field-pix-key": "Pix gakoa",
-  "billing-field-town": "Herria"
+  "billing-field-town": "Herria",
+  "billing-method-fi-bank": "Finlandiako banku-barra-kodea"
 }

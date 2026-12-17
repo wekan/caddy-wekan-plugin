@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Ikheli le-UPI",
   "billing-method-pix": "Khokha nge-Pix",
   "billing-field-pix-key": "Ukhiye we-Pix",
-  "billing-field-town": "Idolobha"
+  "billing-field-town": "Idolobha",
+  "billing-method-fi-bank": "Ibhakhodi yebhange laseFinland"
 }

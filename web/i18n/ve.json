@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Ḓiresi ya UPI",
   "billing-method-pix": "Mbadelo nga Pix",
   "billing-field-pix-key": "Khiyi ya Pix",
-  "billing-field-town": "Ḓorobo"
+  "billing-field-town": "Ḓorobo",
+  "billing-method-fi-bank": "Khoudu ya bara ya bannga ya Finland"
 }

@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI-adresa",
   "billing-method-pix": "Pix-płaćenje",
   "billing-field-pix-key": "Pix-kluč",
-  "billing-field-town": "Město"
+  "billing-field-town": "Město",
+  "billing-method-fi-bank": "Finski bankowy smužkowy kod"
 }

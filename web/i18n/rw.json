@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "Aderese ya UPI",
   "billing-method-pix": "Kwishyura na Pix",
   "billing-field-pix-key": "Urufunguzo rwa Pix",
-  "billing-field-town": "Umujyi"
+  "billing-field-town": "Umujyi",
+  "billing-method-fi-bank": "Kode y'imirongo ya banki yo muri Finilande"
 }

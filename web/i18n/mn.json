@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI хаяг",
   "billing-method-pix": "Pix (Бразилын төлбөр)",
   "billing-field-pix-key": "Pix түлхүүр",
-  "billing-field-town": "Хот"
+  "billing-field-town": "Хот",
+  "billing-method-fi-bank": "Финландын банкны зураасан код"
 }

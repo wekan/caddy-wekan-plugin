@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI salgysy",
   "billing-method-pix": "Pix bilen töleg",
   "billing-field-pix-key": "Pix açary",
-  "billing-field-town": "Şäher"
+  "billing-field-town": "Şäher",
+  "billing-method-fi-bank": "Finlýandiýanyň bank ştrih-kody"
 }

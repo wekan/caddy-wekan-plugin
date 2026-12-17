@@ -2463,5 +2463,6 @@
   "billing-field-vpa": "UPI-najugaq",
   "billing-method-pix": "Pix-imik akiliineq",
   "billing-field-pix-key": "Pix-imut tuuttaat",
-  "billing-field-town": "Illoqarfik"
+  "billing-field-town": "Illoqarfik",
+  "billing-method-fi-bank": "Finlandimi aningaaserivimmi stregkode"
 }

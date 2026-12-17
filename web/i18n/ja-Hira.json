@@ -2379,5 +2379,6 @@
   "billing-field-vpa": "UPI アドレス",
   "billing-method-pix": "Pix けっさい",
   "billing-field-pix-key": "Pix キー",
-  "billing-field-town": "しくちょうそん"
+  "billing-field-town": "しくちょうそん",
+  "billing-method-fi-bank": "フィンランドの ぎんこう バーコード"
 }
