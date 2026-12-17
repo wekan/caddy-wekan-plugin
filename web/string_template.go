@@ -1031,8 +1031,8 @@ func preferRunLength(a, b, p, q, lo, hi int, lazy, outerLazy bool) bool {
 // are matched at each candidate boundary. Resolve captures only at the chosen boundary.
 var repeatedRunPrefix = regexp.MustCompile(strings.Replace(strings.TrimSuffix(boundedTemplateGroup.String(), "$"), "(.*)", "(.*?)", 1) + "(.*)$")
 
-// Composite blocks can be walked without backtracking when every
-// variable term ends at a mandatory character it cannot consume.
+// Composite blocks can be walked without backtracking when a mandatory
+// delimiter ends each variable span. RE2 resolves overlap inside the span.
 func templateCompositeRun(value, pattern, prefix, repl string, global bool) (string, bool) {
 	body, anchored := strings.CutPrefix(pattern, "^")
 	g := repeatedRunPrefix.FindStringSubmatch(body)
@@ -1059,6 +1059,14 @@ func templateCompositeRun(value, pattern, prefix, repl string, global bool) (str
 			for _, child := range r.Sub {
 				flatten(child)
 			}
+		case syntax.OpLiteral:
+			// The parser merges adjacent literals. Each scalar can
+			// independently delimit the preceding variable span.
+			for i := range r.Rune {
+				scalar := *r
+				scalar.Rune = r.Rune[i : i+1]
+				terms = append(terms, &scalar)
+			}
 		case syntax.OpCapture:
 			flatten(r.Sub[0])
 		default:
@@ -1069,7 +1077,7 @@ func templateCompositeRun(value, pattern, prefix, repl string, global bool) (str
 	if len(terms) < 2 {
 		return "", false
 	}
-	var pending *regexp.Regexp
+	var pending []*regexp.Regexp
 	work := 1000000
 	for _, term := range terms {
 		unit := term
@@ -1096,23 +1104,32 @@ func templateCompositeRun(value, pattern, prefix, repl string, global bool) (str
 		if err != nil {
 			return "", false
 		}
-		if pending != nil {
-			if optional {
-				return "", false
-			}
-			for _, r := range value {
-				work--
-				if work < 0 || (pending.MatchString(string(r)) && matcher.MatchString(string(r))) {
-					return "", false
+		if len(pending) > 0 && !optional {
+			separate := true
+			for _, earlier := range pending {
+				for _, r := range value {
+					work--
+					if work < 0 {
+						return "", false
+					}
+					if earlier.MatchString(string(r)) && matcher.MatchString(string(r)) {
+						separate = false
+						break
+					}
+				}
+				if !separate {
+					break
 				}
 			}
+			if separate {
+				pending = nil
+			}
 		}
-		pending = nil
-		if variable {
-			pending = matcher
+		if variable || len(pending) > 0 {
+			pending = append(pending, matcher)
 		}
 	}
-	if pending != nil {
+	if len(pending) > 0 {
 		return "", false
 	}
 	block, err := regexp.Compile(prefix + "^(" + g[1] + g[2] + ")")

@@ -1634,6 +1634,32 @@ func TestTemplateRegexGlobalCompositeRuns(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexAmbiguousCompositeRuns(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{"aa1aaaa2!", "(?<pair>(?<letter>a+)a+[0-9]){1,99999}!", "[aaaa2/aaa]"},
+		{"aa1aaaa2!", "(?<pair>(?<letter>a+?)a+[0-9]){1,99999}!", "[aaaa2/a]"},
+		{"aa1aaa2", "(?<pair>(?<letter>a*?)a+[0-9]){1,99999}", "[aaa2/]"},
+		{"abcd-efghi-!xyz-", "(?<pair>(?<letter>[a-z]+)[a-z]{2}-){1,99999}", "[efghi-/efg]![xyz-/x]"},
+		{"aaa", "(?<pair>(?<letter>a+)a+[0-9]){1,99999}", "aaa"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "g", "[$<pair>/$<letter>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s: got %.50q (%t)", tc.pattern, got, ok)
+		}
+	}
+}
+
+func TestTemplateRegexCompositeLiteralRuns(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{"aaa-aaaaa-", "(?<pair>(?<letter>a+)aa-){1,99999}", "[aaaaa-/aaa]"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "g", "[$<pair>/$<letter>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s: got %.50q (%t)", tc.pattern, got, ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteBranchSearch(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
 		{strings.Repeat("a", 3602) + "!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "aa[/aaa]"},
