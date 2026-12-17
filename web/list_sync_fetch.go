@@ -52,7 +52,7 @@ func (s *Server) methodRepositoryIssuePage(r *http.Request, u *User, args []json
 	src := list.Source
 	var issue string
 	if len(args) == 4 {
-		if json.Unmarshal(args[3], &issue) != nil || issue == "" || (src.Type != "asana" && (!src.Comments || !githubIssueNumber.MatchString(issue))) {
+		if json.Unmarshal(args[3], &issue) != nil || issue == "" || (!taskHierarchy(src.Type) && (!src.Comments || !githubIssueNumber.MatchString(issue))) {
 			return nil, denied
 		}
 	}
@@ -99,6 +99,41 @@ func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter stri
 	var path string
 	header, auth := "Authorization", "token "+token
 	switch kind {
+	case "todoistapi":
+		if !todoistTarget.MatchString(project) || filter != "" || len(issue) > 4096 {
+			return nil, invalid
+		}
+		id, section, _ := strings.Cut(project, "/")
+		path = "/api/v1/"
+		switch page {
+		case 1:
+			if issue != "" {
+				return nil, invalid
+			}
+			path += "projects/" + id
+		case 2:
+			path += "sections?limit=200&project_id=" + id
+		case 3:
+			path += "tasks?limit=200&project_id=" + id
+			if section != "" {
+				path += "&section_id=" + section
+			}
+		case 4:
+			if !slices.Contains(fields, "todoistPeople") {
+				return nil, invalid
+			}
+			path += "projects/" + id + "/collaborators?limit=200"
+		default:
+			return nil, invalid
+		}
+		if issue != "" {
+			path += "&cursor=" + url.QueryEscape(issue)
+		}
+		body, err := repositoryGet(ctx, origin+path, "Authorization", "Bearer "+token)
+		if err != nil || !json.Valid(body) {
+			return nil, invalid
+		}
+		return body, nil
 	case "asana":
 		// Select a fixed collection. A cursor is opaque data, never a URL.
 		if !asanaTarget.MatchString(project) || filter != "" || len(issue) > 4129 {

@@ -5756,11 +5756,12 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     summary.hidden = !settings || !settings.type;
     document.querySelector('.js-pop-over .js-list-sync-none').hidden = !summary.hidden;
     var editor = document.querySelector('.js-pop-over .js-github-sync');
-    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo', 'ticktickapi', 'asana'].includes(settings.type) && (settings.public === 'true' || settings.private === 'true')))) {
+    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo', 'ticktickapi', 'asana', 'todoistapi'].includes(settings.type) && (settings.public === 'true' || settings.private === 'true')))) {
       editor.hidden = settings.private === 'true';
       editor.dataset.private = settings.private;
       editor.dataset.list = menuList.dataset.list;
       editor.dataset.revision = settings.revision;
+      if (settings.type === 'todoistapi') editor.elements.provider.add(new Option('Todoist', settings.type));
       if (settings.type === 'asana') editor.elements.provider.add(new Option('Asana', settings.type));
       if (settings.type === 'ticktickapi') editor.elements.provider.add(new Option('TickTick', settings.type));
       editor.elements.provider.value = settings.type || 'github';
@@ -5823,7 +5824,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.elements.enabled.checked = settings.enabled !== 'false';
     }
     if (summary.hidden) return;
-    summary.querySelector('.js-list-sync-type').textContent = settings.type === 'ticktickapi' ? 'TickTick' : settings.type === 'asana' ? 'Asana' : settings.type;
+    summary.querySelector('.js-list-sync-type').textContent = settings.type === 'ticktickapi' ? 'TickTick' : settings.type === 'asana' ? 'Asana' : settings.type === 'todoistapi' ? 'Todoist' : settings.type;
     summary.querySelector('.js-list-sync-project-key').textContent = settings.project;
     summary.querySelector('.js-list-sync-enabled').checked = settings.enabled !== 'false';
     var stop = summary.querySelector('.js-list-sync-clear');
@@ -5951,7 +5952,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       throw new Error('Too many Asana pages');
     }
     if (section && !(await collection(2)).has(section)) throw new Error('Missing Asana section');
-    var tasks = new Map(), selected = new Map(), listed = new Map();
+    var selected = new Map(), listed = new Map();
     function membership(task) {
       var matches = (task.memberships ?? []).filter(item => item?.project?.gid === project);
       if (matches.length > 1) throw new Error('Ambiguous Asana membership');
@@ -5978,12 +5979,17 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         }
       }
     }
+    return orderedTasks(selected, subtasks, asanaDates);
+  }
+
+  function orderedTasks(selected, subtasks, dates) {
+    var tasks = new Map();
     // Import parents first, even when the project page listed a child first.
     var ordered = new Set();
     for (var row of selected.values()) {
       var chain = new Set();
       while (row && !ordered.has(row)) {
-        if (chain.has(row)) throw new Error('Cyclic Asana hierarchy');
+        if (chain.has(row)) throw new Error('Cyclic task hierarchy');
         chain.add(row);
         row = subtasks && selected.get(row.parent?.gid);
       }
@@ -5991,20 +5997,88 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     }
     for (var task of ordered) {
       if (typeof task.name !== 'string' || !task.name.trim() || typeof task.completed !== 'boolean' ||
-          (task.notes != null && typeof task.notes !== 'string')) throw new Error('Invalid Asana task');
+          (task.notes != null && typeof task.notes !== 'string')) throw new Error('Invalid task');
       tasks.set(task.gid, { number: task.gid, title: task.name, body: task.notes || '',
-        state: task.completed ? 'closed' : 'open', taskFields: asanaDates(task),
+        state: task.completed ? 'closed' : 'open', taskFields: dates(task),
         assignee: task.assignee });
       if (subtasks) {
         var fields = tasks.get(task.gid).taskFields;
-        if (task.parent === null) fields.asanaParent = 'none';
-        else if (selected.has(task.parent?.gid)) fields.asanaParent = task.parent.gid;
+        if (task.parent === null) fields.taskParent = '-';
+        else if (selected.has(task.parent?.gid)) fields.taskParent = task.parent.gid;
       }
     }
     return tasks;
   }
 
+  function todoistDates(task) {
+    function date(value, timed) {
+      if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\d/.test(value)) throw new Error('Invalid Todoist date');
+      var day = value.slice(0, 10);
+      var midnight = Date.parse(day);
+      if (!Number.isFinite(midnight) || !new Date(midnight).toISOString().startsWith(day)) throw new Error('Invalid Todoist day');
+      if (day === value) return String(midnight);
+      if (!timed || !/^T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)?$/.test(value.slice(10))) throw new Error('Invalid Todoist time');
+      return String(/(?:Z|[+-]\d\d:\d\d)$/.test(value) ? Date.parse(value) : midnight);
+    }
+    var fields = {};
+    if (task.deadline === undefined) return fields;
+    var scheduled = task.due == null ? 'clear' : date(task.due.datetime ?? task.due.date, true);
+    if (task.deadline !== null) {
+      fields.dueDate = date(task.deadline?.date, false);
+      if (task.due !== undefined) fields.startDate = scheduled;
+    } else {
+      fields.startDate = 'clear';
+      if (task.due !== undefined) fields.dueDate = scheduled;
+    }
+    return fields;
+  }
+
+  async function todoistTasks(key, request, settings) {
+    var [project, section] = key.split('/');
+    var info = await request(1);
+    if (info?.id !== project || info.is_archived || info.is_deleted) throw new Error('Invalid Todoist project');
+    async function collection(kind) {
+      var rows = new Map(), seen = new Set(), cursor;
+      for (var i = 0; i < 200; i++) {
+        var result = await request(kind, cursor);
+        if (!Array.isArray(result?.results) || result.results.length > 200) throw new Error('Invalid Todoist page');
+        for (var row of result.results) {
+          if (typeof row?.id !== 'string' || !/^[a-zA-Z0-9]{1,128}$/.test(row.id) || rows.has(row.id) ||
+              rows.size >= 20000 || (kind !== 4 && row.project_id !== project) ||
+              (section && kind === 3 && row.section_id !== section)) throw new Error('Invalid Todoist item');
+          rows.set(row.id, row);
+        }
+        cursor = result.next_cursor;
+        if (cursor === null) return rows;
+        if (typeof cursor !== 'string' || !cursor || cursor.length > 4096 || seen.has(cursor)) throw new Error('Invalid Todoist cursor');
+        seen.add(cursor);
+      }
+      throw new Error('Too many Todoist pages');
+    }
+    if (section) {
+      var target = (await collection(2)).get(section);
+      if (!target || target.is_deleted || target.is_archived) throw new Error('Missing Todoist section');
+    }
+    var selected = new Map(), profiles;
+    for (var task of (await collection(3)).values()) {
+      if (task.is_deleted) continue;
+      if (settings.people === 'true' && task.responsible_uid && !profiles) profiles = await collection(4);
+      selected.set(task.id, { gid: task.id, name: task.content, notes: task.description,
+        completed: task.checked ?? false, deadline: task.deadline, due: task.due,
+        parent: task.parent_id === null ? null : { gid: task.parent_id },
+        assignee: task.responsible_uid === null || task.responsible_uid === '' ? null : profiles?.get(task.responsible_uid) });
+    }
+    return orderedTasks(selected, settings.subtasks === 'true', todoistDates);
+  }
+
   async function publicRepositoryIssues(provider, project, filter, signal, saved) {
+    if (provider === 'todoistapi') {
+      if (!saved) throw new Error('Missing Todoist credential');
+      return todoistTasks(project, function (kind, cursor) {
+        page = kind;
+        return read('', cursor);
+      }, saved.settings);
+    }
     if (provider === 'asana') {
       if (!saved) throw new Error('Missing Asana credential');
       return asanaTasks(project, function (kind, offset) {
@@ -6133,7 +6207,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     return Number.isFinite(stamp) && stamp >= 0 && stamp < 253402300800000 ? String(stamp) : '';
   }
   async function repositoryAssigneeEmails(issue, profiles, provider, authenticated) {
-    if (provider === 'asana') {
+    if (provider === 'asana' || provider === 'todoistapi') {
       if (issue.assignee === null) return '[]';
       var email = issue.assignee?.email;
       if (typeof email !== 'string' || !/^[^\s@]+@[^\s@]+$/.test(email.trim())) return '';
@@ -6382,7 +6456,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
             (issue.state === 'closed' && form.dataset.archive !== 'true'))) {
           comments = await repositoryComments(form, issue.number, collect);
         }
-        var emails = (issue.state === 'open' || form.elements.provider.value === 'asana') && form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value, form.dataset.private === 'true') : '';
+        var emails = (issue.state === 'open' || ['asana', 'todoistapi'].includes(form.elements.provider.value)) && form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value, form.dataset.private === 'true') : '';
         if (!form.isConnected) return;
         var response = await fetch(form.action.replace(/github-sync$/, 'github-issue'), {
           method: 'POST', credentials: 'same-origin',
@@ -6398,7 +6472,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
                 milestoneClosed: githubMilestoneDate(issue.milestone && issue.milestone.closed_at),
                 number: issue.number, reviewedCard: issue.reviewedCard || '', state: issue.state, title: issue.title, body: form.dataset.description === 'false' ? '' : issue.body || '' },
             form.dataset.sprint === 'true' ? gitlabSprint(issue.iteration) : {},
-            ['ticktickapi', 'asana'].includes(form.elements.provider.value) ? issue.taskFields : {}, choices))
+            ['ticktickapi', 'asana', 'todoistapi'].includes(form.elements.provider.value) ? issue.taskFields : {}, choices))
         });
         if (response.status === 409 && (response.headers.get('content-type') || '').includes('application/json')) {
           conflict = await response.json();

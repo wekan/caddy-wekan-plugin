@@ -122,10 +122,10 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 				case "description":
 					description = true
 				case "startDate", "dueDate", "dueComplete", "subtasks":
-					if field == "subtasks" && provider != "asana" {
+					if field == "subtasks" && !taskHierarchy(provider) {
 						return nil, invalid
 					}
-					if provider != "ticktickapi" && (provider != "asana" || field == "dueComplete") {
+					if provider != "ticktickapi" && (!taskHierarchy(provider) || field == "dueComplete") {
 						return nil, invalid
 					}
 					if !slices.Contains(taskFields, field.(string)) {
@@ -137,8 +137,8 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 					sprint = true
 				case "releases":
 					releases = true
-				case "asanaPeople":
-					if provider != "asana" {
+				case "asanaPeople", "todoistPeople":
+					if (provider != "asana" || field != "asanaPeople") && (provider != "todoistapi" || field != "todoistPeople") {
 						return nil, invalid
 					}
 					people = true
@@ -245,6 +245,8 @@ func repositoryProvider(r *http.Request) (string, string) {
 
 func publicProvider(name string) (string, string) {
 	switch name {
+	case "todoistapi":
+		return name, "https://api.todoist.com"
 	case "asana":
 		return name, "https://app.asana.com"
 	case "ticktickapi":
@@ -269,10 +271,21 @@ func repositoryKey(provider, origin, project string) string {
 	return string(key)
 }
 
+var todoistTarget = regexp.MustCompile(`^([a-zA-Z0-9]{1,128}(?:/[a-zA-Z0-9]{1,128})?)$`)
+var todoistID = regexp.MustCompile(`^[a-zA-Z0-9]{1,128}$`)
+
+func taskHierarchy(provider string) bool { return provider == "asana" || provider == "todoistapi" }
+func taskID(provider, id string) bool {
+	if provider == "todoistapi" {
+		return todoistID.MatchString(id)
+	}
+	return asanaID.MatchString(id)
+}
+
 var asanaTarget = regexp.MustCompile(`^([0-9]{1,32}(?:/[0-9]{1,32})?)$`)
 var asanaID = regexp.MustCompile(`^[0-9]{1,32}$`)
 
-func taskProvider(provider string) bool { return provider == "asana" || provider == "ticktickapi" }
+func taskProvider(provider string) bool { return taskHierarchy(provider) || provider == "ticktickapi" }
 
 var tickTickTarget = regexp.MustCompile(`^([a-zA-Z0-9_-]{1,128}(?:/[a-zA-Z0-9_-]{1,128})?)$`)
 var tickTickID = regexp.MustCompile(`^[a-zA-Z0-9_-]{1,128}$`)
@@ -295,7 +308,7 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	project := strings.ToLower(strings.TrimSpace(targetProject))
 	provider, origin := publicProvider(name)
 	forge := provider == "gitea" || provider == "forgejo"
-	if provider == "" || (provider != "ticktickapi" && (len(project) > 218 || (!forge && len(project) > 157))) {
+	if provider == "" || (!taskProvider(provider) && (len(project) > 218 || (!forge && len(project) > 157))) {
 		return http.StatusBadRequest
 	}
 	pattern := githubSyncTarget
@@ -306,11 +319,14 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 		pattern = gitlabSyncTarget
 	}
 	if taskProvider(provider) {
-		if !method || filterID != "" || releases || (people && provider != "asana") || sprint || archiveCards || issueDetails || syncComments || syncLabels || username != "" {
+		if !method || filterID != "" || releases || (people && !taskHierarchy(provider)) || sprint || archiveCards || issueDetails || syncComments || syncLabels || username != "" {
 			return http.StatusBadRequest
 		}
 		project = strings.TrimSpace(targetProject)
 		pattern = tickTickTarget
+		if provider == "todoistapi" {
+			pattern = todoistTarget
+		}
 		if provider == "asana" {
 			pattern = asanaTarget
 		}
@@ -429,6 +445,9 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	}
 	if people {
 		field := "repositoryPeople"
+		if provider == "todoistapi" {
+			field = "todoistPeople"
+		}
 		if provider == "asana" {
 			field = "asanaPeople"
 		}
@@ -480,7 +499,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	id, lane := r.PostFormValue("list"), r.PostFormValue("lane")
 	revision, number := r.PostFormValue("revision"), r.PostFormValue("number")
 	title, body := strings.TrimSpace(r.PostFormValue("title")), r.PostFormValue("body")
-	if !validID(id) || !validID(lane) || revision == "" || (provider == "ticktickapi" && !tickTickID.MatchString(number)) || (provider == "asana" && !asanaID.MatchString(number)) || (!taskProvider(provider) && !githubIssueNumber.MatchString(number)) ||
+	if !validID(id) || !validID(lane) || revision == "" || (provider == "ticktickapi" && !tickTickID.MatchString(number)) || (taskHierarchy(provider) && !taskID(provider, number)) || (!taskProvider(provider) && !githubIssueNumber.MatchString(number)) ||
 		title == "" || len(title) > 4096 || len(body) > 262144 || strings.ContainsRune(title+body, 0) {
 		w.WriteHeader(http.StatusBadRequest)
 		return
@@ -599,19 +618,19 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	key := repositoryKey(provider, origin, project)
 	cards := s.db.Collection("cards")
 	match := bson.M{"boardId": eq(b.ID), "listId": eq(id), "syncSourceKey": key, "syncExternalId": eq(number)}
-	parentRef := r.PostFormValue("asanaParent")
+	parentRef := r.PostFormValue("taskParent")
 	parentID := ""
 	if parentRef != "" {
 		if !list.SyncSource.SyncSubtasks() || parentRef == number {
 			w.WriteHeader(400)
 			return
 		}
-		if parentRef != "none" {
-			if !asanaID.MatchString(parentRef) {
+		if parentRef != "-" {
+			if !taskID(provider, parentRef) {
 				w.WriteHeader(400)
 				return
 			}
-			filter := bson.M{"boardId": eq(b.ID), "listId": eq(id), "syncSourceKey": key, "syncSourceType": "asana", "syncExternalId": eq(parentRef), "deletedAt": nil, "archived": bson.M{"$ne": true}}
+			filter := bson.M{"boardId": eq(b.ID), "listId": eq(id), "syncSourceKey": key, "syncSourceType": provider, "syncExternalId": eq(parentRef), "deletedAt": nil, "archived": bson.M{"$ne": true}}
 			var parent struct {
 				ID string `bson:"_id"`
 			}
@@ -742,7 +761,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			match["title"] = eq(duplicate.Title)
 			result, err := cards.UpdateOne(ctx, match, bson.M{"$unset": bson.M{
 				"syncSourceKey": "", "syncExternalId": "", "syncSourceType": "", "syncLastSource": "",
-				"syncLabelIds": "", "syncIssueState": "", "repositorySyncedMemberIds": "", "asanaSyncedMemberIds": "", "syncParentId": "", "syncClosedByWeKan": "", "syncArchivedFromSourceAt": ""},
+				"syncLabelIds": "", "syncIssueState": "", "repositorySyncedMemberIds": "", "asanaSyncedMemberIds": "", "todoistSyncedMemberIds": "", "syncParentId": "", "syncClosedByWeKan": "", "syncArchivedFromSourceAt": ""},
 				"$set": bson.M{"modifiedAt": time.Now().UTC()}})
 			if err != nil || result.MatchedCount != 1 {
 				w.WriteHeader(http.StatusConflict)
@@ -819,6 +838,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			Description   string    `bson:"description"`
 			Members       []string  `bson:"members"`
 			Owned         []string  `bson:"repositorySyncedMemberIds"`
+			TodoistOwned  []string  `bson:"todoistSyncedMemberIds"`
 			AsanaOwned    []string  `bson:"asanaSyncedMemberIds"`
 			Scrum         bson.M    `bson:"scrum"`
 			Revision      any       `bson:"scrumRevision"`
@@ -1018,6 +1038,8 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		}
 		if provider == "asana" {
 			card.Owned = card.AsanaOwned
+		} else if provider == "todoistapi" {
+			card.Owned = card.TodoistOwned
 		}
 		if people != nil && people.merge(card.Members, card.Owned, set) {
 			match["members"] = card.Members
@@ -1233,10 +1255,13 @@ func (s *Server) githubRelease(r *http.Request, boardID, milestone string) ([]st
 }
 
 func (summary *listSyncSummary) SyncSubtasks() bool {
-	return summary.Type == "asana" && slices.Contains(summary.Fields, "subtasks")
+	return taskHierarchy(summary.Type) && slices.Contains(summary.Fields, "subtasks")
 }
 
 func (summary *listSyncSummary) SyncPeople() bool {
+	if summary.Type == "todoistapi" {
+		return slices.Contains(summary.Fields, "todoistPeople")
+	}
 	if summary.Type == "asana" {
 		return slices.Contains(summary.Fields, "asanaPeople")
 	}
@@ -1255,11 +1280,14 @@ func (s *Server) githubPeopleFor(r *http.Request, b *Board) (*githubPeople, erro
 		return nil, fmt.Errorf("invalid assignees")
 	}
 	people := &githubPeople{complete: true, ownership: "repositorySyncedMemberIds"}
-	if r.PostFormValue("provider") == "asana" {
+	if taskHierarchy(r.PostFormValue("provider")) {
 		if len(emails) > 1 {
-			return nil, fmt.Errorf("multiple Asana assignees")
+			return nil, fmt.Errorf("multiple task assignees")
 		}
 		people.ownership = "asanaSyncedMemberIds"
+		if r.PostFormValue("provider") == "todoistapi" {
+			people.ownership = "todoistSyncedMemberIds"
+		}
 	}
 	if len(emails) == 0 {
 		return people, nil

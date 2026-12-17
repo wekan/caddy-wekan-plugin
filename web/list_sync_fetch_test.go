@@ -215,3 +215,23 @@ func TestRepositoryAsanaSubtasks(t *testing.T) {
 		t.Fatal("invalid subtask scope")
 	}
 }
+
+func TestRepositoryTodoist(t *testing.T) {
+	old := http.DefaultTransport
+	defer func() { http.DefaultTransport = old }()
+	calls := 0
+	http.DefaultTransport = repositoryTransport(func(r *http.Request) (*http.Response, error) {
+		calls++
+		if r.URL.Host != "api.todoist.com" || r.URL.Path != "/api/v1/tasks" || r.URL.Query().Get("cursor") != "a&section_id=X" || r.URL.Query().Get("section_id") != "B2" || r.URL.Query().Get("project_id") != "A1" || r.Header.Get("Authorization") != "Bearer synthetic" {
+			t.Fatal("unexpected Todoist request")
+		}
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(`{"results":[],"next_cursor":null}`))}, nil
+	})
+	read := func(project string, page int) error {
+		_, err := fetchRepositoryPage(context.Background(), "todoistapi", "https://api.todoist.com", project, "", page, "synthetic", "a&section_id=X")
+		return err
+	}
+	if read("A1/B2", 3) != nil || read("A1/..", 3) == nil || read("A1", 1) == nil || read("A1", 4) == nil || calls != 1 {
+		t.Fatal("unexpected Todoist scope")
+	}
+}
