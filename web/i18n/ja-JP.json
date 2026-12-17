@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "ウォレットアドレス",
   "billing-title": "予算と請求",
   "email-domain-allowed-to-invite": "セルフ登録が無効なときに、招待を許可するメールドメイン",
-  "accounts-allowEmailChange": "メールアドレスの変更を許可"
+  "accounts-allowEmailChange": "メールアドレスの変更を許可",
+  "login": "ログイン",
+  "accounts-allowUserNameChange": "ユーザー名の変更を許可"
 }

@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Adresa portfela",
   "billing-title": "Budżet i fakturowanie",
   "email-domain-allowed-to-invite": "Domena mejl uprawniona do zapraszania osób, gdy samodzielna rejestracja je wyłączona",
-  "accounts-allowEmailChange": "Przizwōl na zmianã adresu email"
+  "accounts-allowEmailChange": "Przizwōl na zmianã adresu email",
+  "login": "Logowanie",
+  "accounts-allowUserNameChange": "Zezwól na zmianę nazwy używŏcza"
 }

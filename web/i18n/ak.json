@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Sika kotokuo address",
   "billing-title": "Sika nhyehyɛe ne ka krataa",
   "email-domain-allowed-to-invite": "Email domain a wɔama kwan sɛ ɛnto nsa mfrɛ nnipa bere a wɔadum obi ankasa ne din kyerɛw",
-  "accounts-allowEmailChange": "Ma kwan sɛ wɔsesa email"
+  "accounts-allowEmailChange": "Ma kwan sɛ wɔsesa email",
+  "login": "Kɔ mu",
+  "accounts-allowUserNameChange": "Ɔdefodin Sesa"
 }

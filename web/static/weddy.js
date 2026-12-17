@@ -9126,7 +9126,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     }
   });
 
-  up.on('submit', '.js-admin-meeting-features, .js-admin-billing-feature, .js-admin-domain-invites, .js-admin-email-change', async function (event, form) {
+  up.on('submit', '.js-admin-meeting-features, .js-admin-billing-feature, .js-admin-domain-invites, .js-admin-email-change, .js-admin-username-change', async function (event, form) {
     event.preventDefault();
     var submit = form.querySelector('button[type=submit]');
     if (submit.disabled) return;
@@ -9135,8 +9135,10 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     submit.disabled = true;
     status.textContent = '';
     try {
-      if (form.matches('.js-admin-email-change')) {
-        await window.Meteor.callAsync('setAllowEmailChange', settings.has('allowEmailChange'));
+      if (form.matches('.js-admin-email-change, .js-admin-username-change')) {
+        const username = form.matches('.js-admin-username-change');
+        await window.Meteor.callAsync(username ? 'setAllowUserNameChange' : 'setAllowEmailChange',
+          settings.has(username ? 'allowUserNameChange' : 'allowEmailChange'));
         window.location.reload();
         return;
       }

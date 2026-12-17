@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Naslov denarnice",
   "billing-title": "Proračun in obračun",
   "email-domain-allowed-to-invite": "E-poštna domena, ki lahko vabi ljudi, ko je samoregistracija izklopljena",
-  "accounts-allowEmailChange": "Dovoli spremembo e-poštnega naslova"
+  "accounts-allowEmailChange": "Dovoli spremembo e-poštnega naslova",
+  "login": "Prijava",
+  "accounts-allowUserNameChange": "Dovoli spremembo up. imena"
 }

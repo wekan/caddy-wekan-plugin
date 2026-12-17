@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Ichan tomincuetlaxtli",
   "billing-title": "Tomintlaliliztli ihuan tlaxtlahuiliztli",
   "email-domain-allowed-to-invite": "Correo tlalnemachiyotl cahuililli ic quinonotzaz tlacame ihcuac isel motlacuiloliztli amo tequiti",
-  "accounts-allowEmailChange": "Xiccahuili tlahcuilolnemachiyotl patlaliztli"
+  "accounts-allowEmailChange": "Xiccahuili tlahcuilolnemachiyotl patlaliztli",
+  "login": "Calaquiliztli",
+  "accounts-allowUserNameChange": "Tequitocayotl patlaliztli"
 }

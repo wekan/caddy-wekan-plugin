@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Адрес на портфейла",
   "billing-title": "Бюджет и фактуриране",
   "email-domain-allowed-to-invite": "Домейн на е-поща, на който е позволено да кани хора, когато самостоятелната регистрация е изключена",
-  "accounts-allowEmailChange": "Разреши промяна на имейла"
+  "accounts-allowEmailChange": "Разреши промяна на имейла",
+  "login": "Вход",
+  "accounts-allowUserNameChange": "Позволи смяна на потребителско име"
 }

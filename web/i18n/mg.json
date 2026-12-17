@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Adiresin'ny kitapom-bola",
   "billing-title": "Teti-bola sy faktiora",
   "email-domain-allowed-to-invite": "Sehatra mailaka mahazo manasa olona rehefa maty ny fisoratana anarana samirery",
-  "accounts-allowEmailChange": "Avelao ny fanovana mailaka"
+  "accounts-allowEmailChange": "Avelao ny fanovana mailaka",
+  "login": "Fidirana",
+  "accounts-allowUserNameChange": "Fanovana solonanarana"
 }

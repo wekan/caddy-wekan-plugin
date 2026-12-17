@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "ዐንዋን ቦርሳ",
   "billing-title": "በጀት ወፋቱራ",
   "email-domain-allowed-to-invite": "ባዕላዊ ምዝገባ ምስ ዝጠፍእ ሰባት ክዕድም ዝፍቀደሉ ዶሜን ኢመይል",
-  "accounts-allowEmailChange": "ለውጢ ኢመይል ፍቐድ"
+  "accounts-allowEmailChange": "ለውጢ ኢመይል ፍቐድ",
+  "login": "መእተዪ",
+  "accounts-allowUserNameChange": "ለውጢ ስሜት መትነፍዓይ"
 }

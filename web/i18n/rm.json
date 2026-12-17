@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Adressa dal portafegl",
   "billing-title": "Preventiv e facturaziun",
   "email-domain-allowed-to-invite": "Domain dad e-mail autorisà d’envidar persunas, sche l’autoregistraziun è deactivada",
-  "accounts-allowEmailChange": "Permetter da midar l’adressa dad e-mail"
+  "accounts-allowEmailChange": "Permetter da midar l’adressa dad e-mail",
+  "login": "S'annunziar",
+  "accounts-allowUserNameChange": "Midar il num d'utilisader"
 }

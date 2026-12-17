@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Seoladh an sparáin",
   "billing-title": "Buiséad agus billeáil",
   "email-domain-allowed-to-invite": "Fearann ríomhphoist a bhfuil cead aige cuireadh a thabhairt do dhaoine nuair atá féinchlárú díchumasaithe",
-  "accounts-allowEmailChange": "Ceadaigh Athrú Ríomhphoist"
+  "accounts-allowEmailChange": "Ceadaigh Athrú Ríomhphoist",
+  "login": "Logáil isteach",
+  "accounts-allowUserNameChange": "Athrú Ainm Úsáideora"
 }

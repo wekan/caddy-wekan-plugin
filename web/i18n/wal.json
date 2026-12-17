@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Kiisiyaa teessuwaa",
   "billing-title": "Baajetaa nne qanxxaa",
   "email-domain-allowed-to-invite": "Ba huuphen gelanaw gorddettiyo wode, asaa shoobbanaw paqqadettida iimeeliyaa domeenee",
-  "accounts-allowEmailChange": "Iimeeliyaa laammanaw maata imma"
+  "accounts-allowEmailChange": "Iimeeliyaa laammanaw maata imma",
+  "login": "Geliyoogaa",
+  "accounts-allowUserNameChange": "Go'ettiya asaa sunttaa laammiyoogaa"
 }

@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "בײַטל־אַדרעס",
   "billing-title": "בודזשעט און רעכענונגען",
   "email-domain-allowed-to-invite": "בליצפּאָסט־דאָמען וואָס מעג פֿאַרבעטן מענטשן, ווען זעלבסט־רעגיסטרירונג איז אָפּגעשטעלט",
-  "accounts-allowEmailChange": "לאָזן עמאַיל טוישן"
+  "accounts-allowEmailChange": "לאָזן עמאַיל טוישן",
+  "login": "לאָגין",
+  "accounts-allowUserNameChange": "לאָזן באַניצער נאָמען טוישן"
 }

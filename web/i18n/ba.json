@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Янсыҡ адресы",
   "billing-title": "Бюджет һәм иҫәп-фактуралар",
   "email-domain-allowed-to-invite": "Үҙаллы теркәлеү һүндерелгәндә кешеләрҙе саҡырырға рөхсәт ителгән электрон почта домены",
-  "accounts-allowEmailChange": "Электрон почтаны үҙгәртеүҙе рөхсәт итергә"
+  "accounts-allowEmailChange": "Электрон почтаны үҙгәртеүҙе рөхсәт итергә",
+  "login": "Инеү",
+  "accounts-allowUserNameChange": "Ҡулланыусы исемен үҙгәртеү"
 }

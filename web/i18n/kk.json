@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Әмиян мекенжайы",
   "billing-title": "Бюджет және шот-фактуралар",
   "email-domain-allowed-to-invite": "Өзін-өзі тіркеу өшірілгенде адамдарды шақыруға рұқсат етілген электрондық пошта домені",
-  "accounts-allowEmailChange": "Электрондық поштаны өзгертуге рұқсат беру"
+  "accounts-allowEmailChange": "Электрондық поштаны өзгертуге рұқсат беру",
+  "login": "Кіру",
+  "accounts-allowUserNameChange": "Пайдаланушы атын өзгерту"
 }

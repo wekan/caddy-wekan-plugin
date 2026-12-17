@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "የዋሌት አድራሻ",
   "billing-title": "በጀት እና ክፍያ መጠየቂያ",
   "email-domain-allowed-to-invite": "ራስን መመዝገብ ሲዘጋ ሰዎችን ለመጋበዝ የተፈቀደ የኢሜይል ጎራ",
-  "accounts-allowEmailChange": "ኢሜይል መቀየርን ፍቀድ"
+  "accounts-allowEmailChange": "ኢሜይል መቀየርን ፍቀድ",
+  "login": "መግቢያ",
+  "accounts-allowUserNameChange": "የተጠቃሚ ስም ለውጥ"
 }

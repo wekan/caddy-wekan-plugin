@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "អាសយដ្ឋានកាបូប",
   "billing-title": "ថវិកា និងវិក្កយបត្រ",
   "email-domain-allowed-to-invite": "ដែនអ៊ីមែលដែលអនុញ្ញាតឱ្យអញ្ជើញមនុស្ស នៅពេលការចុះឈ្មោះដោយខ្លួនឯងត្រូវបានបិទ",
-  "accounts-allowEmailChange": "អនុញ្ញាតការផ្លាស់ប្តូរអ៊ីមែល"
+  "accounts-allowEmailChange": "អនុញ្ញាតការផ្លាស់ប្តូរអ៊ីមែល",
+  "login": "ចូល",
+  "accounts-allowUserNameChange": "អនុញ្ញាតឱ្យប្តូរឈ្មោះអ្នកប្រើប្រាស់"
 }

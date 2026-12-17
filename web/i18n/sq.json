@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Adresa e portofolit",
   "billing-title": "Buxheti dhe faturimi",
   "email-domain-allowed-to-invite": "Domeni i emailit që lejohet të ftojë njerëz kur vetëregjistrimi është çaktivizuar",
-  "accounts-allowEmailChange": "Lejo ndryshimin e emailit"
+  "accounts-allowEmailChange": "Lejo ndryshimin e emailit",
+  "login": "Hyrja",
+  "accounts-allowUserNameChange": "Ndryshimi i emrit të përdoruesit"
 }

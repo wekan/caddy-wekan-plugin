@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "همیان منزیلی",
   "billing-title": "بیودجت و حساب-فکتوره‌لر",
   "email-domain-allowed-to-invite": "اۉز-اۉزینی رۉیختدن اۉتکزیش اۉچیریلگنده، آدملرنی تکلیف قیلیشگه رخصت بیریلگن ای-پاچته دامینی",
-  "accounts-allowEmailChange": "الکترون پاچته‌نی اۉزگرتیریشگه رخصت بیرینگ"
+  "accounts-allowEmailChange": "الکترون پاچته‌نی اۉزگرتیریشگه رخصت بیرینگ",
+  "login": "تیزیمگه کیریش",
+  "accounts-allowUserNameChange": "فایدلنووچی نامینی اۉزگرتیریشگه رخصت بیریش"
 }

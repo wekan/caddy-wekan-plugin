@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Ciwaanka boorsada",
   "billing-title": "Miisaaniyadda iyo biilasha",
   "email-domain-allowed-to-invite": "Magaca goobta iimaylka ee loo oggol yahay inuu dadka martiqaado marka isdiiwaangelinta qofku dansan tahay",
-  "accounts-allowEmailChange": "Oggolow Beddelka Iimaylka"
+  "accounts-allowEmailChange": "Oggolow Beddelka Iimaylka",
+  "login": "Gelitaan",
+  "accounts-allowUserNameChange": "Beddelka Magaca Isticmaalaha"
 }

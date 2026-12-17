@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Adireshin walat",
   "billing-title": "Kasafin kuɗi da lissafin biya",
   "email-domain-allowed-to-invite": "Yankin imel da aka ba izinin gayyatar mutane, idan rajistar kai a kashe take",
-  "accounts-allowEmailChange": "Ba da izinin canza imel"
+  "accounts-allowEmailChange": "Ba da izinin canza imel",
+  "login": "Shiga",
+  "accounts-allowUserNameChange": "Canza sunan mai amfani"
 }

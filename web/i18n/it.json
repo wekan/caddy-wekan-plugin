@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Indirizzo del portafoglio",
   "billing-title": "Budget e fatturazione",
   "email-domain-allowed-to-invite": "Dominio email autorizzato a invitare persone, quando l'autoregistrazione è disattivata",
-  "accounts-allowEmailChange": "Permetti modifica dell'email"
+  "accounts-allowEmailChange": "Permetti modifica dell'email",
+  "login": "Accesso",
+  "accounts-allowUserNameChange": "Consenti la modifica del nome utente"
 }

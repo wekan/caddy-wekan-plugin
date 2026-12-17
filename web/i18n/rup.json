@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Adresa a portofoliului",
   "billing-title": "Buget shi facturari",
   "email-domain-allowed-to-invite": "Domeniul di email tsi poati s-cljamã oaminj, cãndu ãnscriarea singur easti dizactivatã",
-  "accounts-allowEmailChange": "Permiti alãxeari a email-lui"
+  "accounts-allowEmailChange": "Permiti alãxeari a email-lui",
+  "login": "Intrari",
+  "accounts-allowUserNameChange": "Alãxeari a numãljei di ufilisitor"
 }

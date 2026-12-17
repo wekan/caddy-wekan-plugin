@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "כתובת ארנק",
   "billing-title": "תקציב וחיוב",
   "email-domain-allowed-to-invite": "מתחם דוא\"ל שמורשה להזמין אנשים, כאשר ההרשמה העצמית מושבתת",
-  "accounts-allowEmailChange": "לאפשר שינוי דוא״ל"
+  "accounts-allowEmailChange": "לאפשר שינוי דוא״ל",
+  "login": "כניסה",
+  "accounts-allowUserNameChange": "לאפשר שינוי שם משתמש"
 }

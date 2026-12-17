@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Adres blong walet",
   "billing-title": "Bajet mo bil",
   "email-domain-allowed-to-invite": "Domen blong imel we i save singaot ol man, taem rejistarem yu wan i no wok",
-  "accounts-allowEmailChange": "Letem man i Jenisim Imel"
+  "accounts-allowEmailChange": "Letem man i Jenisim Imel",
+  "login": "Go insaed",
+  "accounts-allowUserNameChange": "Jenisim Yusanem"
 }

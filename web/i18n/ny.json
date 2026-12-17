@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Adilesi ya chikwama",
   "billing-title": "Bajeti ndi kulipiritsa",
   "email-domain-allowed-to-invite": "Domeni ya imelo yololedwa kuitanira anthu pamene kudzilembetsa kwayimitsidwa",
-  "accounts-allowEmailChange": "Lolani kusintha imelo"
+  "accounts-allowEmailChange": "Lolani kusintha imelo",
+  "login": "Kulowa",
+  "accounts-allowUserNameChange": "Kusintha dzina la wogwiritsa ntchito"
 }

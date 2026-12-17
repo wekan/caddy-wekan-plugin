@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Adreza d'a cartera",
   "billing-title": "Presupuesto y facturación",
   "email-domain-allowed-to-invite": "Dominio de correu autorizau a invitar personas, quan l’autorregistro ye desactivau",
-  "accounts-allowEmailChange": "Permitir cambiar el correu electronico"
+  "accounts-allowEmailChange": "Permitir cambiar el correu electronico",
+  "login": "Iniciar sesión",
+  "accounts-allowUserNameChange": "Cambio d'o nombre d'usuario"
 }

@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Direzion dl portafoi",
   "billing-title": "Budget y fatures",
   "email-domain-allowed-to-invite": "Domin e-mail che possa nvië jënt, canche l se registré da sëul ie desativà",
-  "accounts-allowEmailChange": "Lascé mudé l e-mail"
+  "accounts-allowEmailChange": "Lascé mudé l e-mail",
+  "login": "Azes",
+  "accounts-allowUserNameChange": "Mudazion dl inom utënt"
 }

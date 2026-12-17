@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "ᎠᏕᎳ ᏗᏟᏍᏗ ᎦᏙ ᎨᏒ",
   "billing-title": "ᎠᏕᎳ ᎠᏓᏅᏖᏗ ᎠᎴ ᎠᎫᏴᏗ ᎪᏪᎵ",
   "email-domain-allowed-to-invite": "ᎢᎦᎵᏍᏓᏴᏗ ᎠᏰᎵ ᏴᏫ ᎤᏂᏯᏅᏗ ᎤᎵᏍᎪᎸᏓ, ᎤᏩᏒ ᎠᏴᎯᎲ ᎠᏍᏚᎲᎢ ᎨᏒ",
-  "accounts-allowEmailChange": "ᎢᎦᎵᏍᏓᏴᏗ ᎪᏪᎵ ᎦᏁᏟᏴᏍᏗ ᎠᎵᏍᏓᏁᏗ"
+  "accounts-allowEmailChange": "ᎢᎦᎵᏍᏓᏴᏗ ᎪᏪᎵ ᎦᏁᏟᏴᏍᏗ ᎠᎵᏍᏓᏁᏗ",
+  "login": "ᎠᏴᎯᎲ",
+  "accounts-allowUserNameChange": "ᎬᏗᏍᎩ ᎤᏙᎥ ᎦᏁᏟᏴᏍᏗ"
 }

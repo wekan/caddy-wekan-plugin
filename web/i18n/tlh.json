@@ -2493,5 +2493,7 @@
   "billing-field-crypto-address": "Huch buq' Daq",
   "billing-title": "Huch nab DIlmeH ghItlh je",
   "email-domain-allowed-to-invite": "QIn De' Daq: ngoQ ghItlh je' chu'be'DI', nuvpu' rI'laH",
-  "accounts-allowEmailChange": "jabbI'ID pong choHmeH chaw'"
+  "accounts-allowEmailChange": "jabbI'ID pong choHmeH chaw'",
+  "login": "'elmeH Qu'",
+  "accounts-allowUserNameChange": "lo'wI' pong choH"
 }

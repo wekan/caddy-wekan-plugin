@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Navnîşana berîkê",
   "billing-title": "Budçe û fatûrekirin",
   "email-domain-allowed-to-invite": "Dema xwe-tomarkirin neçalak be, qada e-nameyê ya destûrdar ji bo vexwendina mirovan",
-  "accounts-allowEmailChange": "Destûrê bide guhertina e-nameyê"
+  "accounts-allowEmailChange": "Destûrê bide guhertina e-nameyê",
+  "login": "Têketin",
+  "accounts-allowUserNameChange": "Guhertina navê bikarhêner"
 }

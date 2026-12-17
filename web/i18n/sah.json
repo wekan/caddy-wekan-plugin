@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Кошелёк аадырыһа",
   "billing-title": "Бүддьүөт уонна счуоттар",
   "email-domain-allowed-to-invite": "Бэйэ бэлиэтэниитэ араарыллыбыт кэмҥэ дьону ыҥырарга көҥүллэммит электроннай почта домена",
-  "accounts-allowEmailChange": "Электроннай почтаны уларытыыны көҥүллээ"
+  "accounts-allowEmailChange": "Электроннай почтаны уларытыыны көҥүллээ",
+  "login": "Кирии",
+  "accounts-allowUserNameChange": "Киирии аатын уларытыы"
 }

@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Adreça del portafuèlha",
   "billing-title": "Budgèt e facturacion",
   "email-domain-allowed-to-invite": "Domeni de corrièl autorizat a convidar de gents, quand l'auto-inscripcion es desactivada",
-  "accounts-allowEmailChange": "Autorizar lo cambiament d’adreça de corrièl"
+  "accounts-allowEmailChange": "Autorizar lo cambiament d’adreça de corrièl",
+  "login": "Connexion",
+  "accounts-allowUserNameChange": "Cambiament del nom d’utilizaire"
 }

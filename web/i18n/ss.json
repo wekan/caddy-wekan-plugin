@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Likheli lesikhwama",
   "billing-title": "Sabelomali nekukhokhisa",
   "email-domain-allowed-to-invite": "Indzawo ye-imeyili levunyelwe kumema bantfu uma kutibhalisa kuvaliwe",
-  "accounts-allowEmailChange": "Vumela Kushintja I-imeyili"
+  "accounts-allowEmailChange": "Vumela Kushintja I-imeyili",
+  "login": "Kungena",
+  "accounts-allowUserNameChange": "Kushintja Ligama Lemsebentisi"
 }

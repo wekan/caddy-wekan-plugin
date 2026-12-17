@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "ওয়ালেট ঠিকানা",
   "billing-title": "বাজেট ও বিলিং",
   "email-domain-allowed-to-invite": "স্ব-নিবন্ধন বন্ধ থাকলে মানুষকে আমন্ত্রণের অনুমতিপ্রাপ্ত ইমেইল ডোমেইন",
-  "accounts-allowEmailChange": "ইমেইল পরিবর্তনের অনুমতি দিন"
+  "accounts-allowEmailChange": "ইমেইল পরিবর্তনের অনুমতি দিন",
+  "login": "লগইন",
+  "accounts-allowUserNameChange": "ব্যবহারকারীর নাম পরিবর্তন"
 }

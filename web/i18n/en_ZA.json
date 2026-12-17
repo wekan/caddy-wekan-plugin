@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Wallet address",
   "billing-title": "Budget and billing",
   "email-domain-allowed-to-invite": "Email domain allowed to invite people, when self-registration is disabled",
-  "accounts-allowEmailChange": "Allow Email Change"
+  "accounts-allowEmailChange": "Allow Email Change",
+  "login": "Login",
+  "accounts-allowUserNameChange": "Allow Username Change"
 }

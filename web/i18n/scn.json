@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Nnirizzu dû purtafogghiu",
   "billing-title": "Bilanciu e fatturazzioni",
   "email-domain-allowed-to-invite": "Dominio emalu autorizzato a invitare persone, quannu l'autoregistrazzzioni è disattivata",
-  "accounts-allowEmailChange": "Permetti cancia dell'email"
+  "accounts-allowEmailChange": "Permetti cancia dell'email",
+  "login": "Trasuta",
+  "accounts-allowUserNameChange": "Pirmetti di canciari lu nomu d'utenti"
 }

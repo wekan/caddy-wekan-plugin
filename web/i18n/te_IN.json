@@ -2389,5 +2389,7 @@
   "billing-field-crypto-address": "వాలెట్ చిరునామా",
   "billing-title": "బడ్జెట్ మరియు బిల్లింగ్",
   "email-domain-allowed-to-invite": "స్వీయ నమోదు ఆఫ్‌లో ఉన్నప్పుడు వ్యక్తులను ఆహ్వానించడానికి అనుమతించిన ఇమెయిల్ డొమైన్",
-  "accounts-allowEmailChange": "ఇమెయిల్ మార్పును అనుమతించండి"
+  "accounts-allowEmailChange": "ఇమెయిల్ మార్పును అనుమతించండి",
+  "login": "లాగిన్ చేయండి",
+  "accounts-allowUserNameChange": "వినియోగదారు పేరు మార్పును అనుమతించండి"
 }

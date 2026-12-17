@@ -1,0 +1,12 @@
+main.setting-content
+  a(href="/admin/settings/appearance") {{t $.L "settings"}}
+  h1 {{t $.L "login"}}
+  form.js-admin-username-change(data-error="{{t $.L `server-error`}}")
+    label
+      if .AllowUsernameChange
+        input#accounts-allowUserNameChange(type="checkbox", name="allowUserNameChange", checked)
+      else
+        input#accounts-allowUserNameChange(type="checkbox", name="allowUserNameChange")
+      | {{t $.L "accounts-allowUserNameChange"}}
+    button.primary(type="submit") {{t $.L "save"}}
+    p(role="status")

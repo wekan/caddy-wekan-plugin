@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Viru ryru kundaha",
   "billing-title": "Viru ñemoĩporã ha jehepyme'ẽ",
   "email-domain-allowed-to-invite": "Ñe'ẽveve tenda réra ikatúva oipepirũ tapicha, jehaika ijeheguíva oñembogue jave",
-  "accounts-allowEmailChange": "Eheja ñanduti veve ñemoambue"
+  "accounts-allowEmailChange": "Eheja ñanduti veve ñemoambue",
+  "login": "Jeike",
+  "accounts-allowUserNameChange": "Puruhára réra ñemoambue"
 }

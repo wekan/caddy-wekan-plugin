@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Aderesi y'agakapu",
   "billing-title": "Ingengo y'imari n'inyemezabuguzi",
   "email-domain-allowed-to-invite": "Indangarubuga ya imeli yemerewe gutumira abantu igihe kwiyandikisha ubwawe byahagaritswe",
-  "accounts-allowEmailChange": "Emera Guhindura Imeyili"
+  "accounts-allowEmailChange": "Emera Guhindura Imeyili",
+  "login": "Kwinjira",
+  "accounts-allowUserNameChange": "Guhindura Izina ry'Ukoresha"
 }

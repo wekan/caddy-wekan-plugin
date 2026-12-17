@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Dirección de la billetera",
   "billing-title": "Presupuesto y facturación",
   "email-domain-allowed-to-invite": "Dominio de correo autorizado a invitar personas, cuando el autorregistro está desactivado",
-  "accounts-allowEmailChange": "Permitir cambiar el correo electrónico"
+  "accounts-allowEmailChange": "Permitir cambiar el correo electrónico",
+  "login": "Iniciar sesión",
+  "accounts-allowUserNameChange": "Permitir cambiar el nombre de usuario"
 }

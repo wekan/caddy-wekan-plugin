@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Kero rechikwama",
   "billing-title": "Bhajeti nekubhadharisa",
   "email-domain-allowed-to-invite": "Domeni retsamba yemagetsi rinobvumirwa kukoka vanhu, kana kuzvinyoresa kwakadzimwa",
-  "accounts-allowEmailChange": "bvumira Email chinja"
+  "accounts-allowEmailChange": "bvumira Email chinja",
+  "login": "Pinda",
+  "accounts-allowUserNameChange": "zita remushandisi chinja"
 }

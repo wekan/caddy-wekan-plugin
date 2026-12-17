@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Enmys y sporran",
   "billing-title": "Budjit as billey",
   "email-domain-allowed-to-invite": "Ard-ennym post-l ta kied echey deiney y chuirrey, tra ta hene-scryssey jeant ass",
-  "accounts-allowEmailChange": "Lhig da caghlaa post-l"
+  "accounts-allowEmailChange": "Lhig da caghlaa post-l",
+  "login": "Çheet stiagh",
+  "accounts-allowUserNameChange": "Caghlaa ennym ymmydeyr"
 }

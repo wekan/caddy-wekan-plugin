@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "عنوان المحفظة",
   "billing-title": "الميزانية والفاكتورات",
   "email-domain-allowed-to-invite": "نطاق البريد الإلكتروني المسموح له بدعوة الأشخاص، عندما يكون التسجيل الذاتي معطلاً",
-  "accounts-allowEmailChange": "السماح بتغيير البريد الإلكتروني"
+  "accounts-allowEmailChange": "السماح بتغيير البريد الإلكتروني",
+  "login": "تسجيل الدخول",
+  "accounts-allowUserNameChange": "تبديل سمية المستخدم"
 }

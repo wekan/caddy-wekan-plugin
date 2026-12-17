@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Adrès bous la",
   "billing-title": "Bidjè ak faktirasyon",
   "email-domain-allowed-to-invite": "Domèn imèl ki gen dwa envite moun lè enskripsyon pèsonèl dezaktive",
-  "accounts-allowEmailChange": "Pèmèt chanjman imèl"
+  "accounts-allowEmailChange": "Pèmèt chanjman imèl",
+  "login": "Koneksyon",
+  "accounts-allowUserNameChange": "Chanjman non itilizatè"
 }

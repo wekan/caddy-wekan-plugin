@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Ḓiresi ya tshikwama",
   "billing-title": "Mugaganyagwama na inivoisi",
   "email-domain-allowed-to-invite": "Domeini ḽa imeili ḽo tendelwaho u ramba vhathu, musi u ḓinwalisa ho dzimiwa",
-  "accounts-allowEmailChange": "Tendela u shandula imeiḽi"
+  "accounts-allowEmailChange": "Tendela u shandula imeiḽi",
+  "login": "U dzhena",
+  "accounts-allowUserNameChange": "U shandula dzina ḽa mushumisi"
 }

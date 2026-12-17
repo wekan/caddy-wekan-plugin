@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Heimilisfang veskis",
   "billing-title": "Fjárhagsáætlun og reikningar",
   "email-domain-allowed-to-invite": "Netfangslén sem má bjóða fólki þegar sjálfsskráning er óvirk",
-  "accounts-allowEmailChange": "Leyfa breytingu á netfangi"
+  "accounts-allowEmailChange": "Leyfa breytingu á netfangi",
+  "login": "Innskráning",
+  "accounts-allowUserNameChange": "Breyting notandanafns"
 }

@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "錢包地址",
   "billing-title": "預算與計費",
   "email-domain-allowed-to-invite": "在關閉自助註冊時，允許邀請他人的電子郵件網域",
-  "accounts-allowEmailChange": "允許變更電子郵件"
+  "accounts-allowEmailChange": "允許變更電子郵件",
+  "login": "登入",
+  "accounts-allowUserNameChange": "允許修改使用者名稱"
 }

@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Address han pitaka",
   "billing-title": "Badyet ngan pagsingil",
   "email-domain-allowed-to-invite": "Domain han email nga gintutugotan mag-imbitar hin mga tawo kon diri gintutugotan an pagrehistro ha kalugaringon",
-  "accounts-allowEmailChange": "Tuguti an Pagliwat han Email"
+  "accounts-allowEmailChange": "Tuguti an Pagliwat han Email",
+  "login": "Pagsulod",
+  "accounts-allowUserNameChange": "Tuguti an Pagliwat han Username"
 }

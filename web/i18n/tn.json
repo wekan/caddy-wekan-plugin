@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Aterese ya sepache",
   "billing-title": "Tekanyetsokabo le dikoloto",
   "email-domain-allowed-to-invite": "Imeile lefelo la inthanete letleletswe go laletsa batho, fa self-registration ke e timilwe",
-  "accounts-allowEmailChange": "Letlelela Imeile Fetola"
+  "accounts-allowEmailChange": "Letlelela Imeile Fetola",
+  "login": "Go tsena",
+  "accounts-allowUserNameChange": "Leina la modirisi Fetola"
 }

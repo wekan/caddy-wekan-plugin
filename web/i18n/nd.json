@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Ikheli lesikhwama",
   "billing-title": "Isabelomali lokubhadalisa",
   "email-domain-allowed-to-invite": "Isizinda se-imeyili esivunyelwe ukumema abantu nxa ukuzibhalisa kuvaliwe",
-  "accounts-allowEmailChange": "Vumela ukutshintsha i-imeyili"
+  "accounts-allowEmailChange": "Vumela ukutshintsha i-imeyili",
+  "login": "Ukungena",
+  "accounts-allowUserNameChange": "Ukutshintsha ibizo lomsebenzisi"
 }

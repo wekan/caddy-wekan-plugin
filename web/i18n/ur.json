@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "والیٹ کا پتہ",
   "billing-title": "بجٹ اور بلنگ",
   "email-domain-allowed-to-invite": "وہ ای میل ڈومین جسے لوگوں کو مدعو کرنے کی اجازت ہے، جب خود رجسٹریشن غیر فعال ہو",
-  "accounts-allowEmailChange": "ای میل کی تبدیلی کی اجازت دیں"
+  "accounts-allowEmailChange": "ای میل کی تبدیلی کی اجازت دیں",
+  "login": "لاگ ان",
+  "accounts-allowUserNameChange": "صارف نام کی تبدیلی"
 }

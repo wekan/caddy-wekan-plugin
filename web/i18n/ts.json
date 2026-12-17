@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Adirese ya sikhwama",
   "billing-title": "Bajete na ti-inivoyisi",
   "email-domain-allowed-to-invite": "Domeni ya imeyili leyi pfumeleriweke ku rhamba vanhu, loko ku titsarisa hi wexe ku timiwile",
-  "accounts-allowEmailChange": "pfumelela imeyili cinca"
+  "accounts-allowEmailChange": "pfumelela imeyili cinca",
+  "login": "nghena",
+  "accounts-allowUserNameChange": "vito mhaka mutirhisi cinca"
 }

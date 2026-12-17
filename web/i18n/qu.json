@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Qullqi wayaqap tiyanan",
   "billing-title": "Qullqi yupay chaninchaywan",
   "email-domain-allowed-to-invite": "Runakunata invitanapaq saqisqa email suyu, kikin qillqakuy wañusqa kaptin",
-  "accounts-allowEmailChange": "Elektroniku chaskita tikrayta saqiy"
+  "accounts-allowEmailChange": "Elektroniku chaskita tikrayta saqiy",
+  "login": "Yaykuy",
+  "accounts-allowUserNameChange": "Llamkaqpa sutinta tikray"
 }

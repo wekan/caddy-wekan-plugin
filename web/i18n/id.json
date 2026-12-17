@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Alamat dompet",
   "billing-title": "Anggaran dan penagihan",
   "email-domain-allowed-to-invite": "Domain surel yang boleh mengundang orang, saat registrasi mandiri dimatikan",
-  "accounts-allowEmailChange": "Izinkan Perubahan Email"
+  "accounts-allowEmailChange": "Izinkan Perubahan Email",
+  "login": "Masuk",
+  "accounts-allowUserNameChange": "Izinkan Perubahan Nama Pengguna"
 }

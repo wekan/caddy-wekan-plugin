@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "वॉलेट पता",
   "billing-title": "बजट आ बिलिंग",
   "email-domain-allowed-to-invite": "स्व-पंजीकरण निष्क्रिय रहला पर लोक केँ आमंत्रित करबाक अनुमति पाओल ईमेल डोमेन",
-  "accounts-allowEmailChange": "ईमेल परिवर्तनक अनुमति दिअ"
+  "accounts-allowEmailChange": "ईमेल परिवर्तनक अनुमति दिअ",
+  "login": "प्रवेश",
+  "accounts-allowUserNameChange": "उपयोगकर्ता नाम परिवर्तन"
 }

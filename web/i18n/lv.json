@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Maka adrese",
   "billing-title": "Budžets un rēķini",
   "email-domain-allowed-to-invite": "E-pasta domēns, kas drīkst uzaicināt cilvēkus, kad pašreģistrācija ir izslēgta",
-  "accounts-allowEmailChange": "Ļaut e-pasta maiņu"
+  "accounts-allowEmailChange": "Ļaut e-pasta maiņu",
+  "login": "Pieteikties",
+  "accounts-allowUserNameChange": "Ļaut lietotājvārda maiņu"
 }

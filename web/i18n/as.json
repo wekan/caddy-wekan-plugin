@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "ৱালেট ঠিকনা",
   "billing-title": "বাজেট আৰু বিলিং",
   "email-domain-allowed-to-invite": "স্ব-পঞ্জীয়ন নিষ্ক্ৰিয় থাকিলে মানুহক আমন্ত্ৰণ কৰিবলৈ অনুমোদিত ইমেইল ডমেইন",
-  "accounts-allowEmailChange": "ইমেইল সলনি কৰিবলৈ অনুমতি দিয়ক"
+  "accounts-allowEmailChange": "ইমেইল সলনি কৰিবলৈ অনুমতি দিয়ক",
+  "login": "লগইন",
+  "accounts-allowUserNameChange": "ব্যৱহাৰকাৰী নাম সলনি"
 }

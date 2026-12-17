@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Indirizz tal-kartiera",
   "billing-title": "Baġit u fatturazzjoni",
   "email-domain-allowed-to-invite": "Dominju tal-posta elettronika li jista’ jistieden nies, meta r-reġistrazzjoni personali tkun mitfija",
-  "accounts-allowEmailChange": "Ippermetti l-Bidla tal-Email"
+  "accounts-allowEmailChange": "Ippermetti l-Bidla tal-Email",
+  "login": "Idħol",
+  "accounts-allowUserNameChange": "Isem tal-utent Ibdel"
 }

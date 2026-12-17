@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Адреса на паричник",
   "billing-title": "Буџет и фактурирање",
   "email-domain-allowed-to-invite": "Домен на е-пошта на кој му е дозволено да покануваат луѓе, кога самостојната регистрација е исклучена",
-  "accounts-allowEmailChange": "Дозволи промена на е-поштата"
+  "accounts-allowEmailChange": "Дозволи промена на е-поштата",
+  "login": "Најава",
+  "accounts-allowUserNameChange": "Промена на корисничкото име"
 }

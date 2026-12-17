@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Gakotoku ƒe adrɛs",
   "billing-title": "Ga ŋuɖoɖo kple fexegbalẽwo",
   "email-domain-allowed-to-invite": "Email domenyinyi si womɔ be wòayɔ amewo ne woxe mɔ na ŋutɔ ƒe ŋkɔŋlɔŋlɔ",
-  "accounts-allowEmailChange": "Na mɔ email ƒe tɔtrɔ"
+  "accounts-allowEmailChange": "Na mɔ email ƒe tɔtrɔ",
+  "login": "Ge ɖe eme",
+  "accounts-allowUserNameChange": "Zazãlaŋkɔ ƒe tɔtrɔ"
 }

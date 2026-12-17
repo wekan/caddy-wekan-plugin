@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Indiritzu de su portafòlliu",
   "billing-title": "Bilantzu e fatturatzione",
   "email-domain-allowed-to-invite": "Domìniu de posta eletrònica autorizadu a invitare persones, cando s'autoregistratzione est disativada",
-  "accounts-allowEmailChange": "Permite su càmbiu de posta eletrònica"
+  "accounts-allowEmailChange": "Permite su càmbiu de posta eletrònica",
+  "login": "Atzessu",
+  "accounts-allowUserNameChange": "Càmbiu de su nùmene de utente"
 }

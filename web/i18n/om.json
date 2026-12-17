@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Teessoo boorsaa",
   "billing-title": "Baajeta fi kaffaltii",
   "email-domain-allowed-to-invite": "Yeroo of-galmeessuun dhaamsaa ta’u, domeenii imeelii namoota affeeruuf hayyamame",
-  "accounts-allowEmailChange": "Jijjiirama Imeelii Hayyami"
+  "accounts-allowEmailChange": "Jijjiirama Imeelii Hayyami",
+  "login": "Seensa",
+  "accounts-allowUserNameChange": "Jijjiirama Maqaa Fayyadamaa"
 }

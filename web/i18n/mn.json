@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Түрийвчний хаяг",
   "billing-title": "Төсөв ба нэхэмжлэх",
   "email-domain-allowed-to-invite": "Өөрөө бүртгүүлэх боломж хаалттай үед хүмүүсийг урих зөвшөөрөлтэй имэйл домэйн",
-  "accounts-allowEmailChange": "Имэйл өөрчлөхийг зөвшөөрөх"
+  "accounts-allowEmailChange": "Имэйл өөрчлөхийг зөвшөөрөх",
+  "login": "Нэвтрэх",
+  "accounts-allowUserNameChange": "Хэрэглэгчийн нэр өөрчлөх"
 }

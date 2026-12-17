@@ -2491,5 +2491,7 @@
   "billing-field-crypto-address": "Адреса гаманця",
   "billing-title": "Бюджет і виставлення рахунків",
   "email-domain-allowed-to-invite": "Домен електронної пошти, якому дозволено запрошувати людей, коли самостійна реєстрація вимкнена",
-  "accounts-allowEmailChange": "Дозволити зміну Email"
+  "accounts-allowEmailChange": "Дозволити зміну Email",
+  "login": "Увійти",
+  "accounts-allowUserNameChange": "Дозволити зміну імені користувача"
 }

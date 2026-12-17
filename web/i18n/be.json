@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Адрас кашалька",
   "billing-title": "Бюджэт і выстаўленне рахункаў",
   "email-domain-allowed-to-invite": "Дамен электроннай пошты, якому дазволена запрашаць людзей, калі самастойная рэгістрацыя выключана",
-  "accounts-allowEmailChange": "Дазволіць змену электроннай пошты"
+  "accounts-allowEmailChange": "Дазволіць змену электроннай пошты",
+  "login": "Уваход",
+  "accounts-allowUserNameChange": "Дазволіць змену імя карыстальніка"
 }

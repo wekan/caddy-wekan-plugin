@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "பணப்பை முகவரி",
   "billing-title": "பட்ஜெட் மற்றும் விலைப்பட்டியல்",
   "email-domain-allowed-to-invite": "சுய பதிவு அணைக்கப்பட்டிருக்கும்போது, நபர்களை அழைக்க அனுமதிக்கப்பட்ட மின்னஞ்சல் களம்",
-  "accounts-allowEmailChange": "மின்னஞ்சல் மாற்றத்தை அனுமதி"
+  "accounts-allowEmailChange": "மின்னஞ்சல் மாற்றத்தை அனுமதி",
+  "login": "உள்நுழைவு",
+  "accounts-allowUserNameChange": "பயனர்பெயர் மாற்றம்"
 }

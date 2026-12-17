@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Aningaasivimmut adressi",
   "billing-title": "Aningaasaliissutit akiliisitsinerlu",
   "email-domain-allowed-to-invite": "Nammineq nalunaarsorneq atorunnaarsimappat emailip domænia inunnik qaaqqusisinnaatitaasoq",
-  "accounts-allowEmailChange": "Emailip allanngortinnera akueriguk"
+  "accounts-allowEmailChange": "Emailip allanngortinnera akueriguk",
+  "login": "Iserneq",
+  "accounts-allowUserNameChange": "Atuisup aqqa allanngortiguk"
 }

@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Hamyon manzili",
   "billing-title": "Byudjet va hisob-fakturalar",
   "email-domain-allowed-to-invite": "O'z-o'zini ro'yxatdan o'tkazish o'chirilganda, odamlarni taklif qilishga ruxsat berilgan e-pochta domeni",
-  "accounts-allowEmailChange": "Elektron pochtani o'zgartirishga ruxsat bering"
+  "accounts-allowEmailChange": "Elektron pochtani o'zgartirishga ruxsat bering",
+  "login": "Tizimga kirish",
+  "accounts-allowUserNameChange": "Foydalanuvchi nomini o'zgartirishga ruxsat berish"
 }

@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Alamat dompet",
   "billing-title": "Anggaran lan tagihan",
   "email-domain-allowed-to-invite": "Domain email sing diidini ngundang wong nalika pendaftaran mandiri dipateni",
-  "accounts-allowEmailChange": "Idini Owah-owahan Email"
+  "accounts-allowEmailChange": "Idini Owah-owahan Email",
+  "login": "Mlebu",
+  "accounts-allowUserNameChange": "Owah-owahan Jeneng Pangguna"
 }

@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Aterese ya sepatšhe",
   "billing-title": "Tekanyetšo ya tšhelete le go lefiša",
   "email-domain-allowed-to-invite": "Domeine ya imeile ye e dumeletšwego go laletša batho ge boingwadišo ka bowena bo timilwe",
-  "accounts-allowEmailChange": "Dumelela Phetošo ya Imeile"
+  "accounts-allowEmailChange": "Dumelela Phetošo ya Imeile",
+  "login": "Tsena",
+  "accounts-allowUserNameChange": "Phetošo ya Leina la Mošomiši"
 }

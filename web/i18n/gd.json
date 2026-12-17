@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Seòladh na sporain",
   "billing-title": "Buidseat is bileachadh",
   "email-domain-allowed-to-invite": "Àrainn puist-d ceadaichte airson daoine a chuireadh nuair a tha fèin-chlàradh à comas",
-  "accounts-allowEmailChange": "Ceadaich Atharrachadh Puist-d"
+  "accounts-allowEmailChange": "Ceadaich Atharrachadh Puist-d",
+  "login": "Clàradh a-steach",
+  "accounts-allowUserNameChange": "Atharrachadh Ainm-cleachdaiche"
 }

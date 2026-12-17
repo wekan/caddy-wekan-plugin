@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Cyfeiriad waled",
   "billing-title": "Cyllideb a bilio",
   "email-domain-allowed-to-invite": "Parth e-bost sy'n cael gwahodd pobl, pan fo hunangofrestru wedi'i ddiffodd",
-  "accounts-allowEmailChange": "Caniatáu Newid E-bost"
+  "accounts-allowEmailChange": "Caniatáu Newid E-bost",
+  "login": "Mewngofnodi",
+  "accounts-allowUserNameChange": "Caniatáu Newid Enw Defnyddiwr"
 }

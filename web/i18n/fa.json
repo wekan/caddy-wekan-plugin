@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "نشانی کیف پول",
   "billing-title": "بودجه و صورت‌حساب",
   "email-domain-allowed-to-invite": "دامنهٔ ایمیلی که هنگام غیرفعال بودن ثبت‌نام خودکار، اجازهٔ دعوت افراد را دارد",
-  "accounts-allowEmailChange": "اجازه تغییر ایمیل"
+  "accounts-allowEmailChange": "اجازه تغییر ایمیل",
+  "login": "ورود",
+  "accounts-allowUserNameChange": "اجازه تغییر نام کاربری"
 }

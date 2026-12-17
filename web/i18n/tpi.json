@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Adres bilong paus",
   "billing-title": "Baset na bil",
   "email-domain-allowed-to-invite": "Domen bilong imel i gat rait bilong singautim manmeri i kam, taim ol i no ken raitim nem bilong ol yet",
-  "accounts-allowEmailChange": "Allow imel senisim"
+  "accounts-allowEmailChange": "Allow imel senisim",
+  "login": "Go insait",
+  "accounts-allowUserNameChange": "Nem bilong yusa senisim"
 }

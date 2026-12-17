@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Portmonni-Adress",
   "billing-title": "Budget a Rechnungen",
   "email-domain-allowed-to-invite": "E-Mail-Domäne, déi Personen einladen darf, wann déi Selbstregistrierung deaktiviert ass",
-  "accounts-allowEmailChange": "Änneren den E-Mailadresse erlauben"
+  "accounts-allowEmailChange": "Änneren den E-Mailadresse erlauben",
+  "login": "Umeldung",
+  "accounts-allowUserNameChange": "Benotzernumm änneren"
 }

@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Wāhitau pūkoro",
   "billing-title": "Tahua pūtea me te nama",
   "email-domain-allowed-to-invite": "Rohe īmēra e whakaaetia ana ki te pōhiri tangata ina monokia te rēhitatanga-whaiaro",
-  "accounts-allowEmailChange": "Whakaae Huringa Īmēra"
+  "accounts-allowEmailChange": "Whakaae Huringa Īmēra",
+  "login": "Takiuru",
+  "accounts-allowUserNameChange": "Huringa Ingoa Kaiwhakamahi"
 }

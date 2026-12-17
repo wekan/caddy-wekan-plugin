@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Түрийбэшын хаяг",
   "billing-title": "Бюджет ба түлбэри",
   "email-domain-allowed-to-invite": "Өөрөө бүридхүүлгэ унтараалтатай үедэ хүнүүдые уриха эрхэтэй сахим шууданай домэйн",
-  "accounts-allowEmailChange": "Сахим шуудан хубилгые зүбшөөхэ"
+  "accounts-allowEmailChange": "Сахим шуудан хубилгые зүбшөөхэ",
+  "login": "Нэбтэрэлгэ",
+  "accounts-allowUserNameChange": "Хэрэглэгчын нэрэ хубилгаха"
 }

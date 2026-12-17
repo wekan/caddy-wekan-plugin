@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Address ng wallet",
   "billing-title": "Badyet at paniningil",
   "email-domain-allowed-to-invite": "E-liham sakop pinapayagan sa imbitahan people, kapag self-pagpaparehistro ay hindi pinagana",
-  "accounts-allowEmailChange": "Payagan E-liham Baguhin"
+  "accounts-allowEmailChange": "Payagan E-liham Baguhin",
+  "login": "Mag-login",
+  "accounts-allowUserNameChange": "pangalan ng gumagamit Baguhin"
 }

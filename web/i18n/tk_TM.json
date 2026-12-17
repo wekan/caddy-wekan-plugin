@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Gapjyk salgysy",
   "billing-title": "Býujet we hasaplaşyk",
   "email-domain-allowed-to-invite": "Öz-özüňi hasaba almak öçürilende adamlary çagyrmaga rugsat berlen e-poçta domeni",
-  "accounts-allowEmailChange": "E-poçta çalşylmagyna rugsat beriň"
+  "accounts-allowEmailChange": "E-poçta çalşylmagyna rugsat beriň",
+  "login": "Giriş",
+  "accounts-allowUserNameChange": "Ulanyjy adynyň üýtgemegine rugsat beriň"
 }

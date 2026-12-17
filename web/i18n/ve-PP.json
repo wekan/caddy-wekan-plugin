@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Kukaron adres",
   "billing-title": "Büdžet da sčotad",
   "email-domain-allowed-to-invite": "Email-domen, kudamb voib kucta rahvast, konz iččeze registracii om kel'tud",
-  "accounts-allowEmailChange": "Laske vajehtada email-počtan adresad"
+  "accounts-allowEmailChange": "Laske vajehtada email-počtan adresad",
+  "login": "Tule",
+  "accounts-allowUserNameChange": "Kävutajan nimen vajehtamine"
 }

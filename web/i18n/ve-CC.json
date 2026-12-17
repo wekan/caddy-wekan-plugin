@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Indiriso del portafojo",
   "billing-title": "Bilanso e fature",
   "email-domain-allowed-to-invite": "Dominio de email che pol invitar zente, co la registrasion da soli la xe dismessa",
-  "accounts-allowEmailChange": "Permeti de canbiar ła email"
+  "accounts-allowEmailChange": "Permeti de canbiar ła email",
+  "login": "Intra",
+  "accounts-allowUserNameChange": "Canbio del nome utente"
 }

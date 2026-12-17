@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Plånboksadress",
   "billing-title": "Budget och fakturering",
   "email-domain-allowed-to-invite": "E-postdomän som får bjuda in personer, när självregistrering är avstängd",
-  "accounts-allowEmailChange": "Tillåt e-poständring"
+  "accounts-allowEmailChange": "Tillåt e-poständring",
+  "login": "Inloggning",
+  "accounts-allowUserNameChange": "Tillåt användarnamnändring"
 }

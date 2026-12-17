@@ -112,33 +112,43 @@ var settingsScalarFields = map[string][]string{
 // settingsRequiredFields may be set, never unset.
 var settingsRequiredFields = map[string]bool{"defaultAuthenticationMethod": true}
 
+func (s *Server) adminLoginSettingsPage(w http.ResponseWriter, r *http.Request, u *User) {
+	if !u.IsAdmin {
+		http.NotFound(w, r)
+		return
+	}
+	s.render(w, r, "adminlogin", http.StatusOK, map[string]any{"Title": tr(languageOf(r, u).Tag, "login"), "User": u})
+}
+
+func (s *Server) accountChangeMethod(id string) methodFunc {
+	return func(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+		if !u.IsAdmin {
+			return nil, &methodError{"403", "Access denied"}
+		}
+		var value any
+		if len(args) != 1 || json.Unmarshal(args[0], &value) != nil {
+			return nil, &methodError{"400", "Expected a boolean"}
+		}
+		enabled, ok := value.(bool)
+		if !ok {
+			return nil, &methodError{"400", "Expected a boolean"}
+		}
+		result, err := s.db.Collection("accountSettings").UpdateOne(r.Context(), bson.M{"_id": id}, bson.M{"$set": bson.M{"booleanValue": enabled, "modifiedAt": time.Now().UTC()}})
+		if err != nil {
+			return nil, err
+		}
+		if result.MatchedCount != 1 {
+			return nil, &methodError{"500", "Account settings unavailable"}
+		}
+		return 1, nil
+	}
+}
+
 // methodSettingsUpdate is the settings collection's own /settings/update as
 // WeKan's allow rule lets it through (server/permissions/settings.js): a site
 // admin's, of the schema's scalar fields, each checked as the schema checks
 // it - a Boolean, a String, one of its allowed values. Anybody else, any
 // other field and any other operator is Meteor's 403.
-func (s *Server) methodAllowEmailChange(r *http.Request, u *User, args []json.RawMessage) (any, error) {
-	if !u.IsAdmin {
-		return nil, &methodError{"403", "Access denied"}
-	}
-	var value any
-	if len(args) != 1 || json.Unmarshal(args[0], &value) != nil {
-		return nil, &methodError{"400", "Expected a boolean"}
-	}
-	enabled, ok := value.(bool)
-	if !ok {
-		return nil, &methodError{"400", "Expected a boolean"}
-	}
-	result, err := s.db.Collection("accountSettings").UpdateOne(r.Context(), bson.M{"_id": "accounts-allowEmailChange"}, bson.M{"$set": bson.M{"booleanValue": enabled, "modifiedAt": time.Now().UTC()}})
-	if err != nil {
-		return nil, err
-	}
-	if result.MatchedCount != 1 {
-		return nil, &methodError{"500", "Account settings unavailable"}
-	}
-	return 1, nil
-}
-
 func (s *Server) methodSettingsUpdate(r *http.Request, u *User, args []json.RawMessage) (any, error) {
 	denied := &methodError{"403", "Access denied"}
 	if !u.IsAdmin || len(args) < 2 {

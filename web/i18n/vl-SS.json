@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Portefeuilleadres",
   "billing-title": "Begroting en facturatie",
   "email-domain-allowed-to-invite": "E-maildomein dat mensen mag uitnodigen, wanneer zelfregistratie is uitgeschakeld",
-  "accounts-allowEmailChange": "Sta E-mailadres wijzigingen toe"
+  "accounts-allowEmailChange": "Sta E-mailadres wijzigingen toe",
+  "login": "Aanmelden",
+  "accounts-allowUserNameChange": "Sta Gebruikersnaam wijzigingen toe"
 }

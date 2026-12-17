@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "वालेट ठेगाना",
   "billing-title": "बजेट र बिलिङ",
   "email-domain-allowed-to-invite": "स्व-दर्ता निष्क्रिय हुँदा मानिसहरू आमन्त्रित गर्न पाउने इमेल डोमेन",
-  "accounts-allowEmailChange": "इमेल परिवर्तन गर्न अनुमति दिनुहोस्"
+  "accounts-allowEmailChange": "इमेल परिवर्तन गर्न अनुमति दिनुहोस्",
+  "login": "लगइन",
+  "accounts-allowUserNameChange": "प्रयोगकर्ता नाम परिवर्तन"
 }

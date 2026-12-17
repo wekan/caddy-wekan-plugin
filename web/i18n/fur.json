@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Direzion dal tacuin",
   "billing-title": "Budget e fatturazion",
   "email-domain-allowed-to-invite": "Dominio email autorizzato a invitare persone, quando l'autorisgistrazione è disattivata",
-  "accounts-allowEmailChange": "Permetti modifiche dell'email"
+  "accounts-allowEmailChange": "Permetti modifiche dell'email",
+  "login": "Jentrade",
+  "accounts-allowUserNameChange": "Consenti la modifiche dal nome utent"
 }

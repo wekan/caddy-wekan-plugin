@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Ñiiɓirde portemone",
   "billing-title": "Ñamlannde e njoɓdi",
   "email-domain-allowed-to-invite": "Domen iimeel yamiraaɗo noddude yimɓe, so binnditagol hoore mum dartinaama",
-  "accounts-allowEmailChange": "Yamir baylugol iimeel"
+  "accounts-allowEmailChange": "Yamir baylugol iimeel",
+  "login": "Ceŋagol",
+  "accounts-allowUserNameChange": "Baylugol innde kuutoro"
 }

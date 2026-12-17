@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "ที่อยู่กระเป๋าเงิน",
   "billing-title": "งบประมาณและการเรียกเก็บเงิน",
   "email-domain-allowed-to-invite": "โดเมนอีเมลที่ได้รับอนุญาตให้เชิญผู้ใช้ เมื่อปิดการลงทะเบียนด้วยตนเอง",
-  "accounts-allowEmailChange": "อนุญาตให้เปลี่ยนอีเมล"
+  "accounts-allowEmailChange": "อนุญาตให้เปลี่ยนอีเมล",
+  "login": "เข้าสู่ระบบ",
+  "accounts-allowUserNameChange": "การเปลี่ยนชื่อผู้ใช้"
 }

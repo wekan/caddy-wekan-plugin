@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Pulqabı ünvanı",
   "billing-title": "Büdcə və hesab-faktura",
   "email-domain-allowed-to-invite": "Öz-özünə qeydiyyat söndürüldükdə insanları dəvət etməyə icazə verilən e-poçt domeni",
-  "accounts-allowEmailChange": "E-poçtun dəyişdirilməsinə icazə verin"
+  "accounts-allowEmailChange": "E-poçtun dəyişdirilməsinə icazə verin",
+  "login": "Daxil ol",
+  "accounts-allowUserNameChange": "İstifadəçi adının dəyişdirilməsinə icazə verin"
 }

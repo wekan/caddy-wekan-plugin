@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Lompakon osoite",
   "billing-title": "Budjetti ja laskutus",
   "email-domain-allowed-to-invite": "Sähköpostin verkkotunnus, joka saa kutsua käyttäjiä, kun itserekisteröityminen on pois käytöstä",
-  "accounts-allowEmailChange": "Salli sähköpostiosoitteen muuttaminen"
+  "accounts-allowEmailChange": "Salli sähköpostiosoitteen muuttaminen",
+  "login": "Kirjaudu sisään",
+  "accounts-allowUserNameChange": "Salli käyttäjätunnuksen muuttaminen"
 }

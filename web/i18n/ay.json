@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Qullqi wayaqa dirección",
   "billing-title": "Qullqi wakicht'awi ukat factura",
   "email-domain-allowed-to-invite": "aruskipäwi domain iyaw sata ukaru invite people, when self-registration awa jiwtʼayata",
-  "accounts-allowEmailChange": "Allow aruskipäwi mayjtʼayaña"
+  "accounts-allowEmailChange": "Allow aruskipäwi mayjtʼayaña",
+  "login": "Mantaña",
+  "accounts-allowUserNameChange": "Username mayjtʼayaña"
 }

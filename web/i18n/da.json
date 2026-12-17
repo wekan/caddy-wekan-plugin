@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Tegnebogsadresse",
   "billing-title": "Budget og fakturering",
   "email-domain-allowed-to-invite": "E-maildomæne der må invitere personer, når selvregistrering er slået fra",
-  "accounts-allowEmailChange": "Tillad ændring af email"
+  "accounts-allowEmailChange": "Tillad ændring af email",
+  "login": "Log ind",
+  "accounts-allowUserNameChange": "Tillad ændring af brugernavn"
 }

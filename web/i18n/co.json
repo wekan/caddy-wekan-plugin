@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Indirizzu di u portafogliu",
   "billing-title": "Bilanciu è fatturazione",
   "email-domain-allowed-to-invite": "Duminiu email auturizatu à invità persone quandu l’autoregistrazione hè disattivata",
-  "accounts-allowEmailChange": "Permette di cambià l’indirizzu email"
+  "accounts-allowEmailChange": "Permette di cambià l’indirizzu email",
+  "login": "Cunnessione",
+  "accounts-allowUserNameChange": "Cambiamentu di u nome d’utilizatore"
 }

@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Trigva an pors",
   "billing-title": "Budjet ha reknansow",
   "email-domain-allowed-to-invite": "Domayn ebost grontys dhe elwel tus, pan yw omrolya an honan marow",
-  "accounts-allowEmailChange": "Gasa chanj ebost"
+  "accounts-allowEmailChange": "Gasa chanj ebost",
+  "login": "Omgelmi",
+  "accounts-allowUserNameChange": "Chanj hanow-usyer"
 }

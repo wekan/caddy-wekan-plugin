@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Кошелек адресӗ",
   "billing-title": "Бюджет тата шутсем",
   "email-domain-allowed-to-invite": "Хӑй тӗллӗн регистраци сӳнтернӗ чухне ҫынсене чӗнме ирӗк панӑ электронлӑ почта доменӗ",
-  "accounts-allowEmailChange": "Электронлӑ пуштӑна улӑштарма май парас"
+  "accounts-allowEmailChange": "Электронлӑ пуштӑна улӑштарма май парас",
+  "login": "Системӑна кӗрес",
+  "accounts-allowUserNameChange": "Усӑҫӑ ятне улӑштарас"
 }

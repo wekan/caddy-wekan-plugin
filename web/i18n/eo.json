@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "Monujo-adreso",
   "billing-title": "Buĝeto kaj fakturado",
   "email-domain-allowed-to-invite": "Retpoŝta domajno rajtigita inviti homojn, kiam memregistriĝo estas malŝaltita",
-  "accounts-allowEmailChange": "Permesi ŝanĝon de retpoŝtadreso"
+  "accounts-allowEmailChange": "Permesi ŝanĝon de retpoŝtadreso",
+  "login": "Ensaluti",
+  "accounts-allowUserNameChange": "Ŝanĝo de uzantnomo"
 }

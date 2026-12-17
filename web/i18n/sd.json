@@ -2490,5 +2490,7 @@
   "billing-field-crypto-address": "والٽ جو پتو",
   "billing-title": "بجيٽ ۽ بلنگ",
   "email-domain-allowed-to-invite": "جڏهن پاڻمرادو رجسٽريشن بند هجي، تڏهن ماڻهن کي دعوت ڏيڻ لاءِ اجازت ڏنل اي ميل ڊومين",
-  "accounts-allowEmailChange": "اي ميل تبديل ڪرڻ ڏيو"
+  "accounts-allowEmailChange": "اي ميل تبديل ڪرڻ ڏيو",
+  "login": "لاگ ان",
+  "accounts-allowUserNameChange": "استعمال ڪندڙ نالو تبديل ڪريو"
 }
