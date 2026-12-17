@@ -66,6 +66,16 @@ func parseTickTickCsv(text string) (jsObject, error) {
 		return nil, errors.New("TickTick backup needs the List Name and Title columns")
 	}
 	get := func(cells []string, name string) string { return header.cell(cells, name) }
+	var peopleColumns []int
+	for column, key := range header {
+		expected := "Assignee"
+		if len(peopleColumns) > 0 {
+			expected += " " + strconv.Itoa(len(peopleColumns)+1)
+		}
+		if strings.EqualFold(key, expected) {
+			peopleColumns = append(peopleColumns, column)
+		}
+	}
 	var columns, swimlanes []string
 	tasks, unsupported := []any{}, []any{}
 	for index, cells := range rows[headerAt+1:] {
@@ -135,8 +145,16 @@ func parseTickTickCsv(text string) (jsObject, error) {
 		}
 		t := jsObject{}
 		t.set("title", title)
-		if person := jsTrim(get(cells, "Assignee")); person != "" {
-			t.set("assignees", []any{person})
+		var names []string
+		for _, column := range peopleColumns {
+			if column < len(cells) {
+				if name := jsTrim(cells[column]); name != "" {
+					names = append(names, name)
+				}
+			}
+		}
+		if len(names) > 0 {
+			t.set("assignees", uniqStrings(names))
 		}
 		t.set("description", jsTrim(strings.Join(description, "\n")))
 		t.set("column_name", list)

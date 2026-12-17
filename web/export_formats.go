@@ -1282,7 +1282,7 @@ func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format s
 	case "linear":
 		return []byte(formatLinearCsv(d))
 	case "ticktick":
-		return []byte(formatTickTickCsv(d, time.Now()))
+		return []byte(tickTickCsv(d, time.Now(), want["people"]))
 	case "clickup":
 		return []byte(formatClickUpCsv(d))
 	case "pivotal":

@@ -439,6 +439,25 @@ func ticktickStamp(iso string) string {
 // formatTickTickCsv is WeKan's: a backup TickTick's Import backup reads, the
 // board as one TickTick list and its lists as that list's kanban columns.
 func formatTickTickCsv(d extBoard, now time.Time) string {
+	return tickTickCsv(d, now, false)
+}
+
+// Keep the standard backup layout unless People was explicitly selected.
+func tickTickCsv(d extBoard, now time.Time, includePeople bool) string {
+	columns := ticktickColumns
+	var assignments [][]any
+	if includePeople {
+		assignments = make([][]any, len(d.Items))
+		width := 1
+		for k, item := range d.Items {
+			assignments[k] = uniqStrings(people(item))
+			width = max(width, len(assignments[k]))
+		}
+		columns = append(columns[:len(columns):len(columns)], "Assignee")
+		for n := 2; n <= width; n++ {
+			columns = append(columns, "Assignee "+strconv.Itoa(n))
+		}
+	}
 	planning := exportTextPlanning(d)
 	listName := d.Board.Title
 	if listName == "" {
@@ -449,8 +468,8 @@ func formatTickTickCsv(d extBoard, now time.Time) string {
 	for k, i := range d.Items {
 		ids[i.CardID] = strconv.Itoa(k + 1) // a Map's set: the last card of an id wins
 	}
-	header := make([]string, len(ticktickColumns))
-	for k, c := range ticktickColumns {
+	header := make([]string, len(columns))
+	for k, c := range columns {
 		header[k] = ticktickQuoted(c)
 	}
 	lines := []string{ticktickQuoted("Date: " + now.UTC().Format("2006-01-02") + "+0000"), ticktickQuoted("Version: 7.2"),
@@ -552,9 +571,14 @@ func formatTickTickCsv(d extBoard, now time.Time) string {
 		if i.StartAt != "" || i.DueAt != "" {
 			v["Is All Day"] = strconv.FormatBool(allDay)
 		}
-		cells := make([]string, len(ticktickColumns))
-		for n, c := range ticktickColumns {
+		cells := make([]string, len(columns))
+		for n, c := range columns {
 			cells[n] = ticktickQuoted(v[c])
+		}
+		if includePeople {
+			for n, name := range assignments[k] {
+				cells[len(ticktickColumns)+n] = ticktickQuoted(strOf(name))
+			}
 		}
 		lines = append(lines, strings.Join(cells, ","))
 	}
