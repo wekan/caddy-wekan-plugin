@@ -217,11 +217,18 @@ func readPlaneWorkbook(data []byte) ([][]any, error) {
 		return nil, errors.New("Plane workbook is not an .xlsx file")
 	}
 	sheets, err := readXlsxValues(data)
-	if err != nil {
+	if err != nil || len(sheets) == 0 {
 		return nil, errors.New("Plane workbook is not a readable .xlsx file")
 	}
+	issues := sheets[0]
+	for _, sheet := range sheets {
+		if strings.EqualFold(sheet.Name, "Issues") {
+			issues = sheet
+			break
+		}
+	}
 	var rows [][]any
-	for _, r := range sheets[0].Rows {
+	for _, r := range issues.Rows {
 		if len(r) == 0 {
 			continue // a gap: ExcelJS's eachRow does not visit it
 		}
