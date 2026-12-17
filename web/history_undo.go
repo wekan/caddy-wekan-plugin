@@ -654,6 +654,14 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 		// A removal: restoring it puts back what it removed.
 		content, _ = row["previousContent"].(map[string]any)
 	}
+	if content == nil && direction != "restore" {
+		field := docString(historyViewContent(row), "field")
+		if (field == "color" || field == "description") &&
+			((direction == "undo" && row["previousContent"] == nil && row["changeType"] == "added") ||
+				(direction == "redo" && row["newContent"] == nil && row["changeType"] == "removed")) {
+			content = map[string]any{"field": field, "value": ""}
+		}
+	}
 	// Date clears omit the field from the card and the cleared side of the
 	// History row. Replay that absence for old rows as well as new ones.
 	unsetDate := false
@@ -759,6 +767,38 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 		}
 		filter := bson.M{"_id": eq(docString(row, "entityId"))}
 		update := bson.M{"$set": bson.M{field: value}}
+		if (coll == "cards" || coll == "lists" || coll == "swimlanes") && (field == "title" || field == "color" || field == "description") {
+			if row["group"] != historyGroupFor(docString(row, "entityType"), field) {
+				return false
+			}
+			if _, valid := value.(string); !valid && (field == "title" || value != nil) {
+				return false
+			}
+			filter["boardId"] = eq(docString(row, "boardId"))
+			if coll != "swimlanes" {
+				filter["deletedAt"] = nil
+			}
+			if direction != "restore" {
+				side, missingChange := "previousContent", "added"
+				if direction == "undo" {
+					side, missingChange = "newContent", "removed"
+				}
+				snapshot, _ := row[side].(map[string]any)
+				expected, present := snapshot["value"]
+				if row[side] == nil && row["changeType"] == missingChange && field != "title" {
+					expected = ""
+				} else if snapshot["field"] != field || !present {
+					return false
+				}
+				if field != "title" && (expected == nil || expected == "") {
+					filter[field] = bson.M{"$in": bson.A{nil, ""}}
+				} else if text, valid := expected.(string); valid {
+					filter[field] = eq(text)
+				} else {
+					return false
+				}
+			}
+		}
 		if field == "customFields" && coll == "cards" {
 			if docString(row, "group") != "customFields" {
 				return false
