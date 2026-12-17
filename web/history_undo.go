@@ -802,6 +802,14 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 				}
 			}
 		}
+		if coll == "cards" {
+			switch field {
+			case "receivedAt", "startAt", "dueAt", "endAt", "spentTime", "isOvertime", "dueComplete", "showListOnMinicard":
+				if !guardCardHistoryValue(filter, row, direction, field, value) {
+					return false
+				}
+			}
+		}
 		if field == "customFields" && coll == "cards" {
 			if docString(row, "group") != "customFields" {
 				return false
@@ -1337,6 +1345,56 @@ func (s *Server) applyCardPosition(ctx context.Context, u *User, row, content ma
 	}
 	s.hub.publish(boardID, "board-changed")
 	return true, nil
+}
+
+// Keep the comparison in the write so a concurrent edit cannot slip
+// between reading the card and undoing or redoing its change.
+func guardCardHistoryValue(filter bson.M, row map[string]any, direction, field string, target any) bool {
+	if row["group"] != historyGroupFor("card", field) {
+		return false
+	}
+	valid := func(value any) bool {
+		switch field {
+		case "isOvertime", "dueComplete", "showListOnMinicard":
+			_, ok := value.(bool)
+			return ok
+		case "spentTime":
+			n := historyNumber(value)
+			return value == nil || (n >= 0 && !math.IsInf(n, 0))
+		default:
+			_, ok := value.(time.Time)
+			return ok || value == nil
+		}
+	}
+	if !valid(target) {
+		return false
+	}
+	filter["boardId"] = eq(docString(row, "boardId"))
+	filter["deletedAt"] = nil
+	if direction == "restore" {
+		return true
+	}
+	side, empty := "previousContent", "added"
+	if direction == "undo" {
+		side, empty = "newContent", "removed"
+	}
+	snapshot, _ := row[side].(map[string]any)
+	if row[side] == nil && row["changeType"] == empty {
+		filter[field] = nil
+		return true
+	}
+	expected, ok := historyValue(snapshot)
+	if !ok || snapshot["field"] != field || !valid(expected) {
+		return false
+	}
+	if expected == nil {
+		filter[field] = nil
+	} else if expected == false {
+		filter[field] = bson.M{"$in": bson.A{nil, false}}
+	} else {
+		filter[field] = historyLiteral(expected)
+	}
+	return true
 }
 
 // A WIP limit has a numeric value and two boolean flags. Check both
