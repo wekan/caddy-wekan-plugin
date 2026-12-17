@@ -962,12 +962,10 @@ func expandTemplateLineBreaks(pattern, lineBreak string) string {
 // For finite lazy optional repeats, required slots try empty first.
 // Work backwards to find the fewest slots needed at each position, then
 // follow branch order with the remaining budget. Only the final block
-// contributes captures. The anchors fix both ends of the run.
-func templateFiniteBranches(value, pattern, prefix, repl string) (string, bool) {
+// contributes captures. Search starts share the same suffix table.
+func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (string, bool) {
 	start, body, end := templateRepeatEnvelope(pattern)
-	if start == "" || !strings.HasSuffix(end, "$") || strings.Contains(prefix, "m") {
-		return "", false
-	}
+	multiline := strings.Contains(prefix, "m")
 	group := boundedTemplateGroup.FindStringSubmatch(body)
 	if group == nil || group[1] != "?:" || group[6] != "?" || group[4] == "," {
 		return "", false
@@ -985,27 +983,36 @@ func templateFiniteBranches(value, pattern, prefix, repl string) (string, bool) 
 		return "", false
 	}
 	block := opt.Sub[0]
-	if block.Op != syntax.OpCapture || block.Sub[0].Op != syntax.OpAlternate || block.MaxCap() != 1 {
+	alternatives := block
+	if block.Op == syntax.OpCapture {
+		alternatives = block.Sub[0]
+	}
+	if alternatives.Op != syntax.OpAlternate || block.MaxCap() == 0 {
 		return "", false
 	}
-	suffix := strings.TrimSuffix(end, "$")
-	run, found := strings.CutSuffix(value, suffix)
-	if !found {
-		return value, true
+	final, err := regexp.Compile("^(?:" + block.String() + ")$")
+	if err != nil {
+		return "", false
 	}
+	names := final.SubexpNames()
+	hasNames := false
+	for _, name := range names {
+		hasNames = hasNames || name != ""
+	}
+	suffix := strings.TrimSuffix(strings.TrimSuffix(end, "$"), `\z`)
 	var offsets []int
-	for i := range run {
+	for i := range value {
 		offsets = append(offsets, i)
 	}
 	n := len(offsets)
-	offsets = append(offsets, len(run))
+	offsets = append(offsets, len(value))
 	type branch struct {
 		width int
 		re    *regexp.Regexp
 	}
 	var branches []branch
 	work := 0
-	for _, part := range block.Sub[0].Sub {
+	for _, part := range alternatives.Sub {
 		width := templateRegexMinimumWidth(part)
 		work += width * n
 		if width == 0 || !templateFixedSequence(part) || work > 1000000 {
@@ -1018,36 +1025,85 @@ func templateFiniteBranches(value, pattern, prefix, repl string) (string, bool) 
 		branches = append(branches, branch{width, re})
 	}
 	need := make([]int, n+1)
-	for i := n - 1; i >= 0; i-- {
+	for i := n; i >= 0; i-- {
+		after := offsets[i] + len(suffix)
+		lineEnd := multiline && strings.HasSuffix(end, "$") && after < len(value) && value[after] == '\n'
+		if strings.HasPrefix(value[offsets[i]:], suffix) && (suffix == end || after == len(value) || lineEnd) {
+			continue
+		}
 		need[i] = limit + 1
 		for _, b := range branches {
 			j := i + b.width
-			if j <= n && need[j]+1 < need[i] && b.re.MatchString(run[offsets[i]:offsets[j]]) {
+			if j <= n && need[j]+1 < need[i] && b.re.MatchString(value[offsets[i]:offsets[j]]) {
 				need[i] = need[j] + 1
 			}
 		}
 	}
-	if need[0] > limit {
-		return value, true
-	}
-	slots := max(need[0], limit-required)
-	m := []int{0, len(value), -1, -1}
-	for i := 0; i < n; {
-		for _, b := range branches {
-			j := i + b.width
-			if j <= n && need[j] < slots && b.re.MatchString(run[offsets[i]:offsets[j]]) {
-				m[2], m[3] = offsets[i], offsets[j]
-				i = j
-				slots--
-				break
+	var out strings.Builder
+	last := 0
+	for at := 0; at <= n; at++ {
+		if start != "" && at != 0 && !(multiline && start == "^" && value[offsets[at]-1] == '\n') {
+			continue
+		}
+		if need[at] > limit {
+			continue
+		}
+		slots := max(need[at], limit-required)
+		prev, i := at, at
+		for need[i] != 0 {
+			prev = i
+			for _, b := range branches {
+				j := i + b.width
+				if j <= n && need[j] < slots && b.re.MatchString(value[offsets[i]:offsets[j]]) {
+					i = j
+					slots--
+					break
+				}
+			}
+			if i == prev {
+				return "", false
 			}
 		}
+		// Match just the last block so skipped captures start unset.
+		m := make([]int, 2*len(names))
+		for k := range m {
+			m[k] = -1
+		}
+		if i != at {
+			m = final.FindStringSubmatchIndex(value[offsets[prev]:offsets[i]])
+			if m == nil {
+				return "", false
+			}
+			for k, pos := range m {
+				if pos >= 0 {
+					m[k] += offsets[prev]
+				}
+			}
+		}
+		m[0], m[1] = offsets[at], offsets[i]+len(suffix)
+		out.WriteString(value[last:m[0]])
+		text, ok := jsReplacement(repl, value, m, names, hasNames, maxTemplateOutput-out.Len())
+		if !ok {
+			return "", false
+		}
+		out.WriteString(text)
+		last = m[1]
+		if !global {
+			break
+		}
+		// The envelope accepts only ASCII punctuation after the block.
+		at = max(at, i+len(suffix)-1)
 	}
-	return jsReplacement(repl, value, m, block.CapNames(), block.Name != "", maxTemplateOutput)
+	if out.Len()+len(value)-last > maxTemplateOutput {
+		return "", false
+	}
+	return out.String() + value[last:], true
 }
 
 func templateFixedSequence(re *syntax.Regexp) bool {
 	switch re.Op {
+	case syntax.OpCapture:
+		return templateFixedSequence(re.Sub[0])
 	case syntax.OpLiteral, syntax.OpCharClass, syntax.OpAnyChar, syntax.OpAnyCharNotNL:
 		return true
 	case syntax.OpRepeat:
@@ -1098,7 +1154,7 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	var capture []string
 	re, err := regexp.Compile(prefix + expandTemplateLineBreaks(pattern, lineBreak))
 	if err != nil {
-		if result, ok := templateFiniteBranches(value, pattern, prefix, repl); ok {
+		if result, ok := templateFiniteBranches(value, pattern, prefix, repl, global); ok {
 			return result, true
 		}
 	}

@@ -1210,6 +1210,27 @@ func TestTemplateRegexInternalDelimiterCaptures(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexFiniteMultiline(t *testing.T) {
+	got, ok := templateRegexReplace(strings.Repeat("a", 2402)+"!\nxaa!\naa!", "^(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "gm", "[$1/$2]")
+	if !ok || got != "[/aaa]\nxaa!\n[aa/]" {
+		t.Errorf("multiline branch search: got length %d (%t)", len(got), ok)
+	}
+}
+
+func TestTemplateRegexFiniteBranchSearch(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{strings.Repeat("a", 3602) + "!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "aa[/aaa]"},
+		{strings.Repeat("a", 2402) + "!", "^(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "[/aaa]"},
+		{strings.Repeat("a", 3601) + "!aa!!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!", "a[/aaa][aa/][/]"},
+		{strings.Repeat("a", 2402) + "?", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!", strings.Repeat("a", 2402) + "?"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "g", "[$<left>/$<right>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s length %d: got length %d (%t)", tc.pattern, len(tc.input), len(got), ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteAmbiguousBranches(t *testing.T) {
 	for _, tc := range []struct {
 		n             int
