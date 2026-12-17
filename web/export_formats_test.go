@@ -41,7 +41,7 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 	for i, item := range collected.Items {
 		d.Items[i].PortableDueComplete = item.DueComplete
 	}
-	formats := map[string]string{"markdown": formatMarkdownKanban(d, false), "opml": formatOpml(d, false), "todotxt": formatTodoTxt(d, false),
+	formats := map[string]string{"markdown": formatMarkdownKanban(d, false), "opml": formatOpml(d, false), "todotxt": formatTodoTxt(d, nil),
 		"taskwarrior": formatTaskwarrior(d, false), "zenkit": string(formatZenkit(d)), "nullboard": formatNullboard(d, time.Now(), false),
 		"obsidian": formatObsidianKanban(d, false), "orgmode": formatOrgMode(d, false), "kanri": string(formatKanri(d, time.Now(), false))}
 	formats["mbox"] = formatMailbox(d)

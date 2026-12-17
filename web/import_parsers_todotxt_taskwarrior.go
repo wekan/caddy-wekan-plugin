@@ -86,7 +86,7 @@ func parseTodoTxt(text string) (jsObject, error) {
 				tags = append(tags, unspace(m[1]))
 			} else if m := todoContext.FindStringSubmatch(w); m != nil {
 				tags = append(tags, "@"+unspace(m[1]))
-			} else if m := todoPair.FindStringSubmatch(w); m != nil && m[1] == "wekan-field" && strings.Contains(m[2], "%3A") {
+			} else if m := todoPair.FindStringSubmatch(w); m != nil && (m[1] == "wekan-description" || (m[1] == "wekan-field" && strings.Contains(m[2], "%3A"))) {
 				note := todoFieldUnescape.Replace(unspace(m[2]))
 				notes = append(notes, todoSprintUnescape.Replace(note))
 			} else if m := todoPair.FindStringSubmatch(w); m != nil && m[1] == "wekan-assignee" {

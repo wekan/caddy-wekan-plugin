@@ -1178,7 +1178,10 @@ func contains(list []string, s string) bool {
 var priorityLabel = regexp.MustCompile(`^priority:([A-Z])$`)
 
 // formatTodoTxt is todoTxtFormat.js: a card a line.
-func formatTodoTxt(d extBoard, includePeople bool) string {
+func formatTodoTxt(d extBoard, want exportWant) string {
+	noteValue := func(value string) string {
+		return jsCollapse(todoFieldEscape.Replace(todoSprintEscape.Replace(value)), "_")
+	}
 	sprints := exportSprintNames(d)
 	releases := make(map[string]string, len(d.Releases))
 	for _, release := range d.Releases {
@@ -1246,20 +1249,21 @@ func formatTodoTxt(d extBoard, includePeople bool) string {
 		if i.ListTitle != "" {
 			tail = append(tail, "list:"+respace(i.ListTitle))
 		}
-		if includePeople {
+		if want["people"] {
 			for _, name := range uniqStrings(people(i)) {
 				if value := respace(todoSprintEscape.Replace(name.(string))); value != "" {
 					tail = append(tail, "wekan-assignee:"+value)
 				}
 			}
 		}
+		if want["description"] && i.Description != "" {
+			tail = append(tail, "wekan-description:"+noteValue(i.Description))
+		}
 		for _, field := range i.CustomFields {
 			if field.Key == "Priority" && priorityLabel.MatchString("priority:"+strings.ToUpper(jsTrim(cdString(field.Value)))) {
 				continue
 			}
-			note := todoSprintEscape.Replace(field.Key + ": " + cdString(field.Value))
-			note = todoFieldEscape.Replace(note)
-			tail = append(tail, "wekan-field:"+respace(note))
+			tail = append(tail, "wekan-field:"+noteValue(field.Key+": "+cdString(field.Value)))
 		}
 		if sprint := respace(todoSprintEscape.Replace(sprints[i.SprintID])); sprint != "" {
 			tail = append(tail, "sprint:"+sprint)
@@ -1305,7 +1309,7 @@ func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format s
 	case "opml":
 		return []byte(formatOpml(d, want["people"]))
 	case "todotxt":
-		return []byte(formatTodoTxt(d, want["people"]))
+		return []byte(formatTodoTxt(d, want))
 	case "taskwarrior":
 		return []byte(formatTaskwarrior(d, want["people"]))
 	case "zenkit":
