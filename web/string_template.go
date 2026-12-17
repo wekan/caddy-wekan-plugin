@@ -305,6 +305,17 @@ func expandTemplateBoundedGroup(pattern, subject, flags, end string) (string, []
 			return "(?:" + block.String() + ")*?", nil, true
 		}
 	}
+	// Mark the final consuming block so captures from earlier branches
+	// can be discarded without changing the order of alternatives.
+	if match[1] == "?:" && match[6] == "?" && body.Op == syntax.OpQuest && body.Flags&syntax.NonGreedy != 0 {
+		block := body.Sub[0]
+		width := templateRegexMinimumWidth(block)
+		if width > 0 && (open || subjectLength/width <= maximum) && block.MaxCap() > 0 && templatePositiveCaptures(block) {
+			names := parsed.CapNames()[1:]
+			names[0] = "#lastBlock"
+			return "(" + block.String() + ")*?", names, true
+		}
+	}
 	// Lazy optional blocks skip empty slots first. If every block consumes
 	// a unique prefix and the upper bound cannot bind, the same choices are
 	// made by a lazy star. Its captures come from the last consumed block.
@@ -780,6 +791,23 @@ func templateDeterministicBlock(re *syntax.Regexp, boundaries []rune) bool {
 	return false
 }
 
+// Empty captures at a shared boundary cannot be attributed by position.
+func templatePositiveCaptures(re *syntax.Regexp) bool {
+	// A repeated child needs its own iteration boundary.
+	if (re.Op == syntax.OpPlus || re.Op == syntax.OpStar || re.Op == syntax.OpRepeat && re.Max != 1) && re.MaxCap() > 0 {
+		return false
+	}
+	if re.Op == syntax.OpCapture && templateRegexMinimumWidth(re) == 0 {
+		return false
+	}
+	for _, child := range re.Sub {
+		if !templatePositiveCaptures(child) {
+			return false
+		}
+	}
+	return true
+}
+
 // A positive minimum bounds the number of consuming iterations.
 func templateRegexMinimumWidth(re *syntax.Regexp) int {
 	switch re.Op {
@@ -1002,7 +1030,7 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	names := re.SubexpNames()
 	if len(capture) != 0 {
 		logicalNames := capture
-		if strings.HasPrefix(capture[0], "#iteration:") {
+		if capture[0] == "#lastBlock" || strings.HasPrefix(capture[0], "#iteration:") {
 			logicalNames = capture[1:]
 		}
 		names = append([]string{""}, logicalNames...)
@@ -1020,7 +1048,14 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 		matches = templateEmptyMatches(re, value, matches)
 	}
 	for _, m := range matches {
-		if len(capture) > 0 && strings.HasPrefix(capture[0], "#iteration:") {
+		if len(capture) > 0 && capture[0] == "#lastBlock" {
+			for i := 4; i < len(m); i += 2 {
+				if m[i] < m[2] {
+					m[i], m[i+1] = -1, -1
+				}
+			}
+			m = append(m[:2], m[4:]...)
+		} else if len(capture) > 0 && strings.HasPrefix(capture[0], "#iteration:") {
 			logical := append([]int(nil), m[:2]...)
 			stride := 2 * len(capture)
 			minimum, _ := strconv.Atoi(strings.TrimPrefix(capture[0], "#iteration:"))

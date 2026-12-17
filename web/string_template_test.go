@@ -1211,6 +1211,30 @@ func TestTemplateRegexInternalDelimiterCaptures(t *testing.T) {
 }
 
 func TestTemplateRegexAmbiguousBranches(t *testing.T) {
+	{
+		got, ok := templateRegexReplace(strings.Repeat("a", 2399) + "!", "^(?:(?:(?<left>a{2})|(?<right>a{3}))??){1200,}?!$", "", "[$<left>/$<right>]")
+		if !ok || got != "[/aaa]" {
+			t.Errorf("odd separate captures: got %q (%t)", got, ok)
+		}
+	}
+	{
+		got, ok := templateRegexReplace(strings.Repeat("a", 2401) + "!", "^(?:(?:(?<right>a{3})|(?<left>a{2}))??){1200,}?!$", "", "[$<left>/$<right>]")
+		if !ok || got != "[aa/]" {
+			t.Errorf("reversed separate captures: got %q (%t)", got, ok)
+		}
+	}
+	{
+		got, ok := templateRegexReplace(strings.Repeat("a", 2400) + "!", "^(?:(?:(?<left>a{2})|(?<right>a{3}))??){1200,}?!$", "", "[$<left>/$<right>]")
+		if !ok || got != "[aa/]" {
+			t.Errorf("even separate captures: got %q (%t)", got, ok)
+		}
+	}
+	{
+		got, ok := templateRegexReplace(strings.Repeat("a", 0) + "!", "^(?:(?:(?<left>a{2})|(?<right>a{3}))??){1200,}?!$", "", "[$<left>/$<right>]")
+		if !ok || got != "[/]" {
+			t.Errorf("empty separate captures: got %q (%t)", got, ok)
+		}
+	}
 	for _, tc := range []struct{ branches, input, want string }{
 		{"a{2}|a{3}", strings.Repeat("a", 2400) + "!", "[aa]"},
 		{"a{3}|a{2}", strings.Repeat("a", 2400) + "!", "[aaa]"},
