@@ -258,6 +258,11 @@ func parseTaskwarrior(text string) (jsObject, error) {
 			continue
 		}
 		for _, kv := range obj {
+			if kv.Key == "assigned" {
+				if _, ok := kv.Value.(string); ok {
+					continue
+				}
+			}
 			if !contains(twMapped, kv.Key) && !contains(twIgnored, kv.Key) {
 				unsupported = append(unsupported, importUnsupportedObj(at+"/"+kv.Key, "Taskwarrior attribute "+kv.Key+" has no WeKan field"))
 			}
@@ -320,6 +325,9 @@ func parseTaskwarrior(text string) (jsObject, error) {
 			title = jsTrim(d)
 		}
 		t.set("title", title)
+		if assigned, ok := jsGet(obj, "assigned").(string); ok && jsTrim(assigned) != "" {
+			t.set("assignees", uniqStrings([]string{jsTrim(assigned)}))
+		}
 		desc := ""
 		if d, ok := jsGet(obj, "wekandescription").(string); ok {
 			desc = d
