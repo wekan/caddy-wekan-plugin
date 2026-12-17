@@ -1067,9 +1067,6 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 	if hi < lo {
 		return results, true
 	}
-	if hi > work/size/len(terms) {
-		return nil, false
-	}
 	stops := make([]int, size)
 	for i, offset := range offsets {
 		stops[i] = -1
@@ -1089,6 +1086,11 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 			}
 		}
 		if n < hi {
+			// Charge only the layers actually evaluated.
+			work -= size * len(terms)
+			if work < 0 {
+				return nil, false
+			}
 			for k := len(terms) - 1; k >= 0; k-- {
 				t := terms[k]
 				pos := -1
@@ -1141,6 +1143,7 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 				ends, row = row, ends
 			}
 		}
+		stable := n < hi
 		for i, j := range ends {
 			if width == 0 && n >= lo {
 				j = positive[i]
@@ -1154,8 +1157,19 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 					current[i].last = offsets[i]
 				}
 			}
+			if current[i] != next[i] {
+				stable = false
+			}
 		}
 		current, next = next, current
+		// Equal endpoints and final captures are a fixed point until
+		// the transition changes from optional to required iterations.
+		if stable {
+			if n < lo {
+				break
+			}
+			n = lo
+		}
 	}
 	for i, m := range next {
 		if m.finish >= 0 {
