@@ -2626,6 +2626,17 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       reloadBoard(true);
     }, function (err) { window.alert((err && (err.reason || err.message)) || String(err)); });
   });
+  up.on('click', '.js-restore-board', async function (event, button) {
+    event.preventDefault();
+    button.disabled = true;
+    try {
+      await window.Meteor.callAsync('restoreBoard', button.closest('li.js-board').dataset.id);
+      await up.reload('.board-list-wrapper');
+    } catch (err) {
+      button.disabled = false;
+      window.alert(err.reason || err.message || String(err));
+    }
+  });
   up.compiler('.js-all-boards-sidebar-multiselection', function (toggle) {
     var wrapper = toggle.closest('.board-list-wrapper');
     var boxes = Array.from(wrapper.querySelectorAll('.js-toggle-board-multi-selection'));
@@ -2641,14 +2652,39 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     }
     var duplicate = button(wrapper, 'duplicate-board', 'board-header-btn js-duplicate-selected-boards');
     toggle.after(duplicate);
-    duplicate.hidden = true;
+    var archive = button(wrapper, 'archive-selection', 'board-header-btn js-archive-selected-boards');
+    duplicate.after(archive);
+    archive.hidden = duplicate.hidden = true;
+    archive.onclick = async function () {
+      var pending = selected();
+      for (var box of pending) {
+        var tile = box.closest('li.js-board');
+        if (!window.confirm(label('archive-board-confirm') + ' ' + tile.querySelector('.board-list-item-name').textContent)) return;
+      }
+      toggle.disabled = archive.disabled = duplicate.disabled = true;
+      boxes.forEach(function (box) { box.disabled = true; });
+      try {
+        for (var item of pending) {
+          await window.Meteor.callAsync('archiveBoard', item.closest('li.js-board').dataset.id);
+          item.checked = false;
+          item.closest('li.js-board').remove();
+        }
+      } catch (err) {
+        window.alert(err.reason || err.message || String(err));
+      } finally {
+        toggle.disabled = false;
+        boxes.forEach(function (box) { box.disabled = false; });
+        update();
+        up.reload('.board-list-wrapper').catch(function () { window.location.reload(); });
+      }
+    };
     function selected() { return boxes.filter(function (box) { return box.checked; }); }
-    function update() { duplicate.disabled = !selected().length; }
+    function update() { archive.disabled = duplicate.disabled = !selected().length; }
     boxes.forEach(function (box) { box.addEventListener('change', update); });
     toggle.onclick = function () {
       var active = toggle.getAttribute('aria-pressed') !== 'true';
       toggle.setAttribute('aria-pressed', String(active));
-      duplicate.hidden = !active;
+      archive.hidden = duplicate.hidden = !active;
       boxes.forEach(function (box) { box.hidden = !active; box.checked = false; });
       update();
     };
@@ -2678,6 +2714,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         row.style.display = 'block';
         var input = inputs[key] = document.createElement('input');
         input.type = 'checkbox';
+        input.setAttribute('role', 'checkbox');
         input.dataset.field = key;
         input.onchange = function () { set(key, input.checked); };
         row.append(input, ' ' + label(names[key] || key));

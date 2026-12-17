@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
@@ -139,6 +140,8 @@ func (s *Server) methods() map[string]methodFunc {
 		"importScoped":                      s.methodImportScoped,
 		"importReportForBoard":              s.methodImportReportForBoard,
 		"outgoingWebhooks":                  s.methodOutgoingWebhooks,
+		"archiveBoard":                      s.boardArchiveMethod(true),
+		"restoreBoard":                      s.boardArchiveMethod(false),
 		"copyBoard":                         s.methodCopyBoard,
 		"copyCard":                          s.methodCopyCard,
 		"repositoryLinkedCards":             s.methodRepositoryLinkedCards,
@@ -1073,4 +1076,37 @@ func (s *Server) methodWatch(r *http.Request, u *User, args []json.RawMessage) (
 	}
 	s.hub.publishFrom(doc.BoardID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	return true, nil
+}
+
+func (s *Server) boardArchiveMethod(archive bool) methodFunc {
+	return func(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+		id, err := stringArg(args, 0)
+		if err != nil {
+			return nil, err
+		}
+		boards := s.db.Collection("boards")
+		filter := bson.M{"_id": eq(id)}
+		if !u.IsAdmin {
+			filter["members"] = bson.M{"$elemMatch": bson.M{"userId": eq(u.ID), "isAdmin": true, "isActive": true}}
+		}
+		now := time.Now().UTC()
+		set := bson.M{"archived": archive, "modifiedAt": now}
+		update := bson.M{"$set": set}
+		if archive {
+			set["archivedAt"] = now
+		} else {
+			update["$unset"] = bson.M{"archivedAt": ""}
+		}
+		result, err := boards.UpdateOne(r.Context(), filter, update)
+		if err != nil {
+			return nil, err
+		}
+		if result.MatchedCount == 0 {
+			if errors.Is(boards.FindOne(r.Context(), bson.M{"_id": eq(id)}).Err(), mongo.ErrNoDocuments) {
+				return nil, &methodError{"error-board-doesNotExist", "Board not found"}
+			}
+			return nil, &methodError{"error-board-notAdmin", "Board administration required"}
+		}
+		return true, nil
+	}
 }
