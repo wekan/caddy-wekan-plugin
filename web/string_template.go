@@ -282,12 +282,12 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 	if maximum < 1 || maximum < minimum || maximum > maxTemplateValue {
 		return "", nil, false
 	}
-	parsed, err := syntax.Parse("("+match[2]+")", syntax.Perl)
+	parsed, err := syntax.Parse(flags+"("+match[2]+")", syntax.Perl)
 	if err != nil {
 		if rewritten, compiled := compileTemplateNestedRepeat(match[2]); compiled != nil {
 			match[2] = rewritten
 			group = "(?:" + rewritten + ")"
-			parsed, err = syntax.Parse("("+rewritten+")", syntax.Perl)
+			parsed, err = syntax.Parse(flags+"("+rewritten+")", syntax.Perl)
 		}
 	}
 	if err != nil || parsed.Op != syntax.OpCapture {
@@ -339,7 +339,7 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 		// order of the terms so lazy choices can still consume last.
 		if sequence {
 			if subjectLength/width > 16 {
-				subjectLength = templateLiteralBudget(body, subject, flags)
+				subjectLength = templateScalarBudget(body, subject)
 			}
 			minimum = min(minimum, subjectLength/width+1)
 		}
@@ -497,45 +497,50 @@ func compileTemplateNestedRepeat(pattern string) (string, *regexp.Regexp) {
 	return pattern, compiled
 }
 
-// Testing subject suffixes preserves the meaning only of expressions whose
-// assertions do not depend on the position or the preceding character.
-// Count only scalars the repeated literals can consume. Unrelated text
-// before or after a match should not force thousands of empty copies.
-func templateLiteralBudget(body *syntax.Regexp, subject, flags string) int {
-	literals := map[rune]bool{}
+// Each consuming iteration uses at least one matching scalar. Count
+// each position once even if multiple terms can consume it.
+func templateScalarBudget(body *syntax.Regexp, subject string) int {
+	var terms []syntax.Inst
 	var collect func(*syntax.Regexp) bool
 	collect = func(re *syntax.Regexp) bool {
 		switch re.Op {
 		case syntax.OpLiteral:
-			if re.Flags&syntax.FoldCase != 0 {
-				return false
+			for i := range re.Rune {
+				terms = append(terms, syntax.Inst{Op: syntax.InstRune, Rune: re.Rune[i : i+1], Arg: uint32(re.Flags & syntax.FoldCase)})
 			}
-			for _, r := range re.Rune {
-				literals[r] = true
-			}
-		case syntax.OpConcat, syntax.OpCapture, syntax.OpQuest, syntax.OpRepeat, syntax.OpAlternate:
+		case syntax.OpCharClass:
+			terms = append(terms, syntax.Inst{Op: syntax.InstRune, Rune: re.Rune})
+		case syntax.OpConcat, syntax.OpCapture, syntax.OpQuest, syntax.OpRepeat, syntax.OpAlternate, syntax.OpStar, syntax.OpPlus:
 			for _, child := range re.Sub {
 				if !collect(child) {
 					return false
 				}
 			}
+		case syntax.OpBeginLine, syntax.OpEndLine, syntax.OpBeginText, syntax.OpEndText, syntax.OpWordBoundary, syntax.OpNoWordBoundary, syntax.OpEmptyMatch:
+			// Assertions and empty matches consume no characters.
 		default:
 			return false
 		}
 		return true
 	}
-	if strings.Contains(flags, "i") || !collect(body) {
-		return utf8.RuneCountInString(subject)
+	length := utf8.RuneCountInString(subject)
+	if !collect(body) || len(terms)*length > 1000000 {
+		return length
 	}
 	count := 0
 	for _, r := range subject {
-		if literals[r] {
-			count++
+		for i := range terms {
+			if terms[i].MatchRune(r) {
+				count++
+				break
+			}
 		}
 	}
 	return count
 }
 
+// Testing subject suffixes preserves the meaning only of expressions whose
+// assertions do not depend on the position or the preceding character.
 func templateRegexIsUnanchored(re *syntax.Regexp) bool {
 	switch re.Op {
 	case syntax.OpBeginLine, syntax.OpEndLine, syntax.OpBeginText, syntax.OpEndText,

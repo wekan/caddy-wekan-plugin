@@ -1032,6 +1032,21 @@ func TestTemplateRegexAssertionSequence(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexNestedOptionalClasses(t *testing.T) {
+	prefix := strings.Repeat("z", 750)
+	for _, tc := range []struct{ input, pattern, flags, want string }{
+		{"abc1234!", `(?:(?:(?<left>[a-c]{3})?(?<right>[0-9]{4})?)??){1200,10000}?!$`, "", "[abc/1234]"},
+		{"abc1234!", `(?:(?:(?<left>[^z0-9!]{3})?(?<right>[0-9]{4})?)??){1200,10000}?!$`, "", "[abc/1234]"},
+		{"AaABcDd!", `(?:(?:(?<left>a{3})?(?<right>[b-d]{4})?)??){1200,10000}?!$`, "i", "[AaA/BcDd]"},
+		{"123    !", `(?:(?:(?<left>\d{3})?(?<right>\s{4})?)??){1200,10000}?!$`, "", "[123/    ]"},
+	} {
+		got, ok := templateRegexReplace(prefix+tc.input, tc.pattern, tc.flags, "[$<left>/$<right>]")
+		if !ok || got != prefix+tc.want {
+			t.Errorf("%s: got %q (%t), want suffix %q", tc.pattern, strings.TrimPrefix(got, prefix), ok, tc.want)
+		}
+	}
+}
+
 func TestTemplateRegexNestedOptionalSequence(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
 		{"aaabbbb!", "^(?:(?:(?<left>a{3})?(?<right>b{4})?)?){1200,10000}?!$", "[/]"},
