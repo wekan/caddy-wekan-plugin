@@ -295,10 +295,10 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 	}
 	body := parsed.Sub[0]
 	// Lazy optional blocks skip empty slots first. If every block consumes
-	// a fixed width and the upper bound cannot bind, the same choices are
+	// a unique prefix and the upper bound cannot bind, the same choices are
 	// made by a lazy star. Its captures come from the last consumed block.
 	if match[1] == "?:" && match[6] == "?" && body.Op == syntax.OpQuest && body.Flags&syntax.NonGreedy != 0 &&
-		templateFixedBlock(body.Sub[0]) {
+		templateDeterministicBlock(body.Sub[0]) {
 		width := templateRegexMinimumWidth(body.Sub[0])
 		if width > 0 && (open || subjectLength/width <= maximum) {
 			return "(?:" + body.Sub[0].String() + ")*?", nil, true
@@ -596,7 +596,7 @@ func expandTemplateIterations(group string, minimum, maximum int, lazy string) s
 		strings.Repeat(")?"+lazy, maximum-minimum)
 }
 
-// Remove captures and exact counts from a fixed block before wrapping
+// Remove captures and exact counts from a deterministic block before wrapping
 // it in a counted repeat. RE2 limits the product of nested counts.
 func templateUncapturedBlock(re *syntax.Regexp) string {
 	switch re.Op {
@@ -617,29 +617,58 @@ func templateUncapturedBlock(re *syntax.Regexp) string {
 	return re.String()
 }
 
-// Every capture in a fixed block participates on every iteration.
-func templateFixedBlock(re *syntax.Regexp) bool {
+// Each block must have a unique end at any given start, and all
+// captures must participate. Distinct initial literals disambiguate
+// alternatives even when their lengths differ.
+func templateInitialLiteral(re *syntax.Regexp) (rune, bool) {
+	for re.Op == syntax.OpConcat || re.Op == syntax.OpRepeat {
+		re = re.Sub[0]
+	}
+	if re.Op != syntax.OpLiteral || len(re.Rune) == 0 || re.Flags&syntax.FoldCase != 0 {
+		return 0, false
+	}
+	return re.Rune[0], true
+}
+
+func templateUniformWidth(re *syntax.Regexp) bool {
+	for _, sub := range re.Sub {
+		if re.Op == syntax.OpAlternate && templateRegexMinimumWidth(sub) != templateRegexMinimumWidth(re) {
+			return false
+		}
+		if !templateUniformWidth(sub) {
+			return false
+		}
+	}
+	return true
+}
+
+func templateDeterministicBlock(re *syntax.Regexp) bool {
 	switch re.Op {
 	case syntax.OpAlternate:
 		width := templateRegexMinimumWidth(re)
+		starts := map[rune]bool{}
+		distinct, fixed := true, true
 		for _, branch := range re.Sub {
-			// A capture inside only one branch could retain a stale value.
-			if branch.MaxCap() != 0 || !templateFixedBlock(branch) || templateRegexMinimumWidth(branch) != width {
+			if branch.MaxCap() != 0 || !templateDeterministicBlock(branch) {
 				return false
 			}
+			first, ok := templateInitialLiteral(branch)
+			distinct = distinct && ok && !starts[first]
+			starts[first] = true
+			fixed = fixed && templateRegexMinimumWidth(branch) == width && templateUniformWidth(branch)
 		}
-		return true
+		return fixed || distinct
 	case syntax.OpLiteral, syntax.OpCharClass, syntax.OpAnyChar, syntax.OpAnyCharNotNL:
 		return true
 	case syntax.OpCapture, syntax.OpConcat:
 		for _, sub := range re.Sub {
-			if !templateFixedBlock(sub) {
+			if !templateDeterministicBlock(sub) {
 				return false
 			}
 		}
 		return true
 	case syntax.OpRepeat:
-		return re.Min > 0 && re.Min == re.Max && templateFixedBlock(re.Sub[0])
+		return re.Min > 0 && re.Min == re.Max && templateDeterministicBlock(re.Sub[0])
 	}
 	return false
 }

@@ -1090,6 +1090,21 @@ func TestTemplateRegexNestedOptionalSequence(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexVariableAlternatives(t *testing.T) {
+	const pattern = "^(?:(?<left>a{2}|b{3}|c{4})??){1100,1200}?!$"
+	run := strings.Repeat("aabbbcccc", 399)
+	for _, tc := range []struct{ input, want string }{
+		{run + "ccccaa!", "[aa]"},
+		{run + "aabbbcccc!", "[cccc]"},
+		{run + "aabbbccccaa!", run + "aabbbccccaa!"},
+	} {
+		got, ok := templateRegexReplace(tc.input, pattern, "", "[$<left>]")
+		if !ok || got != tc.want {
+			t.Errorf("variable alternatives length %d: got length %d (%t)", len(tc.input), len(got), ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteAlternatives(t *testing.T) {
 	const pattern = "(?:(?<left>[a-c]{3}|(?:[0-9]{2}|[D-F]{2})x)??){1100,1200}?!$"
 	run := strings.Repeat("abc12xDFx", 400)
