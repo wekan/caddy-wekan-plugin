@@ -144,3 +144,28 @@ func TestRepositoryFileRedirects(t *testing.T) {
 		}
 	}
 }
+
+func TestRepositoryTickTick(t *testing.T) {
+	old := http.DefaultTransport
+	defer func() { http.DefaultTransport = old }()
+	data := `{"project":{"id":"Project_X","name":"Board"},"tasks":[]}`
+	calls := 0
+	http.DefaultTransport = repositoryTransport(func(r *http.Request) (*http.Response, error) {
+		calls++
+		if r.URL.String() != "https://api.ticktick.com/open/v1/project/Project_X/data" || r.Header.Get("Authorization") != "Bearer synthetic" {
+			t.Fatal("unexpected TickTick request")
+		}
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(data))}, nil
+	})
+	read := func(project string) error {
+		_, err := fetchRepositoryPage(context.Background(), "ticktickapi", "https://api.ticktick.com", project, "", 1, "synthetic", "")
+		return err
+	}
+	if read("Project_X/Lane") != nil || read("Project_X") != nil {
+		t.Fatal("valid snapshot rejected")
+	}
+	data = `{"project":{"id":"elsewhere","name":"Board"},"tasks":[]}`
+	if read("Project_X") == nil || read("Project_X/../other") == nil || calls != 3 {
+		t.Fatal("invalid TickTick scope accepted")
+	}
+}

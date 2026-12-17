@@ -5756,11 +5756,12 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     summary.hidden = !settings || !settings.type;
     document.querySelector('.js-pop-over .js-list-sync-none').hidden = !summary.hidden;
     var editor = document.querySelector('.js-pop-over .js-github-sync');
-    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo'].includes(settings.type) && (settings.public === 'true' || settings.private === 'true')))) {
+    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo', 'ticktickapi'].includes(settings.type) && (settings.public === 'true' || settings.private === 'true')))) {
       editor.hidden = settings.private === 'true';
       editor.dataset.private = settings.private;
       editor.dataset.list = menuList.dataset.list;
       editor.dataset.revision = settings.revision;
+      if (settings.type === 'ticktickapi') editor.elements.provider.add(new Option('TickTick', settings.type));
       editor.elements.provider.value = settings.type || 'github';
       editor.elements.provider.disabled = !!settings.type;
       editor.dataset.lane = menuList.dataset.swimlane;
@@ -5821,7 +5822,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.elements.enabled.checked = settings.enabled !== 'false';
     }
     if (summary.hidden) return;
-    summary.querySelector('.js-list-sync-type').textContent = settings.type;
+    summary.querySelector('.js-list-sync-type').textContent = settings.type === 'ticktickapi' ? 'TickTick' : settings.type;
     summary.querySelector('.js-list-sync-project-key').textContent = settings.project;
     summary.querySelector('.js-list-sync-enabled').checked = settings.enabled !== 'false';
     var stop = summary.querySelector('.js-list-sync-clear');
@@ -5860,7 +5861,42 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   function forgeOrigin(provider) {
     return provider === 'forgejo' ? 'https://codeberg.org' : provider === 'gitea' ? 'https://gitea.com' : '';
   }
+  // TickTick returns one project snapshot. Never infer deletions from a column.
+  function tickTickTasks(data, key) {
+    var [project, column] = key.split('/');
+    var valid = id => typeof id === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(id);
+    var columns = new Set(), seen = new Set(), tasks = new Map();
+    if (!data || data.project?.id !== project || !Array.isArray(data.tasks) || data.tasks.length > 20000 ||
+        (data.columns !== undefined && (!Array.isArray(data.columns) || data.columns.length > 20000))) {
+      throw new Error('Invalid TickTick project');
+    }
+    for (var item of data.columns || []) {
+      if (!valid(item?.id) || columns.has(item.id) || (item.projectId !== undefined && item.projectId !== project) ||
+          typeof item.name !== 'string' || !item.name.trim()) throw new Error('Invalid TickTick column');
+      columns.add(item.id);
+    }
+    if (column && (!columns.has(column) || (data.tasks.length && !data.tasks.some(t => Object.hasOwn(t, 'columnId'))))) {
+      throw new Error('Missing TickTick column');
+    }
+    for (var task of data.tasks) {
+      if (!valid(task?.id) || seen.has(task.id) || task.projectId !== project ||
+          typeof task.title !== 'string' || !task.title.trim() ||
+          (column && task.columnId && !columns.has(task.columnId))) throw new Error('Invalid TickTick task');
+      seen.add(task.id);
+      if (column && task.columnId !== column) continue;
+      var notes = [task.desc, task.content].filter(value => typeof value === 'string' && value.trim());
+      tasks.set(task.id, { number: task.id, title: task.title, body: Array.from(new Set(notes)).join('\n\n'),
+        state: task.status === 2 ? 'closed' : 'open' });
+    }
+    return tasks;
+  }
+
   async function publicRepositoryIssues(provider, project, filter, signal, saved) {
+    if (provider === 'ticktickapi') {
+      if (!saved) throw new Error('Missing TickTick credential');
+      page = 1;
+      return tickTickTasks(await read(''), project);
+    }
     var gitlab = provider === 'gitlab';
     var forge = forgeOrigin(provider);
     var target = gitlab
@@ -6315,7 +6351,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
           String(form.elements.sprint.checked) !== form.dataset.sprint ||
           String(form.elements.releases.checked) !== form.dataset.releases || form.elements.project.value !== form.dataset.project ||
           form.elements.filterId.value !== form.dataset.filter ||
-          (issue.state !== 'open' && !(issue.state === 'closed' && (form.dataset.archive === 'true' || form.dataset.status === 'true')))) return;
+          (issue.state !== 'open' && !(issue.state === 'closed' && (form.dataset.archive === 'true' || form.dataset.status === 'true' || form.elements.provider.value === 'ticktickapi')))) return;
       var add = document.createElement('input');
       add.type = 'button';
       add.className = 'js-import-github-issue';

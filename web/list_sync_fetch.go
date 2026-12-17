@@ -99,6 +99,20 @@ func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter stri
 	var path string
 	header, auth := "Authorization", "token "+token
 	switch kind {
+	case "ticktickapi":
+		if !tickTickTarget.MatchString(project) || filter != "" || issue != "" || page != 1 {
+			return nil, invalid
+		}
+		id, _, _ := strings.Cut(project, "/")
+		body, err := repositoryGet(ctx, origin+"/open/v1/project/"+id+"/data", "Authorization", "Bearer "+token)
+		var snapshot struct {
+			Project struct{ ID, Name string }
+			Tasks   []json.RawMessage
+		}
+		if err != nil || len(body) > 4<<20 || json.Unmarshal(body, &snapshot) != nil || snapshot.Project.ID != id || strings.TrimSpace(snapshot.Project.Name) == "" || snapshot.Tasks == nil || len(snapshot.Tasks) > 20000 {
+			return nil, invalid
+		}
+		return body, nil
 	case "github":
 		if !githubSyncTarget.MatchString(project) || strings.Count(project, "/") != 1 {
 			return nil, invalid

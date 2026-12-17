@@ -226,6 +226,8 @@ func repositoryProvider(r *http.Request) (string, string) {
 
 func publicProvider(name string) (string, string) {
 	switch name {
+	case "ticktickapi":
+		return name, "https://api.ticktick.com"
 	case "", "github":
 		return "github", "https://api.github.com"
 	case "forgejo":
@@ -239,10 +241,15 @@ func publicProvider(name string) (string, string) {
 }
 
 func repositoryKey(provider, origin, project string) string {
+	if provider == "ticktickapi" {
+		project, _, _ = strings.Cut(project, "/")
+	}
 	key, _ := json.Marshal([]string{provider, origin, project})
 	return string(key)
 }
 
+var tickTickTarget = regexp.MustCompile(`^([a-zA-Z0-9_-]{1,128}(?:/[a-zA-Z0-9_-]{1,128})?)$`)
+var tickTickID = regexp.MustCompile(`^[a-zA-Z0-9_-]{1,128}$`)
 var forgeSyncTarget = regexp.MustCompile(`^([a-z0-9_.-]{1,100}/[a-z0-9_.-]{1,100})(?:[@/]([1-9][0-9]{0,15}))?$`)
 var githubSyncTarget = regexp.MustCompile(`^([a-z0-9][a-z0-9-]{0,38}/[a-z0-9_.-]{1,100})(?:/([1-9][0-9]{0,15}))?$`)
 var githubMilestone = regexp.MustCompile(`^[1-9][0-9]{0,15}$`)
@@ -262,7 +269,7 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	project := strings.ToLower(strings.TrimSpace(targetProject))
 	provider, origin := publicProvider(name)
 	forge := provider == "gitea" || provider == "forgejo"
-	if provider == "" || len(project) > 218 || (!forge && len(project) > 157) {
+	if provider == "" || (provider != "ticktickapi" && (len(project) > 218 || (!forge && len(project) > 157))) {
 		return http.StatusBadRequest
 	}
 	pattern := githubSyncTarget
@@ -272,15 +279,26 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	if provider == "gitlab" {
 		pattern = gitlabSyncTarget
 	}
+	if provider == "ticktickapi" {
+		if !method || filterID != "" || releases || people || sprint || archiveCards || issueDetails || syncComments || syncLabels || username != "" {
+			return http.StatusBadRequest
+		}
+		project = strings.TrimSpace(targetProject)
+		pattern = tickTickTarget
+		syncState = true
+	}
 	target := pattern.FindStringSubmatch(project)
-	milestone := strings.TrimSpace(filterID)
-	if target == nil || (milestone != "" && (!githubMilestone.MatchString(milestone) ||
-		(target[2] != "" && target[2] != milestone))) {
+	if target == nil {
 		return http.StatusBadRequest
 	}
 	project = target[1]
-	if milestone == "" {
-		milestone = target[2]
+	milestone := strings.TrimSpace(filterID)
+	if len(target) > 2 {
+		if milestone == "" {
+			milestone = target[2]
+		} else if !githubMilestone.MatchString(milestone) || (target[2] != "" && target[2] != milestone) {
+			return http.StatusBadRequest
+		}
 	}
 	if id == "" || strings.HasPrefix(project, "./") || strings.HasPrefix(project, "../") || strings.HasSuffix(project, "/.") ||
 		strings.HasSuffix(project, "/..") || (enabled != "true" && enabled != "false") {
@@ -327,6 +345,9 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 		filter["syncSource.type"] = provider
 	} else {
 		filter["syncSource"] = bson.M{"$exists": false}
+	}
+	if provider == "ticktickapi" && token == "" {
+		return http.StatusBadRequest
 	}
 	oldLifetime := list.Lifetime
 	if list.Lifetime == "" {
@@ -423,7 +444,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	id, lane := r.PostFormValue("list"), r.PostFormValue("lane")
 	revision, number := r.PostFormValue("revision"), r.PostFormValue("number")
 	title, body := strings.TrimSpace(r.PostFormValue("title")), r.PostFormValue("body")
-	if !validID(id) || !validID(lane) || revision == "" || !githubIssueNumber.MatchString(number) ||
+	if !validID(id) || !validID(lane) || revision == "" || (provider == "ticktickapi" && !tickTickID.MatchString(number)) || (provider != "ticktickapi" && !githubIssueNumber.MatchString(number)) ||
 		title == "" || len(title) > 4096 || len(body) > 262144 || strings.ContainsRune(title+body, 0) {
 		w.WriteHeader(http.StatusBadRequest)
 		return
@@ -588,6 +609,9 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		}
 	}
 	description := strings.TrimSpace(body + "\n\nSource: #" + number + " " + link)
+	if provider == "ticktickapi" {
+		description = body
+	}
 	if !list.SyncSource.SyncDescription() {
 		description = ""
 	}
