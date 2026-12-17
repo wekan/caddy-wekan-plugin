@@ -121,11 +121,11 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 					title = true
 				case "description":
 					description = true
-				case "startDate", "dueDate", "dueComplete", "subtasks":
+				case "startDate", "dueDate", "reminderDate", "dueComplete", "subtasks":
 					if (field == "startDate" && provider == "googletasks") || (field == "subtasks" && !taskHierarchy(provider)) {
 						return nil, invalid
 					}
-					if !taskProvider(provider) || (field == "dueComplete" && provider != "ticktickapi") {
+					if !taskProvider(provider) || (field == "reminderDate" && provider != "mstodo") || (field == "dueComplete" && provider != "ticktickapi") {
 						return nil, invalid
 					}
 					if !slices.Contains(taskFields, field.(string)) {
@@ -603,7 +603,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 					return
 				}
 				tasks[f] = raw == "true"
-			case "startDate", "dueDate":
+			case "startDate", "dueDate", "reminderDate":
 				if raw == "clear" {
 					tasks[f] = ""
 					continue
@@ -881,6 +881,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			Revision      any       `bson:"scrumRevision"`
 			Start         any       `bson:"startAt"`
 			Due           any       `bson:"dueAt"`
+			Reminder      any       `bson:"reminderAt"`
 			Complete      any       `bson:"dueComplete"`
 			Last          bson.M    `bson:"syncLastSource"`
 			Custom        any       `bson:"customFields"`
@@ -936,7 +937,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		}
 		for f, v := range tasks {
 			key := taskCardField(f)
-			raw := bson.M{"startAt": card.Start, "dueAt": card.Due, "dueComplete": card.Complete}[key]
+			raw := bson.M{"startAt": card.Start, "dueAt": card.Due, "reminderAt": card.Reminder, "dueComplete": card.Complete}[key]
 			current := plain(raw)
 			if date, ok := current.(time.Time); ok {
 				current = date.UnixMilli()
@@ -1598,6 +1599,8 @@ func taskCardField(f string) string {
 		return "startAt"
 	case "dueDate":
 		return "dueAt"
+	case "reminderDate":
+		return "reminderAt"
 	}
 	return f
 }

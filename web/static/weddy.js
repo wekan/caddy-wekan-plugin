@@ -6566,6 +6566,11 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
           const date = mstodoDate(task[key]);
           if (date !== undefined) fields[field + 'Date'] = date === null ? 'clear' : String(Date.parse(date));
         }
+        if (task.isReminderOn === false) fields.reminderDate = 'clear';
+        else if (task.isReminderOn === true) {
+          const reminder = mstodoDate(task.reminderDateTime);
+          if (reminder) fields.reminderDate = String(Date.parse(reminder));
+        }
         tasks.set(task.id, { number: task.id, title: task.title, body: mstodoBodyText(task.body),
           state: task.status === 'completed' ? 'closed' : 'open', taskFields: fields });
       }
@@ -6860,7 +6865,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         var value = document.createElement('pre');
         value.style.whiteSpace = 'pre-wrap';
         var text = side === 'local' ? data.local[field] : data.conflicts[field];
-        if ((field === 'startDate' || field === 'dueDate') && text) text = new Date(Number(text)).toISOString();
+        if ((field === 'startDate' || field === 'dueDate' || field === 'reminderDate') && text) text = new Date(Number(text)).toISOString();
         value.textContent = text;
         label.appendChild(value);
         group.appendChild(label);

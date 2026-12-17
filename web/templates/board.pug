@@ -1692,7 +1692,7 @@
           | {{t $.L "list-sync-enabled"}}
         if .IsBoardAdmin
           button.js-private-preview(type="button", hidden) {{t $.L "preview"}}
-          div.js-private-results(role="status", data-start-date="{{t $.L `cloud-start-date`}}", data-due-date="{{t $.L `due-date`}}", data-due-complete="{{t $.L `due-complete`}}", data-empty="{{t $.L `no-results`}}")
+          div.js-private-results(role="status", data-start-date="{{t $.L `cloud-start-date`}}", data-reminder-date="🔔 {{t $.L `date`}}", data-due-date="{{t $.L `due-date`}}", data-due-complete="{{t $.L `due-complete`}}", data-empty="{{t $.L `no-results`}}")
           button.js-list-sync-clear.negate(type="button", data-url="/b/{{.Board.ID}}/lists/stop-sync") {{t $.L "list-sync-clear"}}
           p.js-list-sync-error(role="alert", hidden) {{t $.L "error"}}
       if .IsBoardAdmin
