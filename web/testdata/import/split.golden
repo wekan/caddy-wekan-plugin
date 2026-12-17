@@ -5365,10 +5365,6 @@
           "reason": "TickTick reminders have no WeKan place"
         },
         {
-          "path": "/row/7/Repeat",
-          "reason": "repeating task \"RRULE:FREQ=WEEKLY\" is imported once"
-        },
-        {
           "path": "/row/8/Completed Time",
           "reason": "TickTick date \"2026-13-01T00:00:00+0000\" is not in its backup format"
         },
@@ -5410,7 +5406,8 @@
           "swimlane_name": "Default",
           "tags": [
             "won't do"
-          ]
+          ],
+          "recurrence": "weekly"
         }
       ],
       "warnings": [],

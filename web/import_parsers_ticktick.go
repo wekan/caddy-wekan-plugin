@@ -136,9 +136,6 @@ func parseTickTickCsv(text string) (jsObject, error) {
 		if get(cells, "Reminder") != "" {
 			unsupported = append(unsupported, importUnsupportedObj(at+"/Reminder", "TickTick reminders have no WeKan place"))
 		}
-		if r := get(cells, "Repeat"); r != "" {
-			unsupported = append(unsupported, importUnsupportedObj(at+"/Repeat", `repeating task "`+r+`" is imported once`))
-		}
 		ended := ""
 		if status == "1" || status == "2" {
 			ended = date("Completed Time")
@@ -177,6 +174,15 @@ func parseTickTickCsv(text string) (jsObject, error) {
 		if status == "2" {
 			t.set("archived", true)
 		}
+		if rule := get(cells, "Repeat"); rule != "" {
+			if interval := tickTickRecurrence(rule); interval == "" {
+				unsupported = append(unsupported, importUnsupportedObj(at+"/Repeat", `repeating task "`+rule+`" is imported once`))
+			} else if ended != "" {
+				unsupported = append(unsupported, importUnsupportedObj(at+"/Repeat", `the repeat "`+rule+`" of a finished task is not kept`))
+			} else {
+				t.set("recurrence", interval)
+			}
+		}
 		if len(items) > 0 {
 			cl := jsObject{}
 			cl.set("title", "Checklist")
@@ -200,4 +206,45 @@ func parseTickTickCsv(text string) (jsObject, error) {
 	out := importDoc("Imported TickTick backup", csvColumns(columns), tasks, []any{}, unsupported)
 	out.set("swimlanes", lanes)
 	return out, nil
+}
+
+// Only schedules representable by one WeKan interval can be retained.
+func tickTickRecurrence(rule string) string {
+	parts := map[string]string{}
+	for _, part := range strings.Split(strings.TrimPrefix(strings.ToUpper(rule), "RRULE:"), ";") {
+		key, value, ok := strings.Cut(part, "=")
+		key, value = strings.TrimSpace(key), strings.TrimSpace(value)
+		if !ok || value == "" || parts[key] != "" {
+			return ""
+		}
+		switch key {
+		case "FREQ":
+		case "WKST", "BYDAY":
+			switch value {
+			case "MO", "TU", "WE", "TH", "FR", "SA", "SU":
+			default:
+				return ""
+			}
+		case "INTERVAL":
+			if value != "1" {
+				return ""
+			}
+		case "BYMONTHDAY":
+			if day, err := strconv.Atoi(value); err != nil || day < 1 || day > 31 {
+				return ""
+			}
+		default:
+			return ""
+		}
+		parts[key] = value
+	}
+	freq := parts["FREQ"]
+	if (parts["BYDAY"] != "" && freq != "WEEKLY") || (parts["BYMONTHDAY"] != "" && freq != "MONTHLY") {
+		return ""
+	}
+	switch freq {
+	case "DAILY", "WEEKLY", "MONTHLY":
+		return strings.ToLower(freq)
+	}
+	return ""
 }

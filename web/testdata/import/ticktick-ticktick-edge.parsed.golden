@@ -79,7 +79,8 @@
       "swimlane_name": "Default",
       "tags": [
         "won't do"
-      ]
+      ],
+      "recurrence": "weekly"
     },
     {
       "title": "Archived",
@@ -116,10 +117,6 @@
     {
       "path": "/row/7/Reminder",
       "reason": "TickTick reminders have no WeKan place"
-    },
-    {
-      "path": "/row/7/Repeat",
-      "reason": "repeating task \"RRULE:FREQ=WEEKLY\" is imported once"
     },
     {
       "path": "/row/8/Completed Time",
