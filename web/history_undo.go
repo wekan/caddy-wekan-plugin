@@ -759,6 +759,33 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 		}
 		filter := bson.M{"_id": eq(docString(row, "entityId"))}
 		update := bson.M{"$set": bson.M{field: value}}
+		if field == "customFields" && coll == "cards" {
+			if docString(row, "group") != "customFields" {
+				return false
+			}
+			filter["boardId"] = eq(docString(row, "boardId"))
+			filter["deletedAt"] = nil
+			if direction != "restore" {
+				side := "previousContent"
+				if direction == "undo" {
+					side = "newContent"
+				}
+				var raw bson.D
+				if s.db.Collection(coll).FindOne(ctx, filter).Decode(&raw) != nil {
+					return false
+				}
+				current, present := docMap(raw)[field]
+				if canonical(historyContent(field, current, present)) != canonical(row[side]) {
+					return false
+				}
+				// Compare the exact BSON array, preserving document key order, so a
+				// concurrent edit between the read and update cannot be overwritten.
+				filter[field] = bson.M{"$exists": false}
+				if present {
+					filter[field] = bson.M{"$exists": true, "$eq": current}
+				}
+			}
+		}
 		if (field == "resetInterval" && coll == "checklists") || (field == "recurrenceInterval" && coll == "cards") {
 			interval, _ := value.(string)
 			if !validChecklistResetInterval(interval) || docString(row, "group") != historyGroupFor(docString(row, "entityType"), field) {
