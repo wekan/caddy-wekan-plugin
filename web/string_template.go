@@ -1909,7 +1909,7 @@ func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (stri
 	return out.String(), true
 }
 
-// templateChoicePaths distributes nested choices in fixed runs, retaining
+// templateChoicePaths distributes nested choices in scalar runs, retaining
 // left-to-right priority. The original expression still extracts captures.
 // Bound both the intermediate products and the suffix tables they require.
 func templateChoicePaths(node *syntax.Regexp, budget *int) ([][]*syntax.Regexp, bool) {
@@ -1945,8 +1945,27 @@ func templateChoicePaths(node *syntax.Regexp, budget *int) ([][]*syntax.Regexp, 
 		return paths, true
 	default:
 		*budget--
-		if *budget < 0 || !templateFixedSequence(node) {
+		if *budget < 0 {
 			return nil, false
+		}
+		switch node.Op {
+		case syntax.OpPlus, syntax.OpStar, syntax.OpQuest, syntax.OpRepeat:
+			if !templateFixedSequence(node.Sub[0]) || templateRegexMinimumWidth(node.Sub[0]) != 1 {
+				return nil, false
+			}
+		default:
+			if !templateFixedSequence(node) {
+				return nil, false
+			}
+		}
+		if node.Op == syntax.OpLiteral && len(node.Rune) > 1 {
+			var run []*syntax.Regexp
+			for i := range node.Rune {
+				letter := *node
+				letter.Rune = node.Rune[i : i+1]
+				run = append(run, &letter)
+			}
+			return [][]*syntax.Regexp{run}, true
 		}
 		return [][]*syntax.Regexp{{node}}, true
 	}
@@ -2014,6 +2033,7 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 	n := len(offsets)
 	offsets = append(offsets, len(value))
 	type term struct {
+		source                        *syntax.Regexp
 		width                         int
 		re                            *regexp.Regexp
 		ends, window, cost, advancing []int
@@ -2080,7 +2100,7 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 					ends[i] = min(ends[i], i+high)
 				}
 			}
-			sequence = append(sequence, term{width: low, ends: ends, cost: make([]int, n+1), lazy: run.Flags&syntax.NonGreedy != 0})
+			sequence = append(sequence, term{source: run, width: low, ends: ends, cost: make([]int, n+1), lazy: run.Flags&syntax.NonGreedy != 0})
 			return true
 		}
 		if collectRuns(part) && len(sequence) > 0 {
@@ -2206,6 +2226,7 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 		}
 	}
 	var out strings.Builder
+	var best, candidate []int
 	last := 0
 	for at := 0; at <= n; at++ {
 		if start != "" && at != 0 && !(multiline && start == "^" && value[offsets[at]-1] == '\n') {
@@ -2218,7 +2239,14 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 		prev, i := at, at
 		for need[i] != 0 {
 			prev = i
+			var winner []term
+			best = best[:0]
 			for _, sequence := range branches {
+				i = prev
+				if winner != nil && (sequence[0].source == nil || sequence[0].source != winner[0].source) {
+					break
+				}
+				candidate = candidate[:0]
 				if sequence[0].cost[i] >= slots || sequence[0].advancing != nil && sequence[0].advancing[i] >= slots {
 					continue
 				}
@@ -2258,9 +2286,29 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 					if lo > hi {
 						return "", false
 					}
+					candidate = append(candidate, i)
 				}
+				// A shared quantifier chooses its width before the nested
+				// alternative chooses a branch. Ties keep source order.
+				prefer := winner == nil
+				for k := 0; k < min(len(best), len(candidate)) && winner[k].source == sequence[k].source; k++ {
+					if best[k] != candidate[k] {
+						prefer = (candidate[k] < best[k]) == sequence[k].lazy
+						break
+					}
+				}
+				if prefer {
+					winner = sequence
+					best = append(best[:0], candidate...)
+					if len(best) == 0 {
+						best = append(best, i)
+						break
+					}
+				}
+			}
+			if winner != nil {
+				i = best[len(best)-1]
 				slots--
-				break
 			}
 			if i == prev {
 				return "", false

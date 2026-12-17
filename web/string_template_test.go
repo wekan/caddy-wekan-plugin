@@ -2017,3 +2017,22 @@ func TestTemplateRegexCapturedChoicesPriority(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexCapturedChoicesVariable(t *testing.T) {
+	for _, tc := range []struct{ name, pattern, input, flags, want string }{
+		{"greedy", `^(?:(?:z|x(?<outer>(?:(?<left>a+)|(?<right>b{1,3}))(?<tail>[ab]+))q)??){1100,1200}?!$`, "xaaaaaq!", "", "[aaaaa/aaaa//a]"},
+		{"lazy", `^(?:(?:z|x(?<outer>(?:(?<left>a+?)|(?<right>b{1,3}))(?<tail>[ab]+))q)??){1100,1200}?!$`, "xaaaaaq!", "", "[aaaaa/a//aaaa]"},
+		{"bounded", `^(?:(?:z|x(?<outer>(?:(?<left>a+)|(?<right>b{1,3}))(?<tail>[ab]+))q)??){1100,1200}?!$`, "xbbbbq!", "", "[bbbb//bbb/b]"},
+		{"bounded lazy", `^(?:(?:z|x(?<outer>(?:(?<left>a+)|(?<right>b{1,3}?))(?<tail>[ab]+))q)??){1100,1200}?!$`, "xbbbbq!", "", "[bbbb//b/bbb]"},
+		{"long prefix priority", `^(?:(?:z|x(?<outer>(?<left>a+)(?:(?<right>aa)|(?<tail>a)))q)??){1100,1200}?!$`, strings.Repeat("z", 1199) + "xaaaaaq!", "", "[aaaaa/aaaa//a]"},
+		{"prefix priority", `^(?:(?:z|x(?<outer>(?<left>a+)(?:(?<right>aa)|(?<tail>a)))q)??){1100,1200}?!$`, "xaaaaaq!", "", "[aaaaa/aaaa//a]"},
+		{"prefix lazy", `^(?:(?:z|x(?<outer>(?<left>a+?)(?:(?<right>aa)|(?<tail>a)))q)??){1100,1200}?!$`, "xaaaaaq!", "", "[aaaaa/aaa/aa/]"},
+		{"missing suffix", `^(?:(?:z|x(?<outer>(?:(?<left>a+)|(?<right>b{1,3}))(?<tail>[ab]+))q)??){1100,1200}?!$`, "xaaaaaq?", "", "xaaaaaq?"},
+		{"global resets", `(?:(?:z|x(?<outer>(?:(?<left>a+)|(?<right>b{1,3}))(?<tail>[ab]+))q)??){1100,1200}?!`, "xaaaq!xbbq!z!!", "g", "[aaa/aa//a][bb//b/b][///][///]"},
+		{"iteration limit", `^(?:(?:z|x(?<outer>(?:(?<left>a+)|(?<right>b{1,3}))(?<tail>[ab]+))q)??){1100,1200}?!$`, strings.Repeat("z", 1199) + "xaaaaaq!", "", "[aaaaa/aaaa//a]"},
+	} {
+		if got, ok := templateRegexReplace(tc.input, tc.pattern, tc.flags, "[$<outer>/$<left>/$<right>/$<tail>]"); !ok || got != tc.want {
+			t.Errorf("%s: got %.40q (%t), want %q", tc.name, got, ok, tc.want)
+		}
+	}
+}
