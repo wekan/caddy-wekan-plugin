@@ -1747,6 +1747,22 @@ func TestTemplateRegexMixedTailCompositeRepeats(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexCountedCompositeRepeats(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{strings.Repeat("a", 3000) + "!", "^(?<pair>(?<letter>a{1,3})a){1400,99999}!$", "[aa/a]"},
+		{strings.Repeat("a", 3000) + "!", "^(?<pair>(?<letter>a{1,3}?)a){2,1100}!$", "[aaaa/aaa]"},
+		{strings.Repeat("a", 3001) + "!", "^(?<pair>(?<letter>a{1,3}?)a){1500}!$", "[aaa/aa]"},
+		{strings.Repeat("a", 3000) + "!", "^(?<pair>(?<letter>[ab]{1,3})a{1,2}){1400,1500}!$", "[aa/a]"},
+		{strings.Repeat("a", 4401) + "!", "^(?<pair>(?<letter>a{1,3})a){2,1100}!$", strings.Repeat("a", 4401) + "!"},
+		{strings.Repeat("a", 3000) + "!", "^(?<pair>(?<letter>a{1,3})a){1501,99999}!$", strings.Repeat("a", 3000) + "!"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "", "[$<pair>/$<letter>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s: got %.50q (%t)", tc.pattern, got, ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteBranchSearch(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
 		{strings.Repeat("a", 3602) + "!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "aa[/aaa]"},

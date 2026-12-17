@@ -1074,6 +1074,74 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 			stops[i] = offset + m[1]
 		}
 	}
+	// With a unique suffix start and interchangeable scalar matchers,
+	// a block can take every width in [width, maximum]. The preferred
+	// partition fills early blocks first for greedy terms and reserves
+	// as many blocks as possible for lazy terms.
+	if width > 0 && hi > work/size/len(terms) {
+		end := -1
+		for i, stop := range stops {
+			if stop < 0 {
+				continue
+			}
+			if end >= 0 {
+				end = -2
+				break
+			}
+			end = i
+		}
+		if end == -1 {
+			return results, true
+		}
+		maximum, variable := 0, false
+		innerLazy, uniform := false, true
+		for _, term := range terms {
+			maximum += term.high
+			if term.low == term.high {
+				continue
+			}
+			if variable && innerLazy != term.lazy {
+				uniform = false
+			}
+			innerLazy, variable = term.lazy, true
+		}
+		if end >= 0 && uniform && variable && end <= work/len(terms) {
+			start := end
+			for start > 0 {
+				scalar := value[offsets[start-1]:offsets[start]]
+				accepts := terms[0].matcher.MatchString(scalar)
+				for _, term := range terms[1:] {
+					if term.matcher.MatchString(scalar) != accepts {
+						uniform = false
+						break
+					}
+				}
+				if !uniform || !accepts {
+					break
+				}
+				start--
+			}
+			if uniform {
+				for i := start; i <= end; i++ {
+					n := end - i
+					least, most := max(lo, (n+maximum-1)/maximum), min(hi, n/width)
+					if least > most {
+						continue
+					}
+					last := -1
+					if n > 0 {
+						length := max(width, n-(least-1)*maximum)
+						if innerLazy {
+							length = min(maximum, n-(most-1)*width)
+						}
+						last = offsets[end-length]
+					}
+					results[offsets[i]] = compositeMatch{last, offsets[end], stops[end]}
+				}
+				return results, true
+			}
+		}
+	}
 	next, current := make([]compositeMatch, size), make([]compositeMatch, size)
 	ends, row, nearest := make([]int, size), make([]int, size), make([]int, size)
 	positive, positiveRow := make([]int, size), make([]int, size)
