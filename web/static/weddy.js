@@ -4099,7 +4099,60 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       });
   });
 
+  function readPublication(url, signal) {
+    return fetch(url, { credentials: 'same-origin', cache: 'no-store', signal: signal }).then(function (response) {
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error('Publication unavailable');
+      return response.json();
+    });
+  }
+
+  var boardSubscriptions = new Map(), nextSubscription = 0;
+  function subscribeBoard(id, callbacks) {
+    var state = boardSubscriptions.get(id);
+    if (!state) {
+      state = { handles: new Set(), controller: new AbortController(), data: null };
+      boardSubscriptions.set(id, state);
+    }
+    var handle = {
+      subscriptionId: String(++nextSubscription),
+      ready: function () { return state.handles.has(handle) && handle.received; },
+      stop: function (error) {
+        if (!state.handles.delete(handle)) return;
+        if (!state.handles.size) {
+          state.controller.abort();
+          clearTimeout(state.timer);
+          boardSubscriptions.delete(id);
+        }
+        if (callbacks.onStop) callbacks.onStop(error);
+      },
+      notify: function () {
+        if (handle.received) return;
+        handle.received = true;
+        if (callbacks.onReady) callbacks.onReady();
+      },
+    };
+    state.handles.add(handle);
+    function refresh() {
+      if (state.loading) return;
+      clearTimeout(state.timer);
+      state.loading = true;
+      readPublication('/_board-snapshot?id=' + encodeURIComponent(id), state.controller.signal).then(function (data) {
+        state.loading = false;
+        state.data = data;
+        state.handles.forEach(function (item) { item.notify(); });
+        if (state.handles.size) state.timer = setTimeout(refresh, 3000);
+      }, function (error) {
+        state.data = null;
+        state.handles.forEach(function (item) { item.stop(error); });
+      });
+    }
+    refresh();
+    return handle;
+  }
+
   function callAsync(name) {
+    if (name === 'getPublicBoardsCount') return readPublication('/_public-count?q=' + encodeURIComponent(arguments[1] || ''));
     var args = Array.prototype.slice.call(arguments, 1);
     return fetch('/_methods/' + encodeURIComponent(name), {
       method: 'POST', credentials: 'same-origin',
@@ -4191,19 +4244,36 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       connection: {
         _lastSessionId: '',
         _mongo_livedata_collections: {
+          cards: {
+            find: function (selector) {
+              function rows() {
+                var state = boardSubscriptions.get(selector.boardId);
+                return state && state.data && state.data.cards || [];
+              }
+              return {
+                count: function () { return rows().length; },
+                fetch: function () { return rows().map(function (card) { return { _id: card._id, boardId: selector.boardId }; }); },
+              };
+            },
+          },
           boards: {
             findOne: function (selector) {
               var board = document.querySelector('.board-wrapper[data-board]');
               var id = typeof selector === 'string' ? selector : selector && selector._id;
+              var state = boardSubscriptions.get(id);
+              if (state) return state.data ? { _id: state.data._id } : undefined;
               if (board && board.dataset.board === id) return { _id: id };
             },
           },
         },
       },
-      // Weddy's pages come drawn by the server: a subscription is ready at
-      // once, and there is nothing to stop.
+      status: function () { return { connected: navigator.onLine }; },
+      // Other page data comes from the server-rendered HTML.
       subscribe: function () {
         var args = Array.prototype.slice.call(arguments), last = args[args.length - 1];
+        if (args[0] === 'board' && typeof args[1] === 'string') {
+          return subscribeBoard(args[1], typeof last === 'function' ? { onReady: last } : last || {});
+        }
         var cb = typeof last === 'function' ? last : last && last.onReady;
         if (typeof cb === 'function') setTimeout(cb, 0);
         return { ready: function () { return true; }, stop: function () {}, subscriptionId: '' };

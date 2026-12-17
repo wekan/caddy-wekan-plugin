@@ -1,0 +1,8 @@
+.board-list-wrapper
+  h1.board-list-title {{.Title}}
+  form(action="/public", method="get")
+    input.js-table-page-search(type="search", name="q", value="{{.Query}}", aria-label="{{t $.L `search`}}")
+    button.primary(type="submit") {{t $.L "search"}}
+  ul
+    each board in .Boards
+      li: a(href="/b/{{.ID}}/{{.Slug}}") {{.Title}}
