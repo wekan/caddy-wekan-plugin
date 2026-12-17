@@ -1454,6 +1454,21 @@ func TestTemplateRegexLargeOuterRanges(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexLargeFixedRepeats(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{strings.Repeat("a1", 1500) + "z7!", "^(?<pair>(?<letter>[a-z])[0-9]){1001,99999}!$", "[z7/z]"},
+		{strings.Repeat("a1", 1500) + "z7!", "^(?<pair>(?<letter>[a-z])[0-9]){1,99999}?!$", "[z7/z]"},
+		{strings.Repeat("a1", 0) + "!", "^(?<pair>(?<letter>[a-z])[0-9]){0,99999}!$", "[/]"},
+		{strings.Repeat("a1", 2) + "!", "^(?<pair>(?<letter>[a-z])[0-9]){10001,99999}!$", strings.Repeat("a1", 2) + "!"},
+		{strings.Repeat("a1", 2) + "?", "^(?<pair>(?<letter>[a-z])[0-9]){1,99999}!$", strings.Repeat("a1", 2) + "?"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "", "[$<pair>/$<letter>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s: got %.50q (%t)", tc.pattern, got, ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteBranchSearch(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
 		{strings.Repeat("a", 3602) + "!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "aa[/aaa]"},

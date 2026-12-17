@@ -279,7 +279,7 @@ func expandTemplateBoundedGroup(pattern, subject, flags, end string) (string, []
 		maximum, _ = strconv.Atoi(match[5])
 	}
 	group := "(?:" + match[2] + ")"
-	if maximum < 1 || maximum < minimum || maximum > maxTemplateValue {
+	if maximum < 1 || maximum < minimum {
 		return "", nil, false
 	}
 	parsed, err := syntax.Parse(flags+"("+match[2]+")", syntax.Perl)
@@ -294,6 +294,45 @@ func expandTemplateBoundedGroup(pattern, subject, flags, end string) (string, []
 		return "", nil, false
 	}
 	body := parsed.Sub[0]
+	hasCaptures := match[1] != "?:" || parsed.MaxCap() > 1
+	if width := templateRegexMinimumWidth(body); hasCaptures && width > 0 && templateFixedSequence(body) && !open {
+		// All copies have the same width and capture layout. Only the
+		// final copy contributes captures to the replacement.
+		// Sequence rewriting passes an empty subject when its length
+		// is unknown. In that case use the field length limit.
+		if subjectLength == 0 {
+			subjectLength = maxTemplateValue
+		}
+		maximum = min(maximum, subjectLength/width)
+		if minimum > maximum {
+			return `\b\B`, nil, true
+		}
+		captured := "(" + match[1] + match[2] + ")"
+		if maximum == 0 {
+			return captured + "{0}", nil, true
+		}
+		plain := "(?:" + templateUncapturedBlock(body) + ")"
+		if len(plain)*maximum > maxTemplateValue*16 {
+			return "", nil, false
+		}
+		var out strings.Builder
+		if minimum == 0 {
+			out.WriteString("(?:")
+		}
+		required := max(1, minimum) - 1
+		out.WriteString(strings.Repeat(plain, required))
+		for remaining := maximum - 1 - required; remaining > 0; remaining -= min(remaining, 1000) {
+			out.WriteString(plain + "{0," + strconv.Itoa(min(remaining, 1000)) + "}" + match[6])
+		}
+		out.WriteString(captured)
+		if minimum == 0 {
+			out.WriteString(")?" + match[6])
+		}
+		return out.String(), nil, true
+	}
+	if maximum > maxTemplateValue {
+		return "", nil, false
+	}
 	// With one capture around the entire consuming block, every
 	// iteration overwrites it. Keep branch order inside the lazy loop
 	// so a shorter branch can fail and retry a longer one at this start.
