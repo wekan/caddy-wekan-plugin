@@ -1150,6 +1150,21 @@ func TestTemplateRegexPartialBranchCaptures(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexDelimitedBranchCaptures(t *testing.T) {
+	const pattern = "(?:(?:x(?<left>a+)y|z(?<right>b+)q)??){1100,1200}?!"
+	run := strings.Repeat("xaayzbbbq", 600)
+	for _, tc := range []struct{ input, want string }{
+		{run + "!", "[/bbb]"},
+		{run + "!xaaaay!!", "[/bbb][aaaa/][/]"},
+		{run + "xaay!", "xaay[aa/]"},
+	} {
+		got, ok := templateRegexReplace(tc.input, pattern, "g", "[$<left>/$<right>]")
+		if !ok || got != tc.want {
+			t.Errorf("delimited branch captures length %d: got length %d (%t)", len(tc.input), len(got), ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteAlternatives(t *testing.T) {
 	const pattern = "(?:(?<left>[a-c]{3}|(?:[0-9]{2}|[D-F]{2})x)??){1100,1200}?!$"
 	run := strings.Repeat("abc12xDFx", 400)

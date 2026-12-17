@@ -661,6 +661,9 @@ func templateLiteralOffsets(re *syntax.Regexp) map[int]rune {
 }
 
 func templateUniformWidth(re *syntax.Regexp) bool {
+	if re.Op == syntax.OpPlus {
+		return false
+	}
 	for _, sub := range re.Sub {
 		if re.Op == syntax.OpAlternate && templateRegexMinimumWidth(sub) != templateRegexMinimumWidth(re) {
 			return false
@@ -701,7 +704,21 @@ func templateDeterministicBlock(re *syntax.Regexp) bool {
 	case syntax.OpLiteral, syntax.OpCharClass, syntax.OpAnyChar, syntax.OpAnyCharNotNL:
 		return true
 	case syntax.OpCapture, syntax.OpConcat:
-		for _, sub := range re.Sub {
+		for i, sub := range re.Sub {
+			// A repeated literal followed by a different delimiter has
+			// one possible end. Never infer offsets after the run.
+			if re.Op == syntax.OpConcat && i+1 < len(re.Sub) {
+				run := sub
+				for run.Op == syntax.OpCapture {
+					run = run.Sub[0]
+				}
+				next := re.Sub[i+1]
+				if run.Op == syntax.OpPlus && run.Sub[0].Op == syntax.OpLiteral && next.Op == syntax.OpLiteral &&
+					len(run.Sub[0].Rune) == 1 && run.Sub[0].Rune[0] != next.Rune[0] &&
+					(run.Sub[0].Flags|next.Flags)&syntax.FoldCase == 0 {
+					continue
+				}
+			}
 			if !templateDeterministicBlock(sub) {
 				return false
 			}
