@@ -578,6 +578,31 @@ func TestHistoryShowsBoardLabelAndMemberNames(t *testing.T) {
 	}
 }
 
+func TestHistoryViewPokerTransitions(t *testing.T) {
+	estimated := map[string]any{"field": "poker", "value": map[string]any{"question": true, "estimation": 0}}
+	cleared := map[string]any{"field": "poker", "value": map[string]any{"question": true}}
+	for _, tc := range []struct {
+		kind          string
+		before, after any
+		want          string
+	}{
+		{"edited", estimated, cleared, "0 → —"},
+		{"edited", cleared, estimated, "— → 0"},
+		{"added", nil, estimated, "— → 0"},
+		{"removed", estimated, nil, "0 → —"},
+		{"edited", estimated, nil, "0"},
+	} {
+		row := map[string]any{"entityType": "card", "changeType": tc.kind, "previousContent": tc.before, "newContent": tc.after}
+		content := historyViewContent(row)
+		if got := historySummary("en", "", row, content); got != tc.want {
+			t.Errorf("got %q, want %q", got, tc.want)
+		}
+		if got := historyViewLabel("en", row, content); got != tr("en", "scrum-source-poker") {
+			t.Errorf("unexpected label %q", got)
+		}
+	}
+}
+
 func TestHistoryViewVotingSummary(t *testing.T) {
 	row := map[string]any{"entityType": "card", "group": "customFields"}
 	for _, tc := range []struct {

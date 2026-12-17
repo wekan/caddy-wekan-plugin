@@ -43,6 +43,21 @@ func historyViewContent(row map[string]any) map[string]any {
 	return content
 }
 
+// Pick one property for the heading and both sides of legacy poker snapshots.
+func historyShowsPokerQuestion(row, content map[string]any) bool {
+	before, _ := row["previousContent"].(map[string]any)
+	if row["newContent"] == nil || docString(before, "field") != "poker" {
+		before = nil
+	}
+	old, _ := before["value"].(map[string]any)
+	current, _ := content["value"].(map[string]any)
+	if old["question"] == nil && current["question"] == nil {
+		return false
+	}
+	a, b := historyNumber(old["estimation"]), historyNumber(current["estimation"])
+	return (math.IsNaN(a) && math.IsNaN(b)) || (a == b && old["question"] != nil && current["question"] != nil)
+}
+
 func historyViewLabel(lang string, row, content map[string]any) string {
 	entity := docString(row, "entityType")
 	switch docString(content, "field") {
@@ -94,8 +109,7 @@ func historyViewLabel(lang string, row, content map[string]any) string {
 		}
 	case "poker":
 		if entity == "card" {
-			settings, _ := content["value"].(map[string]any)
-			if settings["question"] != nil && (votingHistoryKey(row, "poker") == "question" || math.IsNaN(historyNumber(settings["estimation"]))) {
+			if historyShowsPokerQuestion(row, content) {
 				return tr(lang, "poker-question")
 			}
 			return tr(lang, "scrum-source-poker")
@@ -673,18 +687,17 @@ func historySummaryWithNames(lang, dateFormat string, row, content map[string]an
 		}
 	}
 	if entity == "card" && (field == "vote" || field == "poker") {
+		question := field == "vote" || historyShowsPokerQuestion(row, content)
 		display := func(snapshot map[string]any) string {
 			settings, _ := snapshot["value"].(map[string]any)
-			if field == "vote" {
-				return orDefault(docString(settings, "question"), "—")
-			}
-			if votingHistoryKey(row, field) == "estimation" {
+			if !question {
 				switch estimate := settings["estimation"].(type) {
 				case float64, int32, int64, int:
 					return jsonNumberOrBool(estimate)
 				}
+				return "—"
 			}
-			if enabled, ok := settings["question"].(bool); ok {
+			if enabled, ok := settings["question"].(bool); field == "poker" && ok {
 				if enabled {
 					return tr(lang, "yes")
 				}
@@ -694,10 +707,17 @@ func historySummaryWithNames(lang, dateFormat string, row, content map[string]an
 		}
 		current := display(content)
 		before, _ := row["previousContent"].(map[string]any)
+		previous := ""
 		if docString(before, "field") == field {
-			if old := display(before); old != current {
-				return old + " → " + current
+			previous = display(before)
+			if row["newContent"] == nil && row["changeType"] == "removed" {
+				current = "—"
 			}
+		} else if row["previousContent"] == nil && row["changeType"] == "added" {
+			previous = "—"
+		}
+		if previous != "" && previous != current {
+			return previous + " → " + current
 		}
 		return current
 	}
