@@ -227,7 +227,9 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 	}
 	colorField := field == "color" && (entity == "card" || entity == "list" || entity == "swimlane")
 	textField := (entity == "card" && field == "description") || (entity == "comment" && field == "text")
-	if colorField || textField {
+	nameField := (entity == "attachment" && field == "name") ||
+		((entity == "checklist" || entity == "checklistItem" || entity == "list" || entity == "swimlane" || entity == "card") && field == "title")
+	if colorField || textField || nameField {
 		before, _ := row["previousContent"].(map[string]any)
 		old, current := docString(before, "value"), docString(content, "value")
 		// Removed rows can supply previousContent as the display fallback.
@@ -248,14 +250,6 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 				return value
 			}
 			return label(old) + " → " + label(current)
-		}
-	}
-	if (entity == "attachment" && field == "name") ||
-		((entity == "checklist" || entity == "checklistItem" || entity == "list" || entity == "swimlane" || entity == "card") && field == "title") {
-		before, _ := row["previousContent"].(map[string]any)
-		oldName, name := docString(before, "value"), docString(content, "value")
-		if docString(before, "field") == field && oldName != "" && name != "" && oldName != name {
-			return oldName + " → " + name
 		}
 	}
 	// A Scrum row: each record's name (or id), state and Scrum metadata.

@@ -713,6 +713,12 @@ func TestHistoryViewMissingScalarSnapshots(t *testing.T) {
 		value         any
 		label         string
 	}{
+		{"card", "title", "Review", "Review"},
+		{"list", "title", "Review", "Review"},
+		{"swimlane", "title", "Review", "Review"},
+		{"checklist", "title", "Review", "Review"},
+		{"checklistItem", "title", "Review", "Review"},
+		{"attachment", "name", "Review", "Review"},
 		{"checklistItem", "sort", int32(0), "0"},
 		{"checklistItem", "isFinished", false, "Ei"},
 		{"checklist", "hideCheckedChecklistItems", true, "Kyllä"},
