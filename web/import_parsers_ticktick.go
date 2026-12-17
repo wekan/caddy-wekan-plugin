@@ -135,6 +135,9 @@ func parseTickTickCsv(text string) (jsObject, error) {
 		}
 		t := jsObject{}
 		t.set("title", title)
+		if person := jsTrim(get(cells, "Assignee")); person != "" {
+			t.set("assignees", []any{person})
+		}
 		t.set("description", jsTrim(strings.Join(description, "\n")))
 		t.set("column_name", list)
 		t.set("swimlane_name", lane)
