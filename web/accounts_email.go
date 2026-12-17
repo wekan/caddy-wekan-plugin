@@ -91,7 +91,18 @@ func (s *Server) verifyEmail(w http.ResponseWriter, r *http.Request) {
 	s.signInAs(w, r, u.ID)
 }
 
+func (s *Server) forgotAllowed(ctx context.Context) bool {
+	var settings struct {
+		Disabled bool `bson:"disableForgotPassword"`
+	}
+	return s.db.Collection("settings").FindOne(ctx, bson.M{}).Decode(&settings) == nil && !settings.Disabled
+}
+
 func (s *Server) forgotPasswordPage(w http.ResponseWriter, r *http.Request) {
+	if !s.forgotAllowed(r.Context()) {
+		http.NotFound(w, r)
+		return
+	}
 	s.render(w, r, "forgot", http.StatusOK, map[string]any{"Title": tr(languageOf(r, nil).Tag, "forgot-password")})
 }
 
@@ -99,6 +110,10 @@ func (s *Server) forgotPasswordPage(w http.ResponseWriter, r *http.Request) {
 // address of an account. The answer is the same whether there is one or not,
 // so the page tells nobody which addresses have accounts.
 func (s *Server) forgotPassword(w http.ResponseWriter, r *http.Request) {
+	if !s.forgotAllowed(r.Context()) {
+		http.NotFound(w, r)
+		return
+	}
 	if !sameOrigin(r) {
 		http.Error(w, "cross-site request refused", http.StatusForbidden)
 		return

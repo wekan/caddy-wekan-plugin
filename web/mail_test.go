@@ -376,6 +376,27 @@ func TestForgotAndResetPassword(t *testing.T) {
 	}
 	token := strings.Fields(mailText[i+len("/reset-password/"):])[0]
 	resetURL := w.srv.URL + "/reset-password/" + token
+	if _, err := w.db.Collection("settings").UpdateOne(ctx, bson.M{}, bson.M{"$set": bson.M{"disableForgotPassword": true}}); err != nil {
+		t.Fatal(err)
+	}
+	for _, method := range []string{"GET", "POST"} {
+		req, err := http.NewRequest(method, w.srv.URL+"/forgot-password", nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res, err := w.client(t).Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res.Body.Close()
+		if res.StatusCode != 404 {
+			t.Fatalf("%s disabled recovery: %d", method, res.StatusCode)
+		}
+	}
+	if _, html := get(t, w.client(t), w.srv.URL+"/sign-in"); strings.Contains(html, "js-forgot-password") {
+		t.Fatal("disabled recovery link")
+	}
+	// Switching off new requests leaves the previously delivered link usable.
 	if res, _ := get(t, w.client(t), resetURL); res.StatusCode != 200 {
 		t.Fatalf("the reset page: %d", res.StatusCode)
 	}

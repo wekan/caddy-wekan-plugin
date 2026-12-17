@@ -301,6 +301,9 @@ func (s *Server) render(w http.ResponseWriter, r *http.Request, page string, sta
 	if _, ok := data["SiteDate"]; !ok {
 		data["SiteDate"] = s.siteDateFormat(r.Context())
 	}
+	if page == "signin" || page == "reset" {
+		data["ForgotAllowed"] = s.forgotAllowed(r.Context())
+	}
 	if page == "signin" {
 		if site, ok := data["SiteDate"].(siteDateFormat); ok {
 			data["PageBackground"], data["PageForeground"] = site.LoginColors()

@@ -4,7 +4,8 @@
     if .Expired
       p.at-error.js-reset-expired {{t $.L "error-notAuthorized"}}
       p
-        a(href="/forgot-password") {{t $.L "forgot-password"}}
+        if .ForgotAllowed
+          a(href="/forgot-password") {{t $.L "forgot-password"}}
     else
       if .Error
         .at-error.js-reset-error {{if .ErrorText}}{{.ErrorText}}{{else}}{{t $.L .Error}}{{end}}

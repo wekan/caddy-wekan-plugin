@@ -2,6 +2,15 @@ main.setting-content
   a(href="/admin/settings/appearance") {{t $.L "settings"}}
   h1 {{t $.L "login"}}
   h2 {{t $.L "login-allow"}}
+  form.js-admin-forgot(data-setting="{{.SettingID}}", data-error="{{t $.L `server-error`}}")
+    label
+      if .ForgotAllowed
+        input(type="checkbox", name="forgot", checked)
+      else
+        input(type="checkbox", name="forgot")
+      | {{t $.L "forgot-password"}}
+    button.primary(type="submit") {{t $.L "save"}}
+    p(role="status")
   form.js-admin-registration(data-setting="{{.SettingID}}", data-error="{{t $.L `server-error`}}")
     label
       if .Registration
