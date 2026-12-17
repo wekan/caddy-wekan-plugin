@@ -285,20 +285,27 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 // replayHistoryRow applies card people changes with the same permissions as
 // the picker. Undo and redo also pin the expected list in the update selector.
 func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
-	// Only additions and removals can omit an empty array. Keep the
+	// Only additions and removals can omit an empty field. Keep the
 	// original snapshots intact for integrity checks and checkpoints.
-	if direction != "restore" && row["entityType"] == "card" {
-		field := docString(historyViewContent(row), "field")
-		if field == "customFields" || field == "cardDependencies" {
-			side := ""
-			if row["changeType"] == "added" {
-				side = "previousContent"
-			} else if row["changeType"] == "removed" {
-				side = "newContent"
+	if direction != "restore" {
+		side := ""
+		if row["changeType"] == "added" {
+			side = "previousContent"
+		} else if row["changeType"] == "removed" {
+			side = "newContent"
+		}
+		if side != "" && row[side] == nil {
+			field := docString(historyViewContent(row), "field")
+			var empty any
+			switch field {
+			case "customFields", "cardDependencies":
+				empty = []any{}
+			case "coverId", "backgroundImageURL":
+				empty = ""
 			}
-			if side != "" && row[side] == nil {
+			if empty != nil {
 				row = maps.Clone(row)
-				row[side] = map[string]any{"field": field, "value": []any{}}
+				row[side] = map[string]any{"field": field, "value": empty}
 			}
 		}
 	}
