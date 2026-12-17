@@ -1012,28 +1012,46 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 	}
 	n := len(offsets)
 	offsets = append(offsets, len(value))
-	type branch struct {
-		width  int
-		re     *regexp.Regexp
-		ends   []int
-		lazy   bool
-		window []int
+	type term struct {
+		width              int
+		re                 *regexp.Regexp
+		ends, window, cost []int
+		lazy               bool
 	}
-	var branches []branch
+	var branches [][]term
 	work := 0
 	for _, part := range alternatives.Sub {
-		run := part
-		for run.Op == syntax.OpCapture {
-			run = run.Sub[0]
-		}
-		if (run.Op == syntax.OpPlus || run.Op == syntax.OpStar || run.Op == syntax.OpRepeat) && templateRegexMinimumWidth(run.Sub[0]) == 1 {
-			unit := run.Sub[0]
-			if !templateFixedSequence(unit) {
-				return "", false
+		var sequence []term
+		var collectRuns func(*syntax.Regexp) bool
+		collectRuns = func(run *syntax.Regexp) bool {
+			switch run.Op {
+			case syntax.OpCapture, syntax.OpConcat:
+				for _, child := range run.Sub {
+					if !collectRuns(child) {
+						return false
+					}
+				}
+				return true
+			case syntax.OpEmptyMatch:
+				return true
+			}
+			unit, low, high := run, 1, 1
+			switch run.Op {
+			case syntax.OpRepeat:
+				unit, low, high = run.Sub[0], run.Min, run.Max
+			case syntax.OpPlus:
+				unit, high = run.Sub[0], -1
+			case syntax.OpStar:
+				unit, low, high = run.Sub[0], 0, -1
+			case syntax.OpQuest:
+				unit, low = run.Sub[0], 0
+			}
+			if !templateFixedSequence(unit) || templateRegexMinimumWidth(unit) != 1 {
+				return false
 			}
 			re, err := regexp.Compile("^(?:" + unit.String() + ")$")
 			if err != nil {
-				return "", false
+				return false
 			}
 			ends := make([]int, n+1)
 			ends[n] = n
@@ -1043,12 +1061,19 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 					ends[i] = ends[i+1]
 				}
 			}
-			if run.Op == syntax.OpRepeat && run.Max >= 0 {
+			if high >= 0 {
 				for i := range ends {
-					ends[i] = min(ends[i], i+run.Max)
+					ends[i] = min(ends[i], i+high)
 				}
 			}
-			branches = append(branches, branch{width: max(1, run.Min), ends: ends, lazy: run.Flags&syntax.NonGreedy != 0})
+			sequence = append(sequence, term{width: low, ends: ends, cost: make([]int, n+1), lazy: run.Flags&syntax.NonGreedy != 0})
+			return true
+		}
+		if collectRuns(part) && len(sequence) > 0 && (len(sequence) == 1 || templateRegexMinimumWidth(part) > 0) {
+			if len(sequence) == 1 {
+				sequence[0].width = max(1, sequence[0].width)
+			}
+			branches = append(branches, sequence)
 			continue
 		}
 		// Visit the variable terms left to right. The first term's
@@ -1105,7 +1130,7 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 			if err != nil {
 				return false
 			}
-			branches = append(branches, branch{width: width, re: re})
+			branches = append(branches, []term{{width: width, re: re, cost: make([]int, n+1)}})
 			return true
 		}
 		if !visit(0) {
@@ -1120,28 +1145,44 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 		if strings.HasPrefix(value[offsets[i]:], suffix) && (suffix == end || after == len(value) || lineEnd) {
 			need[i] = 0
 		}
-		for k := range branches {
-			b := &branches[k]
-			j := i + b.width
-			if b.ends != nil {
-				// Endpoints move left. Expire those beyond the run or its
-				// upper limit and keep the cheapest suffix at the front.
-				q := b.window
-				for len(q) > 0 && q[0] > b.ends[i] {
-					q = q[1:]
-				}
-				if j <= b.ends[i] {
-					for len(q) > 0 && need[q[len(q)-1]] >= need[j] {
-						q = q[:len(q)-1]
+		for _, sequence := range branches {
+			// A term's cost counts the slots needed after finishing this
+			// branch. Visit the tail first so optional terms can stay put.
+			next := need
+			for k := len(sequence) - 1; k >= 0; k-- {
+				t := &sequence[k]
+				j := i + max(1, t.width)
+				t.cost[i] = limit + 1
+				if t.ends == nil {
+					if j <= n && t.re.MatchString(value[offsets[i]:offsets[j]]) {
+						t.cost[i] = next[j]
 					}
-					q = append(q, j)
-					need[i] = min(need[i], 1+need[q[0]])
+				} else {
+					q := t.window
+					for len(q) > 0 && q[0] > t.ends[i] {
+						q = q[1:]
+					}
+					if j <= t.ends[i] {
+						for len(q) > 0 && next[q[len(q)-1]] >= next[j] {
+							q = q[:len(q)-1]
+						}
+						q = append(q, j)
+						t.cost[i] = next[q[0]]
+					}
+					t.window = q
 				}
-				b.window = q
-				continue
+				if t.width == 0 {
+					t.cost[i] = min(t.cost[i], next[i])
+				}
+				next = t.cost
 			}
-			if j <= n && need[j]+1 < need[i] && b.re.MatchString(value[offsets[i]:offsets[j]]) {
-				need[i] = need[j] + 1
+			need[i] = min(need[i], 1+next[i])
+		}
+		// Empty trailing terms can continue with any branch at i.
+		// Publish that cost only once all branches have been checked.
+		for _, sequence := range branches {
+			for k := len(sequence) - 1; k >= 0 && sequence[k].width == 0; k-- {
+				sequence[k].cost[i] = min(sequence[k].cost[i], need[i])
 			}
 		}
 	}
@@ -1158,40 +1199,45 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 		prev, i := at, at
 		for need[i] != 0 {
 			prev = i
-			for _, b := range branches {
-				j := i + b.width
-				if b.ends != nil {
-					lo, hi := j, b.ends[i]
+			for _, sequence := range branches {
+				if sequence[0].cost[i] >= slots {
+					continue
+				}
+				for k, t := range sequence {
+					if t.ends == nil {
+						i += t.width
+						continue
+					}
+					next := need
+					if k+1 < len(sequence) {
+						next = sequence[k+1].cost
+					}
+					lo, hi := i+t.width, t.ends[i]
 					for lo <= hi {
 						work++
 						if work > 1000000 {
 							return "", false
 						}
-						j = hi
-						if b.lazy {
+						j := hi
+						if t.lazy {
 							j = lo
 						}
-						if need[j] < slots {
+						if next[j] < slots {
 							i = j
-							slots--
 							break
 						}
-						if b.lazy {
+						if t.lazy {
 							lo++
 						} else {
 							hi--
 						}
 					}
-					if i != prev {
-						break
+					if lo > hi {
+						return "", false
 					}
-					continue
 				}
-				if j <= n && need[j] < slots && b.re.MatchString(value[offsets[i]:offsets[j]]) {
-					i = j
-					slots--
-					break
-				}
+				slots--
+				break
 			}
 			if i == prev {
 				return "", false
