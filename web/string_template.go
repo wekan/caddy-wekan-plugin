@@ -1038,8 +1038,16 @@ func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (stri
 		return "", false
 	}
 	end := group[7]
-	if strings.ContainsAny(end, `|^`) || strings.Contains(end, `\A`) || strings.Contains(end, `\b`) || strings.Contains(end, `\B`) {
+	if strings.Contains(end, "^") || strings.Contains(end, `\A`) || strings.Contains(end, `\b`) || strings.Contains(end, `\B`) {
 		return "", false
+	}
+	// A top-level alternative belongs to the whole pattern. A leading
+	// capture prevents the parser from factoring out a common literal.
+	if strings.Contains(end, "|") {
+		tree, err := syntax.Parse(prefix+"()"+end, syntax.Perl)
+		if err != nil || tree.Op == syntax.OpAlternate {
+			return "", false
+		}
 	}
 	suffix, err := regexp.Compile(prefix + "^(?:" + end + ")")
 	if err != nil || suffix.NumSubexp() > 98 {

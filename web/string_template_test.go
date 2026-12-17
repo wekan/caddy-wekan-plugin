@@ -1564,6 +1564,32 @@ func TestTemplateRegexGroupedSuffixRuns(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexAlternativeSuffixRuns(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{"zaaabc", "(?<last>a{1,2}){1,99999}(?<tail>b|bc)", "z[a/b/b]c"},
+		{"zaaabc!", "(?<last>a{1,2}){1,99999}(?<tail>b|bc)!", "z[a/bc/bc]"},
+		{"zaaab!aacd", "(?<last>a{1,2}){1,99999}(?:(b)|(?<tail>cd))", "z[a/b/]![aa//cd]"},
+		{"1abcdeend2xxstop", "(?<last>[a-z]{2,3}){1,99999}(?<tail>end|stop)", "1[de/end/end]2[xx/stop/stop]"},
+		{"zaaaa", "(?<last>a{1,2}){1,99999}(?<tail>b|cd)", "zaaaa"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "g", "[$<last>/$2/$<tail>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s: got %.50q (%t)", tc.pattern, got, ok)
+		}
+	}
+}
+
+func TestTemplateRegexVariableSuffixBranches(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{"zaaabbb!aacccc", "(?<last>a{1,2}){1,99999}(?:(b+)|(?<tail>c+))", "z[a/bbb/]![aa//cccc]"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "g", "[$<last>/$2/$<tail>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s: got %.50q (%t)", tc.pattern, got, ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteBranchSearch(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
 		{strings.Repeat("a", 3602) + "!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "aa[/aaa]"},
