@@ -850,6 +850,40 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 				filter[field] = eq(expected)
 			}
 		}
+		if (coll == "checklists" || coll == "checklistItems") &&
+			(field == "title" || field == "isFinished" || field == "hideCheckedChecklistItems" || field == "hideAllChecklistItems" || field == "showChecklistAtMinicard") {
+			cardID := docString(row, "cardId")
+			validValue := func(v any) bool {
+				if field == "title" {
+					title, ok := v.(string)
+					return ok && strings.TrimSpace(title) != "" && !strings.ContainsRune(title, 0)
+				}
+				_, ok := v.(bool)
+				return ok
+			}
+			if row["group"] != "checklists" || !validID(cardID) || !validValue(value) {
+				return false
+			}
+			filter["cardId"] = eq(cardID)
+			filter["boardId"] = bson.M{"$in": bson.A{nil, docString(row, "boardId")}}
+			if direction != "restore" {
+				side := "previousContent"
+				if direction == "undo" {
+					side = "newContent"
+				}
+				snapshot, _ := row[side].(map[string]any)
+				expected, ok := historyValue(snapshot)
+				if !ok || snapshot["field"] != field || !validValue(expected) {
+					return false
+				}
+				if expected == false {
+					// Older documents omit flags until the first toggle.
+					filter[field] = bson.M{"$in": bson.A{false, nil}}
+				} else {
+					filter[field] = historyLiteral(expected)
+				}
+			}
+		}
 		if field == "sort" && coll == "checklistItems" {
 			sort, valid := toFloat(value)
 			cardID := docString(row, "cardId")
