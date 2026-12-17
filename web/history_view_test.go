@@ -706,3 +706,38 @@ func testCardPeoplePickerHistory(t *testing.T, role, setting string) {
 	replay("undoLast", "undone", "not-authorized")
 	countPeople(ann.ID, 1)
 }
+
+func TestHistoryViewMissingScalarSnapshots(t *testing.T) {
+	for _, tc := range []struct {
+		entity, field string
+		value         any
+		label         string
+	}{
+		{"checklistItem", "sort", int32(0), "0"},
+		{"checklistItem", "isFinished", false, "Ei"},
+		{"checklist", "hideCheckedChecklistItems", true, "Kyllä"},
+		{"list", "archived", false, "Ei"},
+		{"swimlane", "archived", true, "Kyllä"},
+		{"checklist", "resetInterval", "daily", tr("fi", "checklist-reset-interval-daily")},
+	} {
+		known := map[string]any{"field": tc.field, "value": tc.value}
+		empty := map[string]any{"field": tc.field, "value": nil}
+		for _, change := range []struct {
+			kind          string
+			before, after any
+			want          string
+		}{
+			{"removed", known, nil, tc.label + " → —"},
+			{"added", nil, known, "— → " + tc.label},
+			{"edited", nil, known, tc.label},
+			{"edited", known, nil, tc.label},
+			{"edited", known, empty, tc.label + " → —"},
+			{"edited", empty, known, "— → " + tc.label},
+		} {
+			row := map[string]any{"entityType": tc.entity, "changeType": change.kind, "previousContent": change.before, "newContent": change.after}
+			if got := historySummary("fi", "", row, historyViewContent(row)); got != change.want {
+				t.Errorf("%s %s: got %q want %q", tc.field, change.kind, got, change.want)
+			}
+		}
+	}
+}

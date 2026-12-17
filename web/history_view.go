@@ -165,35 +165,64 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 		}
 	}
 	entity, field := docString(row, "entityType"), docString(content, "field")
-	if (entity == "card" && field == "recurrenceInterval") || (entity == "checklist" && field == "resetInterval") {
-		prefix := "card-recurrence-interval-"
-		if entity == "checklist" {
-			prefix = "checklist-reset-interval-"
-		}
+	// Only explicit additions and removals imply an empty missing side.
+	// An edit with an incomplete snapshot shows the known value alone.
+	if content["isDate"] != true {
 		display := func(snapshot map[string]any) string {
-			if docString(snapshot, "field") != field {
+			value, present := snapshot["value"]
+			if !present || docString(snapshot, "field") != field || snapshot["isDate"] == true {
 				return ""
 			}
-			value := docString(snapshot, "value")
-			switch value {
-			case "none", "daily", "weekly", "monthly":
-				return tr(lang, prefix+value)
+			if value == nil {
+				return "—"
 			}
-			return "—"
+			switch field {
+			case "recurrenceInterval", "resetInterval":
+				prefix := "card-recurrence-interval-"
+				if field == "resetInterval" {
+					prefix = "checklist-reset-interval-"
+				}
+				interval := docString(snapshot, "value")
+				switch interval {
+				case "none", "daily", "weekly", "monthly":
+					return tr(lang, prefix+interval)
+				}
+				return "—"
+			case "sort", "spentTime":
+				if _, ok := toFloat(value); ok {
+					return jsonNumberOrBool(value)
+				}
+			default:
+				if flag, ok := value.(bool); ok {
+					if flag {
+						return tr(lang, "yes")
+					}
+					return tr(lang, "no")
+				}
+			}
+			return ""
 		}
-		before, _ := row["previousContent"].(map[string]any)
-		previous, current := display(before), display(content)
-		if previous != "" && previous != current {
-			return previous + " → " + current
+		scalar := (entity == "card" && (field == "recurrenceInterval" || field == "spentTime")) ||
+			(entity == "checklist" && field == "resetInterval") || (entity == "checklistItem" && field == "sort")
+		switch field {
+		case "dueComplete", "isOvertime", "showListOnMinicard", "isFinished", "hideCheckedChecklistItems", "hideAllChecklistItems", "showChecklistAtMinicard", "archived":
+			scalar = true
 		}
-		return current
-	}
-	if entity == "checklistItem" && field == "sort" {
-		before, _ := row["previousContent"].(map[string]any)
-		old, oldOK := toFloat(before["value"])
-		current, currentOK := toFloat(content["value"])
-		if docString(before, "field") == field && oldOK && currentOK && old != current {
-			return jsonNumberOrBool(old) + " → " + jsonNumberOrBool(current)
+		if scalar {
+			before, _ := row["previousContent"].(map[string]any)
+			previous, current := display(before), display(content)
+			if row["previousContent"] == nil && row["changeType"] == "added" {
+				previous = "—"
+			}
+			if row["newContent"] == nil && row["changeType"] == "removed" && previous != "" {
+				current = "—"
+			}
+			if previous != "" && current != "" && previous != current {
+				return previous + " → " + current
+			}
+			if current != "" {
+				return current
+			}
 		}
 	}
 	colorField := field == "color" && (entity == "card" || entity == "list" || entity == "swimlane")
@@ -596,24 +625,6 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 		return current
 	}
 	v, has := content["value"]
-	if field == "spentTime" && entity == "card" && has && content["isDate"] != true {
-		display := func(value any) string {
-			switch value.(type) {
-			case nil:
-				return "—"
-			case float64, int32, int64, int:
-				return jsonNumberOrBool(value)
-			}
-			return ""
-		}
-		before, _ := row["previousContent"].(map[string]any)
-		if old, ok := before["value"]; ok && docString(before, "field") == field {
-			previous, current := display(old), display(v)
-			if previous != "" && current != "" && previous != current {
-				return previous + " → " + current
-			}
-		}
-	}
 	switch {
 	case has && v == nil:
 		return "—"
@@ -635,20 +646,6 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 		}
 		return x
 	case bool:
-		switch docString(content, "field") {
-		case "dueComplete", "isOvertime", "showListOnMinicard", "isFinished", "hideCheckedChecklistItems", "hideAllChecklistItems", "showChecklistAtMinicard", "archived":
-			label := func(value bool) string {
-				if value {
-					return tr(lang, "yes")
-				}
-				return tr(lang, "no")
-			}
-			before, _ := row["previousContent"].(map[string]any)
-			if old, ok := before["value"].(bool); ok && docString(before, "field") == field && old != x {
-				return label(old) + " → " + label(x)
-			}
-			return label(x)
-		}
 		return jsonNumberOrBool(x)
 	case map[string]any:
 		if docString(content, "field") == "wipLimit" && docString(row, "entityType") == "list" {
