@@ -5930,14 +5930,14 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     return values;
   }
 
-  async function asanaTasks(key, request) {
+  async function asanaTasks(key, request, subtasks) {
     var [project, section] = key.split('/');
     var info = (await request(1))?.data;
     if (info?.gid !== project || typeof info.name !== 'string') throw new Error('Invalid Asana project');
-    async function collection(kind) {
+    async function collection(kind, parent) {
       var rows = new Map(), offsets = new Set(), offset;
       for (var i = 0; i < 200; i++) {
-        var result = await request(kind, offset);
+        var result = await request(kind, parent ? parent + ':' + (offset || '') : offset);
         if (!Array.isArray(result?.data) || result.data.length > 100) throw new Error('Invalid Asana page');
         for (var row of result.data) {
           if (typeof row?.gid !== 'string' || !/^\d{1,32}$/.test(row.gid) || rows.has(row.gid)) throw new Error('Invalid Asana ID');
@@ -5951,16 +5951,55 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       throw new Error('Too many Asana pages');
     }
     if (section && !(await collection(2)).has(section)) throw new Error('Missing Asana section');
-    var tasks = new Map();
+    var tasks = new Map(), selected = new Map(), listed = new Map();
+    function membership(task) {
+      var matches = (task.memberships ?? []).filter(item => item?.project?.gid === project);
+      if (matches.length > 1) throw new Error('Ambiguous Asana membership');
+      return matches[0];
+    }
     for (var task of (await collection(3)).values()) {
-      var matches = task.memberships?.filter(item => item?.project?.gid === project);
-      if (matches?.length !== 1) throw new Error('Invalid Asana membership');
-      if (section && matches[0].section?.gid !== section) continue;
+      var entry = membership(task);
+      if (!entry) throw new Error('Invalid Asana membership');
+      listed.set(task.gid, entry.section?.gid);
+      if (!section || entry.section?.gid === section) selected.set(task.gid, task);
+    }
+    if (subtasks) {
+      // Map iteration includes newly discovered children, even several levels deep.
+      for (var parent of selected.values()) {
+        if (parent.num_subtasks === 0) continue;
+        for (var child of (await collection(4, parent.gid)).values()) {
+          var existing = selected.get(child.gid);
+          if ([existing?.parent?.gid, child.parent?.gid].some(id => id && id !== parent.gid)) throw new Error('Inconsistent Asana parent');
+          var own = membership(child);
+          if (section && listed.has(child.gid) && own && listed.get(child.gid) !== own.section?.gid) throw new Error('Inconsistent Asana section');
+          if (section && (listed.has(child.gid) ? listed.get(child.gid) !== section : own && own.section?.gid !== section)) continue;
+          if (!existing && selected.size >= 20000) throw new Error('Too many Asana tasks');
+          selected.set(child.gid, { ...(existing || child), parent: { gid: parent.gid } });
+        }
+      }
+    }
+    // Import parents first, even when the project page listed a child first.
+    var ordered = new Set();
+    for (var row of selected.values()) {
+      var chain = new Set();
+      while (row && !ordered.has(row)) {
+        if (chain.has(row)) throw new Error('Cyclic Asana hierarchy');
+        chain.add(row);
+        row = subtasks && selected.get(row.parent?.gid);
+      }
+      for (var ancestor of Array.from(chain).reverse()) ordered.add(ancestor);
+    }
+    for (var task of ordered) {
       if (typeof task.name !== 'string' || !task.name.trim() || typeof task.completed !== 'boolean' ||
           (task.notes != null && typeof task.notes !== 'string')) throw new Error('Invalid Asana task');
       tasks.set(task.gid, { number: task.gid, title: task.name, body: task.notes || '',
         state: task.completed ? 'closed' : 'open', taskFields: asanaDates(task),
         assignee: task.assignee });
+      if (subtasks) {
+        var fields = tasks.get(task.gid).taskFields;
+        if (task.parent === null) fields.asanaParent = 'none';
+        else if (selected.has(task.parent?.gid)) fields.asanaParent = task.parent.gid;
+      }
     }
     return tasks;
   }
@@ -5971,7 +6010,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       return asanaTasks(project, function (kind, offset) {
         page = kind;
         return read('', offset);
-      });
+      }, saved.settings.subtasks === 'true');
     }
     if (provider === 'ticktickapi') {
       if (!saved) throw new Error('Missing TickTick credential');

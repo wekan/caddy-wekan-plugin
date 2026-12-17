@@ -121,7 +121,10 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 					title = true
 				case "description":
 					description = true
-				case "startDate", "dueDate", "dueComplete":
+				case "startDate", "dueDate", "dueComplete", "subtasks":
+					if field == "subtasks" && provider != "asana" {
+						return nil, invalid
+					}
 					if provider != "ticktickapi" && (provider != "asana" || field == "dueComplete") {
 						return nil, invalid
 					}
@@ -596,6 +599,29 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	key := repositoryKey(provider, origin, project)
 	cards := s.db.Collection("cards")
 	match := bson.M{"boardId": eq(b.ID), "listId": eq(id), "syncSourceKey": key, "syncExternalId": eq(number)}
+	parentRef := r.PostFormValue("asanaParent")
+	parentID := ""
+	if parentRef != "" {
+		if !list.SyncSource.SyncSubtasks() || parentRef == number {
+			w.WriteHeader(400)
+			return
+		}
+		if parentRef != "none" {
+			if !asanaID.MatchString(parentRef) {
+				w.WriteHeader(400)
+				return
+			}
+			filter := bson.M{"boardId": eq(b.ID), "listId": eq(id), "syncSourceKey": key, "syncSourceType": "asana", "syncExternalId": eq(parentRef), "deletedAt": nil, "archived": bson.M{"$ne": true}}
+			var parent struct {
+				ID string `bson:"_id"`
+			}
+			if n, e := cards.CountDocuments(ctx, filter); e != nil || n != 1 || cards.FindOne(ctx, filter).Decode(&parent) != nil {
+				w.WriteHeader(409)
+				return
+			}
+			parentID = parent.ID
+		}
+	}
 	count, err := cards.CountDocuments(ctx, match)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
@@ -716,7 +742,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			match["title"] = eq(duplicate.Title)
 			result, err := cards.UpdateOne(ctx, match, bson.M{"$unset": bson.M{
 				"syncSourceKey": "", "syncExternalId": "", "syncSourceType": "", "syncLastSource": "",
-				"syncLabelIds": "", "syncIssueState": "", "repositorySyncedMemberIds": "", "asanaSyncedMemberIds": "", "syncClosedByWeKan": "", "syncArchivedFromSourceAt": ""},
+				"syncLabelIds": "", "syncIssueState": "", "repositorySyncedMemberIds": "", "asanaSyncedMemberIds": "", "syncParentId": "", "syncClosedByWeKan": "", "syncArchivedFromSourceAt": ""},
 				"$set": bson.M{"modifiedAt": time.Now().UTC()}})
 			if err != nil || result.MatchedCount != 1 {
 				w.WriteHeader(http.StatusConflict)
@@ -778,6 +804,9 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	}
 	if count == 1 {
 		var card struct {
+			Parent        any       `bson:"parentId"`
+			Parents       any       `bson:"parentIds"`
+			SyncParent    any       `bson:"syncParentId"`
 			Labels        []string  `bson:"labelIds"`
 			OwnedLabels   []string  `bson:"syncLabelIds"`
 			IssueState    string    `bson:"syncIssueState"`
@@ -964,6 +993,29 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			match["labelIds"] = card.Labels
 			match["syncLabelIds"] = card.OwnedLabels
 		}
+		if parentRef != "" {
+			parents := syncParents(card.Parent, card.Parents)
+			old, _ := card.SyncParent.(string)
+			if old != parentID && old != "" {
+				parents = slices.DeleteFunc(parents, func(p string) bool { return p == old })
+				set["syncParentId"] = nil
+			}
+			if parentID != "" && !slices.Contains(parents, parentID) {
+				if !s.safeSyncParent(ctx, card.ID, parentID) {
+					w.WriteHeader(409)
+					return
+				}
+				parents = append(parents, parentID)
+				set["syncParentId"] = parentID
+			}
+			if _, changed := set["syncParentId"]; changed {
+				match["parentId"], match["parentIds"], match["syncParentId"] = card.Parent, card.Parents, card.SyncParent
+				set["parentIds"], set["parentId"] = parents, ""
+				if len(parents) > 0 {
+					set["parentId"] = parents[0]
+				}
+			}
+		}
 		if provider == "asana" {
 			card.Owned = card.AsanaOwned
 		}
@@ -979,8 +1031,16 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		if len(set) > 0 {
 			set["modifiedAt"] = time.Now().UTC()
 			update := bson.M{"$set": set}
+			unset := bson.M{}
 			if card.Archived {
-				update["$unset"] = bson.M{"archivedAt": "", "syncArchivedFromSourceAt": ""}
+				unset["archivedAt"], unset["syncArchivedFromSourceAt"] = "", ""
+			}
+			if value, changed := set["syncParentId"]; changed && value == nil {
+				delete(set, "syncParentId")
+				unset["syncParentId"] = ""
+			}
+			if len(unset) > 0 {
+				update["$unset"] = unset
 			}
 			if _, changed := set["scrum"]; changed {
 				update["$inc"] = bson.M{"scrumRevision": 1}
@@ -1002,6 +1062,9 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		extra := bson.M{"description": description,
 			"syncExternalId": number, "syncSourceType": provider, "syncSourceKey": key,
 			"syncLastSource": bson.M{"title": title, "description": description}}
+		if parentID != "" {
+			extra["parentId"], extra["parentIds"], extra["syncParentId"] = parentID, []string{parentID}, parentID
+		}
 		for f, v := range tasks {
 			extra[taskCardField(f)] = taskCardValue(v)
 			extra["syncLastSource"].(bson.M)[f] = v
@@ -1167,6 +1230,10 @@ func (s *Server) githubRelease(r *http.Request, boardID, milestone string) ([]st
 	}
 	_, err := releases.InsertOne(r.Context(), record)
 	return []string{id}, err
+}
+
+func (summary *listSyncSummary) SyncSubtasks() bool {
+	return summary.Type == "asana" && slices.Contains(summary.Fields, "subtasks")
 }
 
 func (summary *listSyncSummary) SyncPeople() bool {
@@ -1420,6 +1487,44 @@ func (s *Server) gitlabSprint(r *http.Request, boardID, iteration string) (strin
 func (s *Server) validGitlabEstimate(ctx context.Context, board, provider, source, field string) bool {
 	return provider == "gitlab" && (source == "weight" || source == "time_estimate") && validID(field) && field != "" &&
 		s.findDoc(ctx, "customFields", bson.M{"_id": eq(field), "boardIds": eq(board), "type": "number"}) != nil
+}
+
+func syncParents(primary, others any) []string {
+	ids := []string{}
+	if id, _ := primary.(string); id != "" {
+		ids = append(ids, id)
+	}
+	for _, id := range stringsOf(others) {
+		if id != "" && !slices.Contains(ids, id) {
+			ids = append(ids, id)
+		}
+	}
+	return ids
+}
+
+func (s *Server) safeSyncParent(ctx context.Context, child, parent string) bool {
+	seen := map[string]bool{}
+	queue := []string{parent}
+	for len(queue) > 0 {
+		id := queue[0]
+		queue = queue[1:]
+		if id == child {
+			return false
+		}
+		if seen[id] {
+			continue
+		}
+		seen[id] = true
+		var row struct {
+			Parent  any `bson:"parentId"`
+			Parents any `bson:"parentIds"`
+		}
+		if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&row) != nil {
+			return false
+		}
+		queue = append(queue, syncParents(row.Parent, row.Parents)...)
+	}
+	return true
 }
 
 func taskCardField(f string) string {

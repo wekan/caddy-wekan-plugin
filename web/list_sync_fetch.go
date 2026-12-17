@@ -101,7 +101,7 @@ func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter stri
 	switch kind {
 	case "asana":
 		// Select a fixed collection. A cursor is opaque data, never a URL.
-		if !asanaTarget.MatchString(project) || filter != "" || len(issue) > 4096 {
+		if !asanaTarget.MatchString(project) || filter != "" || len(issue) > 4129 {
 			return nil, invalid
 		}
 		id, section, _ := strings.Cut(project, "/")
@@ -117,8 +117,24 @@ func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter stri
 				return nil, invalid
 			}
 			path += "/sections?limit=100&opt_fields=name"
-		case 3:
-			path += "/tasks?limit=100&opt_fields=name,completed,notes,memberships.project.gid,memberships.section.gid,start_on,start_at,due_on,due_at"
+		case 3, 4:
+			if page == 4 {
+				parent, offset, ok := strings.Cut(issue, ":")
+				if !ok || !asanaID.MatchString(parent) || !slices.Contains(fields, "subtasks") {
+					return nil, invalid
+				}
+				path = "/api/1.0/tasks/" + parent + "/subtasks"
+				issue = offset
+			} else {
+				path += "/tasks"
+			}
+			if len(issue) > 4096 {
+				return nil, invalid
+			}
+			path += "?limit=100&opt_fields=name,completed,notes,memberships.project.gid,memberships.section.gid,start_on,start_at,due_on,due_at"
+			if slices.Contains(fields, "subtasks") {
+				path += ",parent.gid,num_subtasks"
+			}
 			if slices.Contains(fields, "asanaPeople") {
 				path += ",assignee.email"
 			}

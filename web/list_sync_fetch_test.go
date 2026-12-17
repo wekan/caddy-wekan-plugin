@@ -195,3 +195,23 @@ func TestRepositoryAsana(t *testing.T) {
 		t.Fatal("unexpected Asana scope")
 	}
 }
+
+func TestRepositoryAsanaSubtasks(t *testing.T) {
+	old := http.DefaultTransport
+	defer func() { http.DefaultTransport = old }()
+	calls := 0
+	http.DefaultTransport = repositoryTransport(func(r *http.Request) (*http.Response, error) {
+		calls++
+		if r.URL.Path != "/api/1.0/tasks/123/subtasks" || r.URL.Query().Get("offset") != "a&limit=1" || !strings.Contains(r.URL.Query().Get("opt_fields"), "parent.gid,num_subtasks") {
+			t.Fatal("unexpected subtask request")
+		}
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(`{"data":[],"next_page":null}`))}, nil
+	})
+	read := func(parent string, fields ...string) error {
+		_, err := fetchRepositoryPage(context.Background(), "asana", "https://app.asana.com", "123/456", "", 4, "synthetic", parent+":a&limit=1", fields...)
+		return err
+	}
+	if read("123") == nil || read("../123", "subtasks") == nil || read("123", "subtasks") != nil || calls != 1 {
+		t.Fatal("invalid subtask scope")
+	}
+}
