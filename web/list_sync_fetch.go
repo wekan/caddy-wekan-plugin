@@ -99,6 +99,30 @@ func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter stri
 	var path string
 	header, auth := "Authorization", "token "+token
 	switch kind {
+	case "googletasks":
+		if !googleTaskID.MatchString(project) || project == "all" || filter != "" || len(issue) > 4096 {
+			return nil, invalid
+		}
+		switch page {
+		case 1:
+			if issue != "" {
+				return nil, invalid
+			}
+			path = "/tasks/v1/users/@me/lists/" + project
+		case 2:
+			path = "/tasks/v1/lists/" + project + "/tasks?maxResults=100&showCompleted=true&showHidden=true"
+			if issue != "" {
+				path += "&pageToken=" + url.QueryEscape(issue)
+			}
+		default:
+			return nil, invalid
+		}
+		body, err := repositoryGet(ctx, origin+path, "Authorization", "Bearer "+token)
+		var response map[string]any
+		if err != nil || len(body) > 4<<20 || json.Unmarshal(body, &response) != nil || response == nil || (page == 1 && response["id"] != project) {
+			return nil, invalid
+		}
+		return body, nil
 	case "todoistapi":
 		if !todoistTarget.MatchString(project) || filter != "" || len(issue) > 4225 {
 			return nil, invalid

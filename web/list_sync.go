@@ -122,7 +122,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 				case "description":
 					description = true
 				case "startDate", "dueDate", "dueComplete", "subtasks":
-					if field == "subtasks" && !taskHierarchy(provider) {
+					if (field == "startDate" && provider == "googletasks") || (field == "subtasks" && !taskHierarchy(provider)) {
 						return nil, invalid
 					}
 					if provider != "ticktickapi" && (!taskHierarchy(provider) || field == "dueComplete") {
@@ -252,6 +252,8 @@ func repositoryProvider(r *http.Request) (string, string) {
 
 func publicProvider(name string) (string, string) {
 	switch name {
+	case "googletasks":
+		return name, "https://tasks.googleapis.com"
 	case "todoistapi":
 		return name, "https://api.todoist.com"
 	case "asana":
@@ -281,8 +283,16 @@ func repositoryKey(provider, origin, project string) string {
 var todoistTarget = regexp.MustCompile(`^([a-zA-Z0-9]{1,128}(?:/[a-zA-Z0-9]{1,128})?)$`)
 var todoistID = regexp.MustCompile(`^[a-zA-Z0-9]{1,128}$`)
 
-func taskHierarchy(provider string) bool { return provider == "asana" || provider == "todoistapi" }
+func taskHierarchy(provider string) bool {
+	return provider == "asana" || provider == "todoistapi" || provider == "googletasks"
+}
+
+var googleTaskID = regexp.MustCompile(`^([a-zA-Z0-9_-]{1,128})$`)
+
 func taskID(provider, id string) bool {
+	if provider == "googletasks" {
+		return googleTaskID.MatchString(id)
+	}
 	if provider == "todoistapi" {
 		return todoistID.MatchString(id)
 	}
@@ -331,6 +341,12 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 		}
 		project = strings.TrimSpace(targetProject)
 		pattern = tickTickTarget
+		if provider == "googletasks" {
+			if project == "all" {
+				return http.StatusBadRequest
+			}
+			pattern = googleTaskID
+		}
 		if provider == "todoistapi" {
 			pattern = todoistTarget
 		}

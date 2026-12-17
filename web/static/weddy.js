@@ -5897,12 +5897,13 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     summary.hidden = !settings || !settings.type;
     document.querySelector('.js-pop-over .js-list-sync-none').hidden = !summary.hidden;
     var editor = document.querySelector('.js-pop-over .js-github-sync');
-    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo', 'ticktickapi', 'asana', 'todoistapi'].includes(settings.type) && (settings.public === 'true' || settings.private === 'true')))) {
+    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo', 'ticktickapi', 'asana', 'todoistapi', 'googletasks'].includes(settings.type) && (settings.public === 'true' || settings.private === 'true')))) {
       editor.hidden = settings.private === 'true';
       editor.dataset.private = settings.private;
       editor.dataset.list = menuList.dataset.list;
       editor.dataset.revision = settings.revision;
       if (settings.type === 'todoistapi') editor.elements.provider.add(new Option('Todoist', settings.type));
+      if (settings.type === 'googletasks') editor.elements.provider.add(new Option('Google Tasks', settings.type));
       if (settings.type === 'asana') editor.elements.provider.add(new Option('Asana', settings.type));
       if (settings.type === 'ticktickapi') editor.elements.provider.add(new Option('TickTick', settings.type));
       editor.elements.provider.value = settings.type || 'github';
@@ -5965,7 +5966,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.elements.enabled.checked = settings.enabled !== 'false';
     }
     if (summary.hidden) return;
-    summary.querySelector('.js-list-sync-type').textContent = settings.type === 'ticktickapi' ? 'TickTick' : settings.type === 'asana' ? 'Asana' : settings.type === 'todoistapi' ? 'Todoist' : settings.type;
+    summary.querySelector('.js-list-sync-type').textContent = settings.type === 'googletasks' ? 'Google Tasks' : settings.type === 'ticktickapi' ? 'TickTick' : settings.type === 'asana' ? 'Asana' : settings.type === 'todoistapi' ? 'Todoist' : settings.type;
     summary.querySelector('.js-list-sync-project-key').textContent = settings.project;
     summary.querySelector('.js-list-sync-enabled').checked = settings.enabled !== 'false';
     var stop = summary.querySelector('.js-list-sync-clear');
@@ -6054,7 +6055,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     return tasks;
   }
 
-  function asanaDates(task) {
+  function taskDates(task) {
     var values = {};
     for (var field of ['start', 'due']) {
       var time = task[field + '_at'], day = task[field + '_on'];
@@ -6066,7 +6067,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       var pattern = time == null ? /^\d{4}-\d\d-\d\d$/ :
         /^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,3})?(?:Z|\+00:00)$/;
       if (typeof value !== 'string' || !pattern.test(value) || !Number.isFinite(Date.parse(value)) ||
-          !new Date(value).toISOString().startsWith(value.slice(0, 10))) throw new Error('Invalid Asana date');
+          !new Date(value).toISOString().startsWith(value.slice(0, 10))) throw new Error('Invalid task date');
       values[field + 'Date'] = String(Date.parse(value));
     }
     return values;
@@ -6120,7 +6121,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         }
       }
     }
-    return orderedTasks(selected, subtasks, asanaDates);
+    return orderedTasks(selected, subtasks, taskDates);
   }
 
   function orderedTasks(selected, subtasks, dates) {
@@ -6244,7 +6245,44 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     return issues;
   }
 
+  async function googleTasks(project, request, subtasks) {
+    var list = await request(1);
+    if (list?.id !== project || typeof list.title !== 'string') throw new Error('Invalid Google Tasks list');
+    var cursor, cursors = new Set(), ids = new Set(), selected = new Map();
+    function valid(id) { return typeof id === 'string' && /^[a-zA-Z0-9_-]{1,128}$/.test(id); }
+    for (var n = 0; n < 200; n++) {
+      var result = await request(2, cursor);
+      if (!result || (result.kind !== undefined && result.kind !== 'tasks#tasks') ||
+          (result.items === undefined ? result.kind !== 'tasks#tasks' : !Array.isArray(result.items) || result.items.length > 100)) {
+        throw new Error('Invalid Google Tasks page');
+      }
+      for (var task of result.items || []) {
+        if (!valid(task?.id) || ids.has(task.id)) throw new Error('Invalid Google Tasks ID');
+        ids.add(task.id);
+        if (task.deleted === true) continue;
+        if (!['completed', 'needsAction'].includes(task.status) || (task.parent != null && !valid(task.parent))) {
+          throw new Error('Invalid Google Tasks entry');
+        }
+        selected.set(task.id, { gid: task.id, name: task.title, notes: task.notes ?? '',
+          completed: task.status === 'completed', parent: task.parent ? { gid: task.parent } : null,
+          due_at: task.due ?? null, due_on: null });
+      }
+      cursor = result.nextPageToken;
+      if (cursor === undefined || cursor === '') return orderedTasks(selected, subtasks, taskDates);
+      if (typeof cursor !== 'string' || cursor.length > 4096 || cursors.has(cursor)) throw new Error('Invalid Google Tasks cursor');
+      cursors.add(cursor);
+    }
+    throw new Error('Too many Google Tasks pages');
+  }
+
   async function publicRepositoryIssues(provider, project, filter, signal, saved) {
+    if (provider === 'googletasks') {
+      if (!saved) throw new Error('Missing Google Tasks credential');
+      return googleTasks(project, function (kind, cursor) {
+        page = kind;
+        return read('', cursor);
+      }, saved.settings.subtasks === 'true');
+    }
     if (provider === 'todoistapi') {
       if (!saved) throw new Error('Missing Todoist credential');
       return todoistTasks(project, function (kind, cursor) {
@@ -6646,7 +6684,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
                 milestoneClosed: githubMilestoneDate(issue.milestone && issue.milestone.closed_at),
                 number: issue.number, reviewedCard: issue.reviewedCard || '', state: issue.state, title: issue.title, body: form.dataset.description === 'false' ? '' : issue.body || '' },
             form.dataset.sprint === 'true' ? gitlabSprint(issue.iteration) : {},
-            ['ticktickapi', 'asana', 'todoistapi'].includes(form.elements.provider.value) ? issue.taskFields : {}, choices))
+            ['ticktickapi', 'asana', 'todoistapi', 'googletasks'].includes(form.elements.provider.value) ? issue.taskFields : {}, choices))
         });
         if (response.status === 409 && (response.headers.get('content-type') || '').includes('application/json')) {
           conflict = await response.json();

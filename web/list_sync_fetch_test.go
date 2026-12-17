@@ -170,6 +170,37 @@ func TestRepositoryTickTick(t *testing.T) {
 	}
 }
 
+func TestRepositoryGoogleTasks(t *testing.T) {
+	old := http.DefaultTransport
+	defer func() { http.DefaultTransport = old }()
+	calls := 0
+	http.DefaultTransport = repositoryTransport(func(r *http.Request) (*http.Response, error) {
+		calls++
+		if r.URL.Scheme != "https" || r.URL.Host != "tasks.googleapis.com" || r.Header.Get("Authorization") != "Bearer synthetic" || strings.Contains(r.URL.String(), "synthetic") {
+			t.Fatal("unexpected Google Tasks request")
+		}
+		data := `{"id":"List_X","title":"Tasks"}`
+		if calls == 1 {
+			if r.URL.Path != "/tasks/v1/users/@me/lists/List_X" {
+				t.Fatal(r.URL)
+			}
+		} else {
+			if r.URL.Path != "/tasks/v1/lists/List_X/tasks" || r.URL.Query().Get("pageToken") != "a&b=2" || r.URL.Query().Get("showHidden") != "true" || r.URL.Query().Get("showCompleted") != "true" {
+				t.Fatal(r.URL)
+			}
+			data = `{"kind":"tasks#tasks"}`
+		}
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(data))}, nil
+	})
+	read := func(project string, page int, cursor string) error {
+		_, err := fetchRepositoryPage(context.Background(), "googletasks", "https://tasks.googleapis.com", project, "", page, "synthetic", cursor)
+		return err
+	}
+	if read("List_X", 1, "") != nil || read("List_X", 2, "a&b=2") != nil || read("all", 1, "") == nil || read("List_X", 1, "offset") == nil || read("List_X", 3, "") == nil || read("../other", 2, "") == nil || calls != 2 {
+		t.Fatal("unexpected Google Tasks scope")
+	}
+}
+
 func TestRepositoryAsana(t *testing.T) {
 	old := http.DefaultTransport
 	defer func() { http.DefaultTransport = old }()
