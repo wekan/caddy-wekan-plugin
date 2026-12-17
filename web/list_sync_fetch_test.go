@@ -170,6 +170,37 @@ func TestRepositoryTickTick(t *testing.T) {
 	}
 }
 
+func TestRepositoryMicrosoftToDo(t *testing.T) {
+	old := http.DefaultTransport
+	defer func() { http.DefaultTransport = old }()
+	calls := 0
+	http.DefaultTransport = repositoryTransport(func(r *http.Request) (*http.Response, error) {
+		calls++
+		if r.URL.Scheme != "https" || r.URL.Host != "graph.microsoft.com" || r.Header.Get("Authorization") != "Bearer synthetic" || strings.Contains(r.URL.String(), "synthetic") {
+			t.Fatal("unexpected Microsoft Graph request")
+		}
+		data := `{"id":"List_X==","displayName":"Tasks"}`
+		if calls == 1 {
+			if r.URL.Path != "/v1.0/me/todo/lists/List_X==" {
+				t.Fatal(r.URL)
+			}
+		} else {
+			if r.URL.Path != "/v1.0/me/todo/lists/List_X==/tasks" || r.URL.Query().Get("$skiptoken") != "a&b=2" || len(r.URL.Query()) != 1 {
+				t.Fatal(r.URL)
+			}
+			data = `{"value":[]}`
+		}
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(data))}, nil
+	})
+	read := func(project string, page int, cursor string) error {
+		_, err := fetchRepositoryPage(context.Background(), "mstodo", "https://graph.microsoft.com", project, "", page, "synthetic", cursor)
+		return err
+	}
+	if read("List_X==", 1, "") != nil || read("List_X==", 2, "skiptoken:a&b=2") != nil || read("all", 1, "") == nil || read("List_X", 2, "https://other") == nil || read("List_X", 3, "") == nil || read("../other", 2, "") == nil || calls != 2 {
+		t.Fatal("unexpected Microsoft To Do scope")
+	}
+}
+
 func TestRepositoryGoogleTasks(t *testing.T) {
 	old := http.DefaultTransport
 	defer func() { http.DefaultTransport = old }()

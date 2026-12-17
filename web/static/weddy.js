@@ -5897,12 +5897,13 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     summary.hidden = !settings || !settings.type;
     document.querySelector('.js-pop-over .js-list-sync-none').hidden = !summary.hidden;
     var editor = document.querySelector('.js-pop-over .js-github-sync');
-    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo', 'ticktickapi', 'asana', 'todoistapi', 'googletasks'].includes(settings.type) && (settings.public === 'true' || settings.private === 'true')))) {
+    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo', 'ticktickapi', 'asana', 'todoistapi', 'googletasks', 'mstodo'].includes(settings.type) && (settings.public === 'true' || settings.private === 'true')))) {
       editor.hidden = settings.private === 'true';
       editor.dataset.private = settings.private;
       editor.dataset.list = menuList.dataset.list;
       editor.dataset.revision = settings.revision;
       if (settings.type === 'todoistapi') editor.elements.provider.add(new Option('Todoist', settings.type));
+      if (settings.type === 'mstodo') editor.elements.provider.add(new Option('Microsoft To Do', settings.type));
       if (settings.type === 'googletasks') editor.elements.provider.add(new Option('Google Tasks', settings.type));
       if (settings.type === 'asana') editor.elements.provider.add(new Option('Asana', settings.type));
       if (settings.type === 'ticktickapi') editor.elements.provider.add(new Option('TickTick', settings.type));
@@ -5966,7 +5967,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.elements.enabled.checked = settings.enabled !== 'false';
     }
     if (summary.hidden) return;
-    summary.querySelector('.js-list-sync-type').textContent = settings.type === 'googletasks' ? 'Google Tasks' : settings.type === 'ticktickapi' ? 'TickTick' : settings.type === 'asana' ? 'Asana' : settings.type === 'todoistapi' ? 'Todoist' : settings.type;
+    summary.querySelector('.js-list-sync-type').textContent = settings.type === 'mstodo' ? 'Microsoft To Do' : settings.type === 'googletasks' ? 'Google Tasks' : settings.type === 'ticktickapi' ? 'TickTick' : settings.type === 'asana' ? 'Asana' : settings.type === 'todoistapi' ? 'Todoist' : settings.type;
     summary.querySelector('.js-list-sync-project-key').textContent = settings.project;
     summary.querySelector('.js-list-sync-enabled').checked = settings.enabled !== 'false';
     var stop = summary.querySelector('.js-list-sync-clear');
@@ -6245,6 +6246,346 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     return issues;
   }
 
+  async function microsoftTasks(project, request) {
+    // Shared with WeKan's windowsTimeZones, zonedWallTime and mstodoApiFormat.
+    // Unicode CLDR 48, windowsZones.xml, territory 001 (world defaults).
+    // https://raw.githubusercontent.com/unicode-org/cldr/release-48/common/supplemental/windowsZones.xml
+    /*
+    UNICODE LICENSE V3
+
+    COPYRIGHT AND PERMISSION NOTICE
+
+    Copyright © 2004-2025 Unicode, Inc.
+
+    NOTICE TO USER: Carefully read the following legal agreement. BY
+    DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+    SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+    TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+    DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+    Permission is hereby granted, free of charge, to any person obtaining a
+    copy of data files and any associated documentation (the "Data Files") or
+    software and any associated documentation (the "Software") to deal in the
+    Data Files or Software without restriction, including without limitation
+    the rights to use, copy, modify, merge, publish, distribute, and/or sell
+    copies of the Data Files or Software, and to permit persons to whom the
+    Data Files or Software are furnished to do so, provided that either (a)
+    this copyright and permission notice appear with all copies of the Data
+    Files or Software, or (b) this copyright and permission notice appear in
+    associated Documentation.
+
+    THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+    KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+    THIRD PARTY RIGHTS.
+
+    IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+    BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+    OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+    WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+    ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+    FILES OR SOFTWARE.
+
+    Except as contained in this notice, the name of a copyright holder shall
+    not be used in advertising or otherwise to promote the sale, use or other
+    dealings in these Data Files or Software without prior written
+    authorization of the copyright holder.
+
+    SPDX-License-Identifier: Unicode-3.0
+    */
+
+    const windowsTimeZones = new Map([
+      ["afghanistan standard time", "Asia/Kabul"],
+      ["alaskan standard time", "America/Anchorage"],
+      ["aleutian standard time", "America/Adak"],
+      ["altai standard time", "Asia/Barnaul"],
+      ["arab standard time", "Asia/Riyadh"],
+      ["arabian standard time", "Asia/Dubai"],
+      ["arabic standard time", "Asia/Baghdad"],
+      ["argentina standard time", "America/Buenos_Aires"],
+      ["astrakhan standard time", "Europe/Astrakhan"],
+      ["atlantic standard time", "America/Halifax"],
+      ["aus central standard time", "Australia/Darwin"],
+      ["aus central w. standard time", "Australia/Eucla"],
+      ["aus eastern standard time", "Australia/Sydney"],
+      ["azerbaijan standard time", "Asia/Baku"],
+      ["azores standard time", "Atlantic/Azores"],
+      ["bahia standard time", "America/Bahia"],
+      ["bangladesh standard time", "Asia/Dhaka"],
+      ["belarus standard time", "Europe/Minsk"],
+      ["bougainville standard time", "Pacific/Bougainville"],
+      ["canada central standard time", "America/Regina"],
+      ["cape verde standard time", "Atlantic/Cape_Verde"],
+      ["caucasus standard time", "Asia/Yerevan"],
+      ["cen. australia standard time", "Australia/Adelaide"],
+      ["central america standard time", "America/Guatemala"],
+      ["central asia standard time", "Asia/Bishkek"],
+      ["central brazilian standard time", "America/Cuiaba"],
+      ["central europe standard time", "Europe/Budapest"],
+      ["central european standard time", "Europe/Warsaw"],
+      ["central pacific standard time", "Pacific/Guadalcanal"],
+      ["central standard time", "America/Chicago"],
+      ["central standard time (mexico)", "America/Mexico_City"],
+      ["chatham islands standard time", "Pacific/Chatham"],
+      ["china standard time", "Asia/Shanghai"],
+      ["cuba standard time", "America/Havana"],
+      ["dateline standard time", "Etc/GMT+12"],
+      ["e. africa standard time", "Africa/Nairobi"],
+      ["e. australia standard time", "Australia/Brisbane"],
+      ["e. europe standard time", "Europe/Chisinau"],
+      ["e. south america standard time", "America/Sao_Paulo"],
+      ["easter island standard time", "Pacific/Easter"],
+      ["eastern standard time", "America/New_York"],
+      ["eastern standard time (mexico)", "America/Cancun"],
+      ["egypt standard time", "Africa/Cairo"],
+      ["ekaterinburg standard time", "Asia/Yekaterinburg"],
+      ["fiji standard time", "Pacific/Fiji"],
+      ["fle standard time", "Europe/Kiev"],
+      ["georgian standard time", "Asia/Tbilisi"],
+      ["gmt standard time", "Europe/London"],
+      ["greenland standard time", "America/Godthab"],
+      ["greenwich standard time", "Atlantic/Reykjavik"],
+      ["gtb standard time", "Europe/Bucharest"],
+      ["haiti standard time", "America/Port-au-Prince"],
+      ["hawaiian standard time", "Pacific/Honolulu"],
+      ["india standard time", "Asia/Calcutta"],
+      ["iran standard time", "Asia/Tehran"],
+      ["israel standard time", "Asia/Jerusalem"],
+      ["jordan standard time", "Asia/Amman"],
+      ["kaliningrad standard time", "Europe/Kaliningrad"],
+      ["korea standard time", "Asia/Seoul"],
+      ["libya standard time", "Africa/Tripoli"],
+      ["line islands standard time", "Pacific/Kiritimati"],
+      ["lord howe standard time", "Australia/Lord_Howe"],
+      ["magadan standard time", "Asia/Magadan"],
+      ["magallanes standard time", "America/Punta_Arenas"],
+      ["marquesas standard time", "Pacific/Marquesas"],
+      ["mauritius standard time", "Indian/Mauritius"],
+      ["middle east standard time", "Asia/Beirut"],
+      ["montevideo standard time", "America/Montevideo"],
+      ["morocco standard time", "Africa/Casablanca"],
+      ["mountain standard time", "America/Denver"],
+      ["mountain standard time (mexico)", "America/Mazatlan"],
+      ["myanmar standard time", "Asia/Rangoon"],
+      ["n. central asia standard time", "Asia/Novosibirsk"],
+      ["namibia standard time", "Africa/Windhoek"],
+      ["nepal standard time", "Asia/Katmandu"],
+      ["new zealand standard time", "Pacific/Auckland"],
+      ["newfoundland standard time", "America/St_Johns"],
+      ["norfolk standard time", "Pacific/Norfolk"],
+      ["north asia east standard time", "Asia/Irkutsk"],
+      ["north asia standard time", "Asia/Krasnoyarsk"],
+      ["north korea standard time", "Asia/Pyongyang"],
+      ["omsk standard time", "Asia/Omsk"],
+      ["pacific sa standard time", "America/Santiago"],
+      ["pacific standard time", "America/Los_Angeles"],
+      ["pacific standard time (mexico)", "America/Tijuana"],
+      ["pakistan standard time", "Asia/Karachi"],
+      ["paraguay standard time", "America/Asuncion"],
+      ["qyzylorda standard time", "Asia/Qyzylorda"],
+      ["romance standard time", "Europe/Paris"],
+      ["russia time zone 10", "Asia/Srednekolymsk"],
+      ["russia time zone 11", "Asia/Kamchatka"],
+      ["russia time zone 3", "Europe/Samara"],
+      ["russian standard time", "Europe/Moscow"],
+      ["sa eastern standard time", "America/Cayenne"],
+      ["sa pacific standard time", "America/Bogota"],
+      ["sa western standard time", "America/La_Paz"],
+      ["saint pierre standard time", "America/Miquelon"],
+      ["sakhalin standard time", "Asia/Sakhalin"],
+      ["samoa standard time", "Pacific/Apia"],
+      ["sao tome standard time", "Africa/Sao_Tome"],
+      ["saratov standard time", "Europe/Saratov"],
+      ["se asia standard time", "Asia/Bangkok"],
+      ["singapore standard time", "Asia/Singapore"],
+      ["south africa standard time", "Africa/Johannesburg"],
+      ["south sudan standard time", "Africa/Juba"],
+      ["sri lanka standard time", "Asia/Colombo"],
+      ["sudan standard time", "Africa/Khartoum"],
+      ["syria standard time", "Asia/Damascus"],
+      ["taipei standard time", "Asia/Taipei"],
+      ["tasmania standard time", "Australia/Hobart"],
+      ["tocantins standard time", "America/Araguaina"],
+      ["tokyo standard time", "Asia/Tokyo"],
+      ["tomsk standard time", "Asia/Tomsk"],
+      ["tonga standard time", "Pacific/Tongatapu"],
+      ["transbaikal standard time", "Asia/Chita"],
+      ["turkey standard time", "Europe/Istanbul"],
+      ["turks and caicos standard time", "America/Grand_Turk"],
+      ["ulaanbaatar standard time", "Asia/Ulaanbaatar"],
+      ["us eastern standard time", "America/Indianapolis"],
+      ["us mountain standard time", "America/Phoenix"],
+      ["utc", "Etc/UTC"],
+      ["utc+12", "Etc/GMT-12"],
+      ["utc+13", "Etc/GMT-13"],
+      ["utc-02", "Etc/GMT+2"],
+      ["utc-08", "Etc/GMT+8"],
+      ["utc-09", "Etc/GMT+9"],
+      ["utc-11", "Etc/GMT+11"],
+      ["venezuela standard time", "America/Caracas"],
+      ["vladivostok standard time", "Asia/Vladivostok"],
+      ["volgograd standard time", "Europe/Volgograd"],
+      ["w. australia standard time", "Australia/Perth"],
+      ["w. central africa standard time", "Africa/Lagos"],
+      ["w. europe standard time", "Europe/Berlin"],
+      ["w. mongolia standard time", "Asia/Hovd"],
+      ["west asia standard time", "Asia/Tashkent"],
+      ["west bank standard time", "Asia/Hebron"],
+      ["west pacific standard time", "Pacific/Port_Moresby"],
+      ["yakutsk standard time", "Asia/Yakutsk"],
+      ["yukon standard time", "America/Whitehorse"]
+    ]);
+
+    const zoneFormats = new Map();
+    function zoneFormat(timeZone) {
+      if (zoneFormats.has(timeZone)) return zoneFormats.get(timeZone);
+      const format = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'longOffset' });
+      if (zoneFormats.size < 256) zoneFormats.set(timeZone, format);
+      return format;
+    }
+
+    // Resolve an unqualified wall-clock time using all offsets around the day.
+    // A skipped spring-forward time has no match, while a fall-back time has two.
+    function zonedWallTime(raw, timeZone, { resolveTransitions = false } = {}) {
+      const match = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})(?::(\d{2})(?:\.(\d+))?)?$/.exec(raw);
+      if (!match) return undefined;
+      const wall = `${match[1]}:${match[2] || '00'}.${(match[3] || '').padEnd(3, '0').slice(0, 3)}Z`;
+      const local = new Date(wall);
+      if (!Number.isFinite(local.getTime()) || local.toISOString() !== wall) return undefined;
+      const assumed = local.getTime();
+      const day = 86400000;
+      try {
+        const format = zoneFormat(timeZone);
+        const offset = instant => {
+          const name = format.formatToParts(instant).find(part => part.type === 'timeZoneName')?.value;
+          if (name === 'GMT') return 0;
+          const value = /^GMT([+-])(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(name);
+          if (!value) return NaN;
+          return (value[1] === '+' ? 1 : -1) * (+value[2] * 3600 + +value[3] * 60 + +(value[4] || 0)) * 1000;
+        };
+        const before = offset(assumed - 2 * day);
+        const after = offset(assumed + 2 * day);
+        const offsets = new Set([before, offset(assumed), after]);
+        const candidates = [...offsets].map(value => assumed - value)
+          .filter(instant => Number.isFinite(instant) && instant + offset(instant) === assumed);
+        if (candidates.length === 1) return new Date(candidates[0]).toISOString();
+        if (!resolveTransitions) return undefined;
+        if (candidates.length > 1) return new Date(Math.min(...candidates)).toISOString();
+        // RFC 5545 uses the earlier UTC offset when a clock jumps forward.
+        if (after > before && offset(assumed - before) === after && offset(assumed - after) === before) {
+          return new Date(assumed - before).toISOString();
+        }
+        return undefined;
+      } catch (error) {
+        if (error instanceof RangeError) return undefined;
+        throw error;
+      }
+    }
+
+    const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+    const text = value => (typeof value === 'string' ? value : '');
+
+    const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+
+    // A To Do body as plain text: Outlook writes HTML, with line breaks as <br>
+    // and paragraphs or divs.
+    function mstodoBodyText(body) {
+      if (!isObject(body)) return '';
+      const content = text(body.content);
+      if (text(body.contentType).toLowerCase() !== 'html') return content.trim();
+      // Each removal until nothing changes: removing one element or tag can
+      // splice the text around it into another ("<<b>b>").
+      let out = content;
+      let prev;
+      do {
+        prev = out;
+        out = out.replace(/<(head|style|script)\b[\s\S]*?<\/\1\s*>/gi, '');
+      } while (out !== prev);
+      out = out
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/(p|div|li|h[1-6]|tr)\s*>/gi, '\n')
+        .replace(/<li\b[^>]*>/gi, '- ');
+      do {
+        prev = out;
+        out = out.replace(/<[^>]*>/g, '');
+      } while (out !== prev);
+      return out
+        .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, code) => {
+          if (code[0] === '#') {
+            const n = code[1].toLowerCase() === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
+            return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : whole;
+          }
+          return ENTITIES[code.toLowerCase()] ?? whole;
+        })
+        .replace(/ /g, ' ')
+        .replace(/[ \t]+\n/g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    }
+
+    // A Graph dateTimeTimeZone or ISO string, as UTC; null for none and
+    // undefined for an invalid or ambiguous source value.
+    function mstodoDate(value) {
+      if (value === undefined || value === null || value === '') return null;
+      let raw = isObject(value) ? value.dateTime : value;
+      if (typeof raw !== 'string' || !raw.trim()) return undefined;
+      raw = raw.trim();
+      const zone = isObject(value) && text(value.timeZone).trim();
+      if (zone && !/^(?:UTC|Etc\/UTC|GMT)$/i.test(zone) && !/(?:Z|[+-]\d{2}:\d{2})$/i.test(raw)) {
+        return zonedWallTime(raw, windowsTimeZones.get(zone.toLowerCase()) || zone);
+      }
+      if (/T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(raw)) raw += 'Z';
+      const date = new Date(raw);
+      return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
+    }
+
+    function readInput(input) {
+      if (typeof input === 'string') {
+        try { return JSON.parse(input); } catch (error) { throw new Error('Microsoft To Do data is not valid JSON'); }
+      }
+      return input;
+    }
+
+    const list = await request(1);
+    if (list?.id !== project || typeof list.displayName !== 'string') throw new Error('Invalid Microsoft To Do list');
+    const tasks = new Map(), seen = new Set();
+    let cursor;
+    for (let page = 0; page < 1000; page++) {
+      const result = await request(2, cursor);
+      if (!Array.isArray(result?.value)) throw new Error('Invalid Microsoft To Do page');
+      for (const task of result.value) {
+        if (typeof task?.id !== 'string' || !/^[A-Za-z0-9_-]{1,512}={0,2}$/.test(task.id) ||
+            tasks.has(task.id) || tasks.size >= 50000 || typeof task.title !== 'string' || !task.title.trim() ||
+            !['notStarted', 'inProgress', 'waitingOnOthers', 'deferred', 'completed'].includes(task.status)) {
+          throw new Error('Invalid Microsoft To Do task');
+        }
+        const fields = {};
+        for (const field of ['start', 'due']) {
+          const key = field + 'DateTime';
+          if (!Object.hasOwn(task, key)) continue;
+          const date = mstodoDate(task[key]);
+          if (date !== undefined) fields[field + 'Date'] = date === null ? 'clear' : String(Date.parse(date));
+        }
+        tasks.set(task.id, { number: task.id, title: task.title, body: mstodoBodyText(task.body),
+          state: task.status === 'completed' ? 'closed' : 'open', taskFields: fields });
+      }
+      const next = result['@odata.nextLink'];
+      if (next == null || next === '') return tasks;
+      const link = new URL(next);
+      if (link.origin !== 'https://graph.microsoft.com' || link.username || link.password || link.hash ||
+          decodeURIComponent(link.pathname) !== '/v1.0/me/todo/lists/' + project + '/tasks') {
+        throw new Error('Unexpected Microsoft Graph page');
+      }
+      // Only the cursor crosses the method boundary. Both servers rebuild the URL.
+      const key = link.searchParams.has('$skiptoken') ? 'skiptoken' : 'skip';
+      const value = link.searchParams.get('$' + key);
+      cursor = key + ':' + value;
+      if (!value || cursor.length > 4096 || seen.has(cursor)) throw new Error('Invalid Microsoft Graph cursor');
+      seen.add(cursor);
+    }
+    throw new Error('Too many Microsoft To Do pages');
+  }
+
   async function googleTasks(project, request, subtasks) {
     var list = await request(1);
     if (list?.id !== project || typeof list.title !== 'string') throw new Error('Invalid Google Tasks list');
@@ -6276,6 +6617,13 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   }
 
   async function publicRepositoryIssues(provider, project, filter, signal, saved) {
+    if (provider === 'mstodo') {
+      if (!saved) throw new Error('Missing Microsoft To Do credential');
+      return microsoftTasks(project, function (kind, cursor) {
+        page = kind;
+        return read('', cursor);
+      });
+    }
     if (provider === 'googletasks') {
       if (!saved) throw new Error('Missing Google Tasks credential');
       return googleTasks(project, function (kind, cursor) {
@@ -6684,7 +7032,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
                 milestoneClosed: githubMilestoneDate(issue.milestone && issue.milestone.closed_at),
                 number: issue.number, reviewedCard: issue.reviewedCard || '', state: issue.state, title: issue.title, body: form.dataset.description === 'false' ? '' : issue.body || '' },
             form.dataset.sprint === 'true' ? gitlabSprint(issue.iteration) : {},
-            ['ticktickapi', 'asana', 'todoistapi', 'googletasks'].includes(form.elements.provider.value) ? issue.taskFields : {}, choices))
+            ['ticktickapi', 'asana', 'todoistapi', 'googletasks', 'mstodo'].includes(form.elements.provider.value) ? issue.taskFields : {}, choices))
         });
         if (response.status === 409 && (response.headers.get('content-type') || '').includes('application/json')) {
           conflict = await response.json();
